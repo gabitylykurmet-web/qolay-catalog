@@ -34,6 +34,9 @@ def ease(u):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stickman_scenes
+import importlib
+for _m in spec.get("scene_modules", []):
+    importlib.import_module(_m)  # adds extra scenes to stickman_scenes.SCENES
 
 def shot_frame(sh, t):
     if "scene" in sh:
@@ -51,6 +54,15 @@ def shot_frame(sh, t):
 
 # ---- subtitles from words.json, chunked to <= 4 words, broken at punctuation
 words = [w for w in json.load(open("words.json"))["words"] if w.get("type") == "word" and w["text"] not in ("—", "-")]
+# the subtitle shows "the Prophet ﷺ", so drop a spoken "peace be upon him" right after "Prophet"
+_clean = []
+for w in words:
+    _clean.append(w)
+    tail = [re.sub(r"[^a-z]", "", x["text"].lower()) for x in _clean[-5:]]
+    if len(tail) == 5 and tail[0] == "prophet" and tail[1:] == ["peace", "be", "upon", "him"]:
+        del _clean[-4:]
+        _clean[-1]["text"] = _clean[-1]["text"].rstrip(",") + "."
+words = _clean
 chunks, cur = [], []
 for w in words:
     cur.append(w)
