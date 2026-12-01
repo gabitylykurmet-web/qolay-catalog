@@ -19,6 +19,11 @@
 - Source: Jami' at-Tirmidhi 3675; Sunan Abi Dawud 1678 (sunnah.com numbering). Narrated by Umar ibn al-Khattab.
 - Grading: at-Tirmidhi called it "hasan sahih". Al-Albani graded it hasan. Some scholars discussed one narrator, Hisham ibn Sa'd. **Check the grading shown on sunnah.com and dorar.net.**
 
+**"Closest friend" (row 2)** — 🟡 FROM MEMORY – VERIFY
+- Wording (meaning): "If I were to take a khalil (intimate friend) other than my Lord, I would take Abu Bakr…". Separately, Amr ibn al-As asked who was most beloved to the Prophet ﷺ among men, and he said: "Her father" (Abu Bakr).
+- Source: Sahih al-Bukhari 3654 / 3656 (khalil) and 3662 (most beloved). Sahih Muslim 2382 and 2384. Numbers are by sunnah.com; check them.
+- Script decision: "closest friend of the Prophet ﷺ" is a fair summary of these narrations.
+
 ## 3. Stories
 - Do not use the spider and dove details at the cave. Their chains are disputed.
 

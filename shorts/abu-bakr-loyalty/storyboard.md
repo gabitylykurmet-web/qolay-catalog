@@ -1,4 +1,4 @@
-# Storyboard v3 (option A, approved by the user: AI still images + ffmpeg motion)
+# Storyboard v4 (option A, approved by the user: AI still images + ffmpeg motion)
 
 The user chose option A for all Shorts: still images animated with ffmpeg (slow zoom/pan, crossfades) plus an ElevenLabs voiceover. No video-model prompts are needed.
 Image model: `gpt-image-2.5-sunburst`. This ID is listed by the ElevenLabs tool, and an estimate of about 190 credits per image succeeded. Each image is generated once (generations_count 1).
@@ -17,21 +17,27 @@ All text (name, quotes, source cards, subtitles) is added in ffmpeg, never by th
 
 Each shot lasts ≤ 5 s, and every new shot is a beat (cut, card or SFX).
 
-| Shot | VO row | Time | Image | Motion / overlay | SFX |
-|---|---|---|---|---|---|
-| 1 | 1 | 0–3 | A | fast push-in | coins clinking |
-| 2 | 2 | 3–8 | B | fast zoom-in at 3 s; name card "ABU BAKR · may Allah be pleased with him" snaps in at 3.3 s; at 5.5 s hard cut to a tighter crop of B with a light flash | wind, soft hit at 5.5 s |
-| 3 | 3 | 8–13.5 | C | slow zoom on both pouches; text pop "Today I'll beat Abu Bakr" at 11 s | — |
-| 4 | 4 | 13.5–16 | C (tight crop on the half-full pouch) | quick push | coin drop |
-| 5 | 5 | 16–19.5 | D | zoom-out reveal | soft whoosh |
-| 6 | 6 | 19.5–23.5 | E | slow push toward the lamp | lamp flicker |
-| 7 | 7 | 23.5–27.5 | E (crop on the lamp flame) | quote card "I have left them Allah and His Messenger" | low hit |
-| 8 | 8 | 27.5–31 | F | pan right; source card "Jami' at-Tirmidhi 3675" | page turn |
-| 9 | 9 | 31–37 | G | push toward the cave mouth; at 34 s cut to a tighter crop of the entrance; card "Quran 9:40" | distant footsteps, wind |
-| 10 | 10 | 37–41 | G (crop on the footprints in the sand) | slow push | footsteps stop |
-| 11 | 11 | 41–46.5 | H | tilt up; quote card at 41.5 s, source card "Sahih al-Bukhari 3653" at 44 s | silence → soft wind |
-| 12 | 12 | 46.5–51.5 | I | slow push along the road; three text beats, one per sentence | wind |
-| 13 | 13 | 51.5–55 | J | gentle zoom-in; question text at the end | coin drop |
+Timings come from the v4 script rows. Final cut points are snapped to the real voiceover audio. Each sub-shot is at most 5 s.
+
+| Shot | VO row | Image | Motion / overlay | SFX |
+|---|---|---|---|---|
+| 1 | 1 | A | fast push-in | coins clinking |
+| 2a | 2 (first ~2.5 s) | B | fast zoom-in; name card "ABU BAKR · may Allah be pleased with him" snaps in at +0.3 s | wind |
+| 2b | 2 (rest) | B, 9:16 tight crop | hard cut with a light flash | soft hit |
+| 3a | 3 ("…called for charity.") | C | slow zoom on both pouches | — |
+| 3b | 3 (Umar's thought) | C, other half of the frame | text pop "Today I'll beat Abu Bakr" | short whoosh |
+| 4 | 4 | C, 9:16 tight crop on the half-full pouch | quick push | coin drop |
+| 5 | 5 | D | zoom-out reveal | soft whoosh |
+| 6 | 6 | E | slow push toward the lamp | lamp flicker |
+| 7 | 7 | E, 9:16 tight crop on the flame | quote card "I have left them Allah and His Messenger" | low hit |
+| 8 | 8 | F | pan right; source card "Jami' at-Tirmidhi 3675"; strong whoosh at the end of the row bridges to the cave | page turn, whoosh |
+| 9a | 9 (to "…in a cave") | G | push toward the cave mouth; card "Quran 9:40" | wind |
+| 9b | 9 ("enemies right above them") | G, 9:16 crop on the entrance | hard cut | distant footsteps |
+| 10 | 10 | G, 9:16 tight crop on the footprints | slow push | footsteps stop |
+| 11a | 11 (to "…of two") | H | tilt up; quote card | silence |
+| 11b | 11 (rest) | H, upper sky | source card "Sahih al-Bukhari 3653" | soft wind |
+| 12 | 12 | I | slow push along the road; three text beats, one per sentence ("the Prophet ﷺ") | wind |
+| 13 | 13 | J | gentle zoom-in; question text at the end | coin drop |
 
 **Image prompts (EN). Append the rules suffix to A–I.**
 - **A:** Close-up of gold and silver coins pouring onto desert sand, dramatic low sun, dust in the air, cinematic
@@ -67,5 +73,5 @@ Each shot lasts ≤ 5 s, and every new shot is a beat (cut, card or SFX).
 - Generate each image as a **portrait 1024×1536 (2:3)**, the model's native portrait size. Say "vertical portrait composition, main subject centered" in every prompt.
 - Each image is upscaled once with Lanczos to 1440×2160 and centre-cropped to 1216×2160 (9:16, about 13% horizontal headroom). Then zoompan runs at 1.00–1.12 to 1080×1920 at 30 fps:
   `scale=1440:2160:flags=lanczos,crop=1216:2160,zoompan=z='min(zoom+0.0008,1.12)':d=<frames>:s=1080x1920:fps=30`
-- **Tight crops (shots 2b, 4, 7, 10)** are limited to at most 1.6× magnification of the source. The crop window must be at least 640×960 source px, so at most about 1.7× upscale; ffmpeg applies a light unsharp to soften the loss. If a crop looks soft at Gate 2, swap it for a zoompan of the full frame toward that area.
-- Shot timings follow the v3 script, and the final cut points come from the real voiceover audio.
+- **Tight crops (2b, 4, 7, 9b, 10)** use 9:16 windows of at least **675×1200 source px**, so they are upscaled to 1080×1920 by no more than 1.6×. ffmpeg adds `unsharp=5:5:0.6` (a light sharpen). If a crop looks soft at Gate 2, swap it for a zoompan of the full frame toward that area.
+- Shot timings follow the v4 script, and the final cut points come from the real voiceover audio.
