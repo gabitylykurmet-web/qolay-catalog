@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Achyq Doner · каталог</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1410;--card:#2a1d17;--ink:#fff7ee;--mute:#c9b8a8;--ac:#ff7a2f;--hero:#ff7a2f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:16px}
+.logo{width:58px;height:58px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font:700 24px 'Rubik',serif;color:var(--bg);float:left;margin-right:14px}
+h1{font:700 clamp(26px,6vw,34px)/1.05 'Rubik',serif;margin:2px 0 4px;letter-spacing:-.01em}
+.tag{color:var(--mute);margin:0}
+.note{clear:both;margin-top:14px;background:var(--card);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--mute)}
+.demo{display:inline-block;font-size:12px;background:var(--ac);color:var(--bg);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.search{width:100%;font:16px Inter,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);background:var(--card);color:var(--ink);margin:6px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;border:1px solid color-mix(in srgb,var(--mute) 25%,transparent)}
+.chips a.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+h2{font:700 22px 'Rubik',serif;margin:22px 0 10px;scroll-margin-top:110px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:color-mix(in srgb,var(--hero) 22%,var(--card));aspect-ratio:200/170}
+.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info b{font-size:15px;line-height:1.25}
+.info small{color:var(--mute);font-size:12.5px;line-height:1.35;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+.price{font-weight:700;white-space:nowrap}
+.add{border:0;background:var(--ac);color:var(--bg);font:600 14px Inter,sans-serif;border-radius:10px;min-width:44px;height:38px;padding:0 12px;cursor:pointer}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:34px;height:34px;border-radius:9px;border:0;background:color-mix(in srgb,var(--ac) 20%,var(--card));color:var(--ink);font-size:18px;cursor:pointer}
+.step span{min-width:18px;text-align:center;font-weight:700}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.cart button{width:100%;max-width:688px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:14px;background:#1faa59;color:#fff;font:600 16px Inter,sans-serif;padding:15px 18px;cursor:pointer;box-shadow:0 6px 20px #0003}
+.sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end}
+.panel{background:var(--bg);width:100%;max-width:720px;margin:0 auto;border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px))}
+.panel h3{font:700 22px 'Rubik',serif;margin:0 0 10px;display:flex;justify-content:space-between}
+.panel h3 button{background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;line-height:1}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--mute) 25%,transparent)}
+.li span:last-child{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:12px 0}
+.panel label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+.panel input,.panel textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);background:var(--card);color:var(--ink);margin-top:4px}
+.send{display:block;text-align:center;text-decoration:none;margin-top:16px;background:#1faa59;color:#fff;border-radius:14px;padding:15px;font-weight:600;font-size:16px}
+.hint{font-size:12.5px;color:var(--mute);margin-top:8px;text-align:center}
+footer{text-align:center;color:var(--mute);font-size:12.5px;margin:36px 0 10px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="wrap">
+<div class="logo" id="logo"></div>
+<h1>Achyq Doner<span class="demo">демо</span></h1>
+<p class="tag">Шаурма и донеры · доставка и самовывоз</p>
+<div class="note" id="note"></div>
+</header>
+<div class="bar"><div class="wrap">
+<input class="search" id="q" type="search" placeholder="Найти в каталоге" aria-label="Поиск">
+<nav class="chips" id="chips"></nav>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">Каталог сделан в <b>Qolay Catalog</b> · хотите такой же? Напишите нам</footer>
+<div class="cart" id="cart" hidden><button id="openCart" type="button"><span id="cnt"></span><span>Оформить в WhatsApp · <b id="sum"></b></span></button></div>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-label="Заказ">
+<h3>Ваш заказ <button id="close" type="button" aria-label="Закрыть">×</button></h3>
+<div id="lines"></div>
+<div class="tot"><span>Итого</span><span id="sum2"></span></div>
+<form id="f"></form>
+<a class="send" id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
+<p class="hint">Откроется WhatsApp с готовым текстом заказа. Вам останется нажать «Отправить».</p>
+</div></div>
+<script id="data" type="application/json">{"name": "Achyq Doner", "tagline": "Шаурма и донеры · доставка и самовывоз", "note": "Работаем 10:00–02:00 · доставка от 3 000 ₸ бесплатно", "phone": "77066816751", "cats": ["Шаурма", "Донер-боксы", "Бургеры", "Закуски и напитки"], "items": [{"id": 0, "cat": 0, "name": "Шаурма классика", "desc": "Курица, свежие овощи, фирменный соус, лаваш", "price": 1900, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"150\" rx=\"70\" ry=\"10\" fill=\"#0002\"/><path d=\"M60 140 L80 40 Q100 25 120 40 L140 140 Z\" fill=\"#e9e3d6\"/><path d=\"M78 50 Q100 30 122 50 L118 70 Q100 58 82 70Z\" fill=\"#e8b04a\"/><path d=\"M82 70 Q100 58 118 70 L116 82 Q100 72 84 82Z\" fill=\"#5fae4e\"/><path d=\"M60 140 L72 90 L128 90 L140 140Z\" fill=\"#c9ccd1\"/><path d=\"M72 90 L128 90 L126 100 L74 100Z\" fill=\"#aeb3ba\"/><\/svg>"}, {"id": 1, "cat": 0, "name": "Шаурма XL с сыром", "desc": "Двойная курица, сыр, картофель фри внутри", "price": 2600, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"150\" rx=\"70\" ry=\"10\" fill=\"#0002\"/><path d=\"M60 140 L80 40 Q100 25 120 40 L140 140 Z\" fill=\"#e9e3d6\"/><path d=\"M78 50 Q100 30 122 50 L118 70 Q100 58 82 70Z\" fill=\"#f4d03f\"/><path d=\"M82 70 Q100 58 118 70 L116 82 Q100 72 84 82Z\" fill=\"#5fae4e\"/><path d=\"M60 140 L72 90 L128 90 L140 140Z\" fill=\"#c9ccd1\"/><path d=\"M72 90 L128 90 L126 100 L74 100Z\" fill=\"#aeb3ba\"/><\/svg>"}, {"id": 2, "cat": 0, "name": "Шаурма из говядины", "desc": "Говядина, маринованный лук, томаты, соус чесночный", "price": 2500, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"150\" rx=\"70\" ry=\"10\" fill=\"#0002\"/><path d=\"M60 140 L80 40 Q100 25 120 40 L140 140 Z\" fill=\"#e9e3d6\"/><path d=\"M78 50 Q100 30 122 50 L118 70 Q100 58 82 70Z\" fill=\"#b5552d\"/><path d=\"M82 70 Q100 58 118 70 L116 82 Q100 72 84 82Z\" fill=\"#5fae4e\"/><path d=\"M60 140 L72 90 L128 90 L140 140Z\" fill=\"#c9ccd1\"/><path d=\"M72 90 L128 90 L126 100 L74 100Z\" fill=\"#aeb3ba\"/><\/svg>"}, {"id": 3, "cat": 0, "name": "Острая шаурма", "desc": "Курица, халапеньо, острый соус, огурцы", "price": 2100, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"150\" rx=\"70\" ry=\"10\" fill=\"#0002\"/><path d=\"M60 140 L80 40 Q100 25 120 40 L140 140 Z\" fill=\"#e9e3d6\"/><path d=\"M78 50 Q100 30 122 50 L118 70 Q100 58 82 70Z\" fill=\"#e2452b\"/><path d=\"M82 70 Q100 58 118 70 L116 82 Q100 72 84 82Z\" fill=\"#5fae4e\"/><path d=\"M60 140 L72 90 L128 90 L140 140Z\" fill=\"#c9ccd1\"/><path d=\"M72 90 L128 90 L126 100 L74 100Z\" fill=\"#aeb3ba\"/><\/svg>"}, {"id": 4, "cat": 1, "name": "Донер-бокс с рисом", "desc": "Курица, рис, салат, два соуса", "price": 2400, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"75\" ry=\"10\" fill=\"#0002\"/><path d=\"M35 80 L165 80 L150 145 L50 145Z\" fill=\"#fff\" stroke=\"#ddd\"/><ellipse cx=\"100\" cy=\"80\" rx=\"65\" ry=\"16\" fill=\"#efe6cf\"/><circle cx=\"80\" cy=\"76\" r=\"8\" fill=\"#5fae4e\"/><circle cx=\"118\" cy=\"74\" r=\"7\" fill=\"#e85d3f\"/><rect x=\"88\" y=\"68\" width=\"22\" height=\"9\" rx=\"4\" fill=\"#f4d03f\"/><\/svg>"}, {"id": 5, "cat": 1, "name": "Донер-бокс с фри", "desc": "Курица, картофель фри, сырный соус", "price": 2500, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"75\" ry=\"10\" fill=\"#0002\"/><path d=\"M35 80 L165 80 L150 145 L50 145Z\" fill=\"#fff\" stroke=\"#ddd\"/><ellipse cx=\"100\" cy=\"80\" rx=\"65\" ry=\"16\" fill=\"#f4c542\"/><circle cx=\"80\" cy=\"76\" r=\"8\" fill=\"#5fae4e\"/><circle cx=\"118\" cy=\"74\" r=\"7\" fill=\"#e85d3f\"/><rect x=\"88\" y=\"68\" width=\"22\" height=\"9\" rx=\"4\" fill=\"#f4d03f\"/><\/svg>"}, {"id": 6, "cat": 2, "name": "Чизбургер", "desc": "Говяжья котлета, сыр чеддер, соленья", "price": 2200, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"70\" ry=\"10\" fill=\"#0002\"/><path d=\"M40 95 Q100 25 160 95Z\" fill=\"#d89a4a\"/><rect x=\"38\" y=\"95\" width=\"124\" height=\"10\" rx=\"5\" fill=\"#5fae4e\"/><rect x=\"40\" y=\"105\" width=\"120\" height=\"16\" rx=\"7\" fill=\"#6b3a22\"/><rect x=\"42\" y=\"121\" width=\"116\" height=\"7\" fill=\"#f4d03f\"/><path d=\"M42 128 L158 128 Q158 145 100 145 Q42 145 42 128Z\" fill=\"#c98a3d\"/><\/svg>"}, {"id": 7, "cat": 2, "name": "Чикенбургер", "desc": "Хрустящая курица, салат, соус ранч", "price": 2000, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"70\" ry=\"10\" fill=\"#0002\"/><path d=\"M40 95 Q100 25 160 95Z\" fill=\"#d89a4a\"/><rect x=\"38\" y=\"95\" width=\"124\" height=\"10\" rx=\"5\" fill=\"#5fae4e\"/><rect x=\"40\" y=\"105\" width=\"120\" height=\"16\" rx=\"7\" fill=\"#d99b4f\"/><rect x=\"42\" y=\"121\" width=\"116\" height=\"7\" fill=\"#f4d03f\"/><path d=\"M42 128 L158 128 Q158 145 100 145 Q42 145 42 128Z\" fill=\"#c98a3d\"/><\/svg>"}, {"id": 8, "cat": 3, "name": "Картофель фри", "desc": "Порция 150 г", "price": 900, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"55\" ry=\"9\" fill=\"#0002\"/><rect x=\"62\" y=\"40\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(-12 66 110)\"/><rect x=\"75\" y=\"50\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(-8 79 110)\"/><rect x=\"88\" y=\"60\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(-4 92 110)\"/><rect x=\"101\" y=\"40\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(0 105 110)\"/><rect x=\"114\" y=\"50\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(4 118 110)\"/><rect x=\"127\" y=\"60\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(8 131 110)\"/><rect x=\"140\" y=\"40\" width=\"9\" height=\"70\" rx=\"3\" fill=\"#f4c542\" transform=\"rotate(12 144 110)\"/><path d=\"M58 90 L142 90 L132 148 L68 148Z\" fill=\"#e2452b\"/><\/svg>"}, {"id": 9, "cat": 3, "name": "Айран", "desc": "0,5 л", "price": 500, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"45\" ry=\"8\" fill=\"#0002\"/><rect x=\"108\" y=\"22\" width=\"6\" height=\"40\" fill=\"#fff\" stroke=\"#ddd\" transform=\"rotate(10 111 42)\"/><path d=\"M65 50 L135 50 L125 148 L75 148Z\" fill=\"#f1efe8\"/><rect x=\"62\" y=\"44\" width=\"76\" height=\"10\" rx=\"4\" fill=\"#fff\"/><path d=\"M70 85 L130 85 L127 110 L73 110Z\" fill=\"#fff8\"/><\/svg>"}, {"id": 10, "cat": 3, "name": "Морс клюквенный", "desc": "0,4 л, домашний", "price": 700, "svg": "<svg viewBox=\"0 0 200 170\" aria-hidden=\"true\"><ellipse cx=\"100\" cy=\"152\" rx=\"45\" ry=\"8\" fill=\"#0002\"/><rect x=\"108\" y=\"22\" width=\"6\" height=\"40\" fill=\"#fff\" stroke=\"#ddd\" transform=\"rotate(10 111 42)\"/><path d=\"M65 50 L135 50 L125 148 L75 148Z\" fill=\"#b3263f\"/><rect x=\"62\" y=\"44\" width=\"76\" height=\"10\" rx=\"4\" fill=\"#fff\"/><path d=\"M70 85 L130 85 L127 110 L73 110Z\" fill=\"#fff8\"/><\/svg>"}], "fields": ["Имя", "Адрес доставки или «самовывоз»", "Комментарий (без лука, позвонить и т.п.)"]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const cart={};
+document.getElementById('logo').textContent=D.name[0];
+document.getElementById('note').textContent=D.note;
+const chips=document.getElementById('chips');
+chips.innerHTML=D.cats.map((c,i)=>`<a href="#c${i}" data-i="${i}">${esc(c)}</a>`).join('');
+document.getElementById('f').innerHTML=D.fields.map((f,i)=>`<label for="f${i}">${esc(f)}</label>${i===D.fields.length-1?`<textarea id="f${i}" rows="2"></textarea>`:`<input id="f${i}">`}`).join('');
+function card(it){
+  const q=cart[it.id]||0;
+  const ctl=q?`<div class="step"><button type="button" data-m="${it.id}" aria-label="Меньше">−</button><span>${q}</span><button type="button" data-p="${it.id}" aria-label="Больше">+</button></div>`:`<button class="add" type="button" data-p="${it.id}">+</button>`;
+  return `<article class="card"><div class="pic">${it.svg}</div><div class="info"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small><div class="row"><span class="price">${fmt(it.price)}</span>${ctl}</div></div></article>`;
+}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  let h='';
+  D.cats.forEach((c,i)=>{
+    const its=D.items.filter(it=>it.cat===i&&(!q||(it.name+' '+it.desc).toLowerCase().includes(q)));
+    if(its.length)h+=`<h2 id="c${i}">${esc(c)}</h2><div class="grid">${its.map(card).join('')}</div>`;
+  });
+  document.getElementById('list').innerHTML=h||'<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>';
+  const ids=Object.keys(cart),n=ids.reduce((a,k)=>a+cart[k],0),s=ids.reduce((a,k)=>a+cart[k]*D.items[k].price,0);
+  document.getElementById('cart').hidden=!n;
+  document.getElementById('cnt').textContent=n+' шт.';
+  document.getElementById('sum').textContent=fmt(s);
+  document.getElementById('sum2').textContent=fmt(s);
+  document.getElementById('lines').innerHTML=ids.map(k=>`<div class="li"><span>${esc(D.items[k].name)} × ${cart[k]}</span><span>${fmt(cart[k]*D.items[k].price)}</span></div>`).join('');
+  link();
+}
+function link(){
+  const ids=Object.keys(cart);
+  let t=`Здравствуйте! Заказ из каталога ${D.name}:\n`;
+  ids.forEach((k,i)=>{t+=`${i+1}. ${D.items[k].name} × ${cart[k]} = ${fmt(cart[k]*D.items[k].price)}\n`});
+  t+=`Итого: ${fmt(ids.reduce((a,k)=>a+cart[k]*D.items[k].price,0))}\n`;
+  D.fields.forEach((f,i)=>{const v=document.getElementById('f'+i).value.trim();if(v)t+=`${f}: ${v}\n`});
+  document.getElementById('send').href=`https://wa.me/${D.phone}?text=${encodeURIComponent(t)}`;
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');
+  if(p){cart[p.dataset.p]=(cart[p.dataset.p]||0)+1;render()}
+  if(m){const k=m.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];render()}
+});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('f').addEventListener('input',link);
+document.getElementById('openCart').onclick=()=>{document.getElementById('sheet').hidden=false};
+document.getElementById('close').onclick=()=>{document.getElementById('sheet').hidden=true};
+document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){chips.querySelectorAll('a').forEach(a=>a.classList.toggle('on','c'+a.dataset.i===en.target.id))}}),{rootMargin:'-120px 0px -70% 0px'});
+render();
+document.querySelectorAll('h2').forEach(h=>io.observe(h));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qolay Catalog — каталоги с заказом в WhatsApp</title>
+<meta name="description" content="Электронные каталоги для бизнеса в Казахстане: клиент выбирает сам, заказ приходит в WhatsApp.">
+<meta property="og:title" content="Qolay Catalog — каталог с заказом в WhatsApp">
+<meta property="og:description" content="Клиент выбирает сам — заказ приходит в WhatsApp. Бесплатное демо за 24 часа.">
+<meta property="og:image" content="media/post01.png">
+<link rel="icon" href="media/avatar.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0E5A4A;--mint:#E7F4EF;--co:#FF6B4A;--ink:#0f1f1b}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+.w{max-width:960px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header{background:var(--em);color:#fff;padding:calc(env(safe-area-inset-top) + 28px) 0 40px}
+.logo{display:flex;align-items:center;gap:12px;font:800 20px Montserrat,sans-serif}
+.logo img{width:44px;height:44px;border-radius:50%}
+h1{font:800 clamp(32px,7vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:-.02em;margin:28px 0 14px}
+h1 span{color:var(--co)}
+.lead{font-size:18px;color:#d6efe6;max-width:560px}
+.btn{display:inline-block;margin-top:24px;background:var(--co);color:#fff;text-decoration:none;font:700 18px Inter,sans-serif;padding:16px 26px;border-radius:999px}
+h2{font:800 28px/1.1 Montserrat,sans-serif;margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--mint);border-radius:18px;overflow:hidden}
+.card img{width:100%;height:300px;object-fit:cover;object-position:top;display:block}
+.card div{padding:14px 16px}
+.card b{font-size:17px}.card small{display:block;color:#4b605a}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.steps p{background:var(--mint);border-radius:14px;padding:16px;counter-increment:s}
+.steps p::before{content:counter(s);display:block;font:800 28px Montserrat;color:var(--co)}
+footer{margin-top:48px;background:var(--em);color:#d6efe6;padding:32px 0 calc(env(safe-area-inset-bottom) + 32px);text-align:center}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="logo"><img src="media/avatar.png" alt="">Qolay Catalog</div>
+<h1>Клиент выбирает сам. <span>Заказ приходит в WhatsApp.</span></h1>
+<p class="lead">Электронные каталоги для кафе, шаурмичных, цветочных, парфюмерии, одежды и мебели. Работаем по всему Казахстану.</p>
+<a class="btn" href="https://wa.me/77066816751?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0">Бесплатное демо за 24 часа</a>
+</div></header>
+<main class="w">
+<h2>Примеры каталогов</h2>
+<p style="margin-bottom:16px;color:#4b605a">Откройте и попробуйте оформить заказ, как ваш клиент. Названия заведений — демонстрационные.</p>
+<div class="grid">
+<a class="card" href="demo/shawarma/"><img src="media/shots/shawarma.png" alt="Каталог шаурмичной"><div><b>Шаурмичная</b><small>Меню, доставка, заказ в 2 нажатия</small></div></a>
+<a class="card" href="demo/flowers/"><img src="media/shots/flowers.png" alt="Каталог цветочного магазина"><div><b>Цветочный магазин</b><small>Букеты, адрес и открытка в заказе</small></div></a>
+<a class="card" href="demo/perfume/"><img src="media/shots/perfume.png" alt="Каталог парфюмерии"><div><b>Парфюмерия на разлив</b><small>Сотни ароматов с поиском</small></div></a>
+</div>
+<h2>Как это работает</h2>
+<div class="steps">
+<p>Клиент открывает ссылку из вашего Instagram</p>
+<p>Выбирает товары с фото и ценами</p>
+<p>Пишет адрес и комментарий</p>
+<p>Вам приходит готовый заказ в WhatsApp</p>
+</div>
+</main>
+<footer><div class="w">
+<p>Qolay Catalog · Instagram <a href="https://instagram.com/qolay.catalog">@qolay.catalog</a></p>
+<p>WhatsApp: <a href="https://wa.me/77066816751">+7 706 681 6751</a></p>
+</div></footer>
+</body>
+</html>
