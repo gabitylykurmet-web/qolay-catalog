@@ -1,0 +1,144 @@
+{
+ "duration": 48.3,
+ "audio": "vo.mp3",
+ "scene_modules": [
+  "khubayb_scenes"
+ ],
+ "shots": [
+  {
+   "scene": "k1",
+   "start": 0,
+   "end": 3.5,
+   "cut": false
+  },
+  {
+   "scene": "k2",
+   "start": 3.5,
+   "end": 6.7,
+   "cut": false
+  },
+  {
+   "scene": "n_story",
+   "start": 6.7,
+   "end": 9.7,
+   "cut": false
+  },
+  {
+   "scene": "k3b",
+   "start": 9.7,
+   "end": 12.2,
+   "cut": false
+  },
+  {
+   "scene": "k4",
+   "start": 12.2,
+   "end": 16.95,
+   "cut": false
+  },
+  {
+   "scene": "k5",
+   "start": 16.95,
+   "end": 19.15,
+   "cut": false
+  },
+  {
+   "scene": "k5b",
+   "start": 19.15,
+   "end": 23.08,
+   "cut": true
+  },
+  {
+   "scene": "k6",
+   "start": 23.08,
+   "end": 29.25,
+   "cut": false
+  },
+  {
+   "scene": "k7",
+   "start": 29.25,
+   "end": 32.76,
+   "cut": false
+  },
+  {
+   "scene": "k8",
+   "start": 32.76,
+   "end": 35.96,
+   "cut": false
+  },
+  {
+   "scene": "k9",
+   "start": 35.96,
+   "end": 40.52,
+   "cut": false
+  },
+  {
+   "scene": "k10",
+   "start": 40.52,
+   "end": 44.12,
+   "cut": false
+  },
+  {
+   "scene": "k11",
+   "start": 44.12,
+   "end": 48.3,
+   "cut": false
+  }
+ ],
+ "cards": [
+  {
+   "kind": "name",
+   "start": 6.8,
+   "end": 9.3,
+   "lines": [
+    "KHUBAYB IBN ADI"
+   ]
+  },
+  {
+   "kind": "quote",
+   "start": 19.2,
+   "end": 23.05,
+   "lines": [
+    "\u201cBy Allah, I never saw a captive better than Khubayb.\u201d"
+   ],
+   "hide_subs": true
+  },
+  {
+   "kind": "source",
+   "start": 26.0,
+   "end": 29.2,
+   "lines": [
+    "Sahih al-Bukhari 3045"
+   ],
+   "y": 960,
+   "x0": 370
+  },
+  {
+   "kind": "quote",
+   "start": 30.1,
+   "end": 32.7,
+   "lines": [
+    "\u201cIt was provision Allah gave to Khubayb.\u201d"
+   ],
+   "hide_subs": true
+  },
+  {
+   "kind": "source",
+   "start": 37.0,
+   "end": 40.4,
+   "lines": [
+    "Sahih al-Bukhari 3045"
+   ],
+   "y": 960,
+   "x0": 370
+  },
+  {
+   "kind": "pop",
+   "start": 45.7,
+   "end": 48.3,
+   "lines": [
+    "Who provides for you?"
+   ],
+   "y": 220
+  }
+ ]
+}

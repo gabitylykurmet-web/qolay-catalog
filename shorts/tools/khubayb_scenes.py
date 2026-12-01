@@ -341,6 +341,7 @@ SCENES.update({
     "k3b": _n(k_road, "nod", 1200, 0.06),
     "k4": _n(k_prison, "awe", 1180, 0.1),
     "k5": _n(k_window, "nod", 1120, 0.08),
+    "k5b": _n(k_window, "awe", 1140, 0.1, 540, 1.4),
     "k6": _n(k_grapes, "shock", 1180, 0.12),
     "k7": _n(k_rizq, "awe", 1150, 0.08),
     "k8": _n(k_mat, "nod", 1150, 0.06),
