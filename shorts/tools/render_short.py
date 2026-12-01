@@ -23,7 +23,7 @@ dur = spec["duration"]
 
 # ---- images: cover-fit into a 9:16 canvas with headroom for zoom
 src = {}
-for k, f in spec["images"].items():
+for k, f in spec.get("images", {}).items():
     im = Image.open(f).convert("RGB")
     th = 2880                          # scale to a fixed height; landscape images keep full width for panning
     s = max(th / im.height, 1620 / im.width)
@@ -32,7 +32,12 @@ for k, f in spec["images"].items():
 def ease(u):
     return u * u * (3 - 2 * u)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stickman_scenes
+
 def shot_frame(sh, t):
+    if "scene" in sh:
+        return stickman_scenes.SCENES[sh["scene"]](max(0.0, t - sh["start"]), sh["end"] - sh["start"])
     u = ease(min(1, max(0, (t - sh["start"]) / max(0.01, sh["end"] - sh["start"]))))
     a, b = sh["from"], sh["to"]
     cx = a[0] + (b[0] - a[0]) * u; cy = a[1] + (b[1] - a[1]) * u; z = a[2] + (b[2] - a[2]) * u
@@ -86,6 +91,9 @@ def draw_subs(fr, t):
             total = sum(widths) + sp * (len(toks) - 1)
             scale = min(1, (SAFE_R - SAFE_L) / total)
             x = SAFE_L + ((SAFE_R - SAFE_L) - total * scale) / 2
+            pill = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(pill)
+            pd.rounded_rectangle([x - 28, SUB_BASE - 92 * scale, x + total * scale + 28, SUB_BASE + 22], radius=26, fill=(8, 14, 40, 150))
+            fr.paste(pill, (0, 0), pill); d = ImageDraw.Draw(fr)
             for (tx, j), wdt in zip(toks, widths):
                 active = c[j]["start"] <= t
                 col = (255, 214, 64) if active and t < c[j]["end"] + 0.15 else ((255, 255, 255) if active else (225, 225, 225))
