@@ -21,7 +21,7 @@ If a file you need is missing, report it as a REVISE item and do not guess its c
 4. **Accuracy:** independently re-check every Quran reference (surah:ayah, meaning matches the text) and every hadith (collection, number, grading: sahih or hasan only, no fabricated or weak material presented as authentic). Re-check every Sahaba or Salaf story against a named source. Follow Ahl as-Sunnah wal-Jama'ah. Mark anything you cannot verify as REVISE.
 5. **No depiction:** no prophets, angels or Sahaba shown in any form. The stickman stays faceless. No music anywhere: voice and SFX only.
 6. **Language:** natural US English, no clickbait or false promises. The Russian translation matches the English.
-7. **Storyboard:** every scene is 9:16, matches its voiceover segment, and has usable Veo/Flow prompts.
+7. **Storyboard:** every scene is 9:16 and matches its voiceover segment. The user's standing choice is option A: AI still images animated with ffmpeg, not video models. Check that each image prompt is usable, forbids people, hands and silhouettes, and asks for **no rendered text**. All text must be added as overlays.
 8. **Packaging:** the title is ≤ 70 chars and honest. The description ends with 3–5 hashtags. There is NO separate YouTube Studio tags list. Buffer fields are ready: `type: short`, `title`, `categoryId` (27 Education or 22 People & Blogs), `isAiGenerated: true`, `madeForKids: false`.
 9. **Schedule:** the proposed time is US prime time (about 12:00–15:00 or 19:00–21:00 America/New_York) and is given in Asia/Almaty too.
 

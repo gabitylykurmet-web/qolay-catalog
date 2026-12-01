@@ -6,7 +6,9 @@
 **Description (EN):**
 When the Prophet ﷺ called for charity, Abu Bakr (may Allah be pleased with him) brought everything he had. Asked what he left for his family, he said: "I have left them Allah and His Messenger." (Jami' at-Tirmidhi 3675)
 
-In the cave during the Hijrah, the Prophet ﷺ told him: "What do you think of two, the third of whom is Allah?" (Sahih al-Bukhari 3653; Quran 9:40)
+In the cave during the Hijrah, the Prophet ﷺ told him: "What do you think of two, the third of whom is Allah?" (Sahih al-Bukhari 3653; Sahih Muslim 2381)
+
+"Do not grieve; indeed Allah is with us." (Quran 9:40)
 
 What would you give for what you believe? 👇
 
@@ -14,6 +16,7 @@ What would you give for what you believe? 👇
 
 **Buffer fields:**
 - channel: Sunnah Insights (YouTube)
+- title: He Gave Away Everything He Owned — Abu Bakr's Loyalty
 - type: short
 - categoryId: 27 (Education)
 - isAiGenerated: true
@@ -21,3 +24,5 @@ What would you give for what you believe? 👇
 - privacy: public
 
 **Proposed slot:** Wed 2026-12-02 at 12:30 America/New_York, which is 22:30 Asia/Almaty (lunch-time peak for US viewers).
+
+**Описание (RU, для вас):** Когда Пророк ﷺ призвал к пожертвованию, Абу Бакр принёс всё, что имел. На вопрос, что он оставил семье, он ответил: «Я оставил им Аллаха и Его Посланника» (ат-Тирмизи 3675). В пещере во время хиджры Пророк ﷺ сказал ему: «Что ты думаешь о двоих, третий из которых — Аллах?» (аль-Бухари 3653; Муслим 2381). «Не печалься, воистину, Аллах с нами» (Коран 9:40). Что бы отдал ты ради того, во что веришь?
