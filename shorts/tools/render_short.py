@@ -13,7 +13,7 @@ W, H, FPS = 1080, 1920, 30
 INTER = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 AMIRI = "/usr/share/fonts/opentype/fonts-hosny-amiri/Amiri-Bold.ttf"
-SAFE_L, SAFE_R = 70, W - 170          # keep the right 15% clear of text
+SAFE_L, SAFE_R = 70, 890          # keep the right 15% clear of text
 SUB_BASE = 1430                       # subtitle baseline (<= 1440)
 
 spec_path, wd, out = sys.argv[1:4]
@@ -89,7 +89,7 @@ def draw_subs(fr, t):
             sp = 18
             widths = [(d.textlength(tx, font=f_saw if tx.startswith("ﷺ") else f_sub)) for tx, _ in toks]
             total = sum(widths) + sp * (len(toks) - 1)
-            scale = min(1, (SAFE_R - SAFE_L) / total)
+            scale = min(1, (SAFE_R - SAFE_L - 60) / total)
             x = SAFE_L + ((SAFE_R - SAFE_L) - total * scale) / 2
             pill = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(pill)
             pd.rounded_rectangle([x - 28, SUB_BASE - 92 * scale, x + total * scale + 28, SUB_BASE + 22], radius=26, fill=(8, 14, 40, 150))
@@ -125,7 +125,8 @@ def draw_cards(fr, t):
         a = min(1, (t - cd["start"]) / 0.25, (cd["end"] - t) / 0.25)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
         kind = cd["kind"]; font = f_card[kind]
-        maxw = SAFE_R - SAFE_L - 60
+        L0 = cd.get("x0", SAFE_L)
+        maxw = SAFE_R - L0 - 60
         lines = []
         for ln in cd["lines"]:
             lines += [(x, font if not ln.startswith("~") else f_card_small) for x in wrap(d, ln.lstrip("~"), font if not ln.startswith("~") else f_card_small, maxw)]
@@ -133,13 +134,13 @@ def draw_cards(fr, t):
         bh = sum(lh) + 60
         y0 = cd.get("y", {"source": 980, "name": 380, "pop": 560, "quote": 520}[kind])
         if kind != "pop":
-            d.rounded_rectangle([SAFE_L, y0, SAFE_R, y0 + bh], radius=28,
-                                fill=(10, 14, 30, int(185 * a)), outline=(30, 79, 216, int(255 * a)) if kind != "source" else None, width=5)
+            d.rounded_rectangle([L0, y0, SAFE_R, y0 + bh], radius=28,
+                                fill=(10, 14, 30, int(245 * a)), outline=(30, 79, 216, int(255 * a)) if kind != "source" else None, width=5)
         y = y0 + 30
         for (tx, fn), h_ in zip(lines, lh):
             tx = tx.replace("\u00a0", " "); tw = d.textlength(tx, font=fn)
             col = (255, 214, 64, int(255 * a)) if kind == "pop" else (255, 255, 255, int(255 * a))
-            d.text((SAFE_L + (SAFE_R - SAFE_L - tw) / 2, y), tx, font=fn, fill=col,
+            d.text((L0 + (SAFE_R - L0 - tw) / 2, y), tx, font=fn, fill=col,
                    stroke_width=6 if kind == "pop" else 0, stroke_fill=(0, 0, 0, int(255 * a)))
             y += h_
         fr.paste(layer, (0, 0), layer)
@@ -165,7 +166,6 @@ for i in range(n):
     if sh.get("flash") and t - sh["start"] < 0.18:
         fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), 0.45 * (1 - (t - sh["start"]) / 0.18))
     # fade in/out
-    if t < 0.15: fr = Image.blend(Image.new("RGB", (W, H)), fr, t / 0.15)
     draw_cards(fr, t)
     draw_subs(fr, t)
     ff.stdin.write(fr.tobytes())

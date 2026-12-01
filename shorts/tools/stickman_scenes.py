@@ -103,14 +103,14 @@ def s_hook(t, dur):
     im = background(); d = ImageDraw.Draw(im)
     ground(d)
     u = ease(t / 0.4)
-    sm = stickman(d, 420, 1230, 1.0, {"ua_r": lerp(60, -20, u), "la_r": lerp(60, -40, u), "ua_l": 120, "la_l": 110})
-    hx, hy = sm["hand_r"]
-    # bag upside down at hand
-    d.ellipse([hx - 70, hy - 20, hx + 70, hy + 110], fill=(150, 95, 50), outline=WHITE, width=8)
+    hx, hy = 540, 700 - 20 * math.sin(t * 3)
+    # pouch tipped upside down, coins pouring out (no figure)
+    d.ellipse([hx - 110, hy - 40, hx + 110, hy + 160], fill=(150, 95, 50), outline=WHITE, width=10)
+    d.polygon([(hx - 50, hy + 150), (hx + 50, hy + 150), (hx + 35, hy + 200), (hx - 35, hy + 200)], fill=(150, 95, 50), outline=WHITE)
     random.seed(3)
     pile = 0
-    for i in range(70):
-        t0 = 0.25 + i * 0.022
+    for i in range(90):
+        t0 = -0.6 + i * 0.022
         if t < t0: continue
         ft = t - t0
         x0 = hx + random.uniform(-40, 40); vy = random.uniform(80, 200); vx = random.uniform(-160, 160)
@@ -145,7 +145,6 @@ def s_story_frame(t, dur):
             d.line([px + 15, fy1 - 260, px + 15 + 110 * math.cos(r), fy1 - 260 + 45 * math.sin(r) - 10], fill=(40, 90, 40), width=12)
     d.rounded_rectangle([fx0, fy0, fx1, fy1], radius=30, outline=WHITE, width=12)
     ground(d, 1700)
-    stickman(d, 820, 1460, 0.8, {"ua_l": -150, "la_l": -160, "ua_r": 80, "la_r": 90})
     return im
 
 def s_two_pouches(t, dur, half_focus=False):
@@ -162,7 +161,6 @@ def s_two_pouches(t, dur, half_focus=False):
     pouch(d, X(820), Y(1250), z, fill_u * 2 * 0.5)
     if not half_focus:
         ground(d, 1560)
-        stickman(d, 160, 1300, 0.8, {"head_tilt": math.sin(t * 2) * 8, "ua_l": 120, "la_l": 110, "ua_r": -10, "la_r": 10})
         # falling coins into right pouch
         k = int(t * 3)
         for i in range(k):
@@ -196,7 +194,6 @@ def s_all_pile(t, dur):
         if sy > top:
             d.ellipse([sx - 90, sy - 120, sx + 90, sy + 40], fill=(170, 140, 100), outline=WHITE, width=8)
     jump = abs(math.sin(min(t, 0.6) * math.pi / 0.6)) * 60
-    stickman(d, 170, 1300 - jump, 0.75, {"ua_l": -120, "la_l": -110, "ua_r": -60, "la_r": -70, "torso": -100})
     return glow(im, (560, top + 150), 300, GOLD, 0.5 * u)
 
 def s_lamp(t, dur, close=False):
@@ -215,9 +212,6 @@ def s_lamp(t, dur, close=False):
     d.polygon([(fx - 18 * z, fy - 20 * z), (fx + 18 * z, fy - 20 * z), (fx, fy - 20 * z - 70 * z * fl)], fill=(255, 210, 80))
     im = glow(im, (fx, fy - 60 * z), int(330 * fl * z), (255, 170, 60), 0.7)
     d = ImageDraw.Draw(im)
-    if not close:
-        # sitting stickman (narrator), thinking
-        stickman(d, 260, 1450, 0.75, {"ul_l": 10, "ll_l": 90, "ul_r": -5, "ll_r": 95, "ua_l": 60, "la_l": -60, "ua_r": 70, "la_r": 20, "head_tilt": 10 + 4 * math.sin(t * 1.5)})
     return im
 
 def s_book(t, dur):
@@ -233,7 +227,6 @@ def s_book(t, dur):
     px = bx + 380 * math.cos(u * math.pi)
     d.polygon([(bx, by - 200), (px, by - 240 + 40 * math.sin(u * math.pi)), (px, by + 180 - 40 * math.sin(u * math.pi)), (bx, by + 220)], fill=(255, 252, 245), outline=(200, 190, 170))
     d.rectangle([bx - 400, by + 200, bx + 400, by + 240], fill=(120, 60, 40), outline=WHITE, width=6)
-    stickman(d, 540, 1780, 0.7, {"ua_l": -130, "la_l": -80, "ua_r": -50, "la_r": -100, "head_tilt": 0})
     return im
 
 def s_cave(t, dur, close=False):
@@ -279,8 +272,7 @@ def s_sky(t, dur):
         x = 900 - st * 900; y = 200 + st * 300
         d.line([x, y, x + 140, y - 47], fill=WHITE, width=5)
     d.polygon([(0, 1500), (300, 1380), (600, 1460), (900, 1360), (W, 1420), (W, H), (0, H)], fill=(15, 20, 45))
-    stickman(d, 300, 1500, 0.7, {"torso": -80, "head_tilt": -25, "ua_l": 120, "la_l": 100, "ua_r": -40, "la_r": -60})
-    return glow(im, (700, 500), 300, (120, 140, 255), 0.35)
+    return glow(im, (700, 500), 300, (120, 140, 255), 0.25)
 
 def s_road(t, dur):
     """Two lines of footprints side by side on a road to sunrise; narrator walks."""
@@ -292,7 +284,8 @@ def s_road(t, dur):
     d.polygon([(0, 1050), (300, 960), (560, 1020), (820, 940), (W, 1000), (W, 1100), (0, 1100)], fill=(190, 110, 80))
     d.rectangle([0, 1080, W, H], fill=(232, 190, 120))
     d.polygon([(470, 1080), (610, 1080), (1000, H), (80, H)], fill=(215, 170, 100))
-    for i in range(14):
+    shown = int(4 + 10 * min(1, t / max(0.1, dur * 0.8)))
+    for i in range(shown):
         k = i / 13; y = lerp(1880, 1120, k); s = lerp(1.0, 0.3, k)
         for side in (-1, 1):
             x = 540 + side * lerp(150, 40, k) + (12 if i % 2 else -12) * s
@@ -302,10 +295,10 @@ def s_road(t, dur):
 def s_charity(t, dur):
     """Stickman drops a coin into a charity box; heart pulses."""
     im = background(); d = ImageDraw.Draw(im)
-    ground(d, 1500)
+    ground(d, 1200)
     u = ease(min(1, t / 0.8))
-    sm = stickman(d, 400, 1240, 1.0, {"ua_r": lerp(60, -5, u), "la_r": lerp(80, 5, u), "ua_l": 115, "la_l": 105})
-    bx, by = 700, 1260
+    sm = stickman(d, 400, 940, 1.0, {"ua_r": lerp(60, -5, u), "la_r": lerp(80, 5, u), "ua_l": 115, "la_l": 105})
+    bx, by = 700, 960
     d.rectangle([bx - 130, by, bx + 130, by + 240], fill=(255, 255, 255), outline=WHITE)
     d.rectangle([bx - 130, by, bx + 130, by + 240], outline=BLUE_D, width=8)
     d.line([bx - 50, by + 4, bx + 50, by + 4], fill=BLUE_D, width=12)
@@ -329,3 +322,59 @@ SCENES = {
     "book": s_book, "cave": s_cave, "cave_close": lambda t, dur: s_cave(t, dur, close=True),
     "sky": s_sky, "road": s_road, "charity": s_charity,
 }
+
+
+# ---------------- narrator layout: story in a framed panel, faceless narrator reacts outside it
+PANEL = (60, 100, 1020, 900)   # x0, y0, x1, y1 on the final frame
+NARR_POSES = {
+    "shock":   {"ua_l": -130, "la_l": -110, "ua_r": -50, "la_r": -70},
+    "think":   {"ua_l": 110, "la_l": 100, "ua_r": -120, "la_r": 160, "head_tilt": 8},
+    "point":   {"ua_l": 110, "la_l": 100, "ua_r": -40, "la_r": -55},
+    "hands":   {"ua_l": 150, "la_l": 175, "ua_r": 30, "la_r": 5},
+    "awe":     {"ua_l": 140, "la_l": 120, "ua_r": 40, "la_r": 60, "head_tilt": -20},
+    "nod":     {"ua_l": 105, "la_l": 95, "ua_r": 75, "la_r": 85},
+}
+
+def narrated(scene_fn, t, dur, pose="point", focus_y=1180, push=0.08, focus_x=540, base_z=1.0):
+    full = scene_fn(t, dur)
+    x0, y0, x1, y1 = PANEL
+    pw, ph = x1 - x0, y1 - y0
+    z = base_z + push * ease(t / max(dur, 0.1))
+    cw = W / z; ch = cw * ph / pw
+    cy = min(max(focus_y, ch / 2), H - ch / 2)
+    cx = min(max(focus_x, cw / 2), W - cw / 2)
+    crop = full.resize((pw, ph), Image.LANCZOS, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    im = background(); d = ImageDraw.Draw(im)
+    # drop shadow + panel
+    sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).rounded_rectangle([x0 + 14, y0 + 20, x1 + 14, y1 + 20], radius=36, fill=140)
+    im = Image.composite(Image.new("RGB", (W, H), (5, 12, 50)), im, sh.filter(ImageFilter.GaussianBlur(18)))
+    mask = Image.new("L", (pw, ph), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw, ph], radius=36, fill=255)
+    im.paste(crop, (x0, y0), mask)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=36, outline=WHITE, width=10)
+    # narrator, bottom-left, gentle idle bob
+    bob = 6 * math.sin(t * 3)
+    p = dict(NARR_POSES.get(pose, NARR_POSES["point"]))
+    if pose == "shock": bob -= 18 * abs(math.sin(min(t, 0.5) * math.pi / 0.5))
+    if pose == "nod": p["head_tilt"] = 10 * math.sin(t * 4)
+    stickman(d, 175, 1150 + bob, 0.62, p)
+    d.line([60, 1320, 330, 1320], fill=WHITE, width=6)
+    return im
+
+def _n(fn, pose, focus_y=1180, push=0.08, focus_x=540, base_z=1.0):
+    return lambda t, dur: narrated(fn, t, dur, pose, focus_y, push, focus_x, base_z)
+
+SCENES.update({
+    "n_hook": _n(s_hook, "shock", 1050),
+    "n_story": _n(s_story_frame, "point", 1060, 0.05, 540, 1.3),
+    "n_pouches": _n(s_two_pouches, "think", 1150),
+    "n_half": _n(SCENES["half"], "think", 1100, 0.1, 820),
+    "n_pile": _n(s_all_pile, "shock", 1180),
+    "n_lamp": _n(s_lamp, "hands", 1150),
+    "n_lamp_close": _n(SCENES["lamp_close"], "hands", 1480, 0.08, 470, 1.25),
+    "n_book": _n(s_book, "nod", 1150),
+    "n_cave": _n(s_cave, "awe", 1150),
+    "n_cave_close": _n(SCENES["cave_close"], "shock", 1250, 0.2),
+    "n_sky": _n(s_sky, "awe", 900, 0.1),
+    "n_road": _n(s_road, "nod", 1300, 0.2),
+})
