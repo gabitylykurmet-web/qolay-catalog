@@ -357,8 +357,8 @@ def narrated(scene_fn, t, dur, pose="point", focus_y=1180, push=0.08, focus_x=54
     p = dict(NARR_POSES.get(pose, NARR_POSES["point"]))
     if pose == "shock": bob -= 18 * abs(math.sin(min(t, 0.5) * math.pi / 0.5))
     if pose == "nod": p["head_tilt"] = 10 * math.sin(t * 4)
-    stickman(d, 175, 1150 + bob, 0.62, p)
-    d.line([60, 1320, 330, 1320], fill=WHITE, width=6)
+    stickman(d, 175, 1165 + bob, 0.62, p)
+    d.line([60, 1333, 330, 1333], fill=WHITE, width=6)
     return im
 
 def _n(fn, pose, focus_y=1180, push=0.08, focus_x=540, base_z=1.0):

@@ -18,7 +18,7 @@
    "cut": false
   },
   {
-   "scene": "n_story",
+   "scene": "k3a",
    "start": 6.7,
    "end": 9.7,
    "cut": false
@@ -81,7 +81,7 @@
    "scene": "k11",
    "start": 44.12,
    "end": 48.3,
-   "cut": false
+   "cut": true
   }
  ],
  "cards": [
@@ -91,7 +91,9 @@
    "end": 9.3,
    "lines": [
     "KHUBAYB IBN ADI"
-   ]
+   ],
+   "y": 960,
+   "x0": 370
   },
   {
    "kind": "quote",
@@ -138,7 +140,7 @@
    "lines": [
     "Who provides for you?"
    ],
-   "y": 220
+   "y": 120
   }
  ]
 }

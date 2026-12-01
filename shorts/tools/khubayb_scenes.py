@@ -6,7 +6,7 @@ Importing this module adds its scenes to stickman_scenes.SCENES.
 """
 import math, random
 from PIL import Image, ImageDraw, ImageFilter
-from stickman_scenes import (W, H, BLUE, BLUE_D, NAVY, WHITE, GOLD, GOLD_D, SAND,
+from stickman_scenes import (s_story_frame, W, H, BLUE, BLUE_D, NAVY, WHITE, GOLD, GOLD_D, SAND,
                              SCENES, background, glow, stickman, star, ease, lerp, _n)
 
 IRON = (150, 160, 180)
@@ -146,7 +146,7 @@ def k_road(t, dur):
     for i in range(14):  # dunes
         x = random.randrange(0, W); y = random.randrange(780, 1700)
         d.arc([x - 140, y - 40, x + 140, y + 40], 200, 340, fill=(190, 140, 80), width=6)
-    tx, ty = 760, 900  # town
+    tx, ty = 760, 1000  # town
     for dx, w, h in [(-110, 90, 80), (-20, 110, 120), (90, 90, 90)]:
         d.rectangle([tx + dx, ty - h, tx + dx + w, ty], fill=(150, 100, 70), outline=WHITE, width=5)
     pts = [(200, 1650), (300, 1500), (240, 1360), (420, 1260), (520, 1120), (660, 1040), (tx, ty + 20)]
@@ -161,10 +161,10 @@ def k_road(t, dur):
             x, y = a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v
             d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(170, 40, 40))
         acc += seg
-    if u > 0.95:  # padlock pops above the town
-        p = min(1, (t - dur * 0.76) / 0.25) if dur > 0 else 1
+    if t > dur * 0.55:  # padlock pops above the town
+        p = min(1, (t - dur * 0.55) / 0.25)
         s = max(0.01, p) * (1 + 0.08 * math.sin(t * 8))
-        px, py = tx, ty - 200
+        px, py = tx, ty - 130
         d.arc([px - 40 * s, py - 90 * s, px + 40 * s, py], 180, 360, fill=IRON, width=max(2, int(14 * s)))
         d.rounded_rectangle([px - 60 * s, py - 30 * s, px + 60 * s, py + 80 * s], radius=int(16 * s), fill=(200, 170, 60), outline=WHITE, width=max(2, int(6 * s)))
     return im
@@ -275,63 +275,76 @@ def prayer_mat(d, cx, cy, w, h, col=(30, 120, 90)):
             d.line([x, y, x, y + k * h * 0.05], fill=WHITE, width=max(2, int(w / 120)))
 
 
+from PIL import ImageFont
+_F2 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", 120)
+
+
 def k_mat(t, dur):
-    """An empty prayer mat; morning light spreads across it; two soft rings pulse."""
+    """An empty prayer mat, centred; a sun disc and diagonal rays land across it; a "2" pulses in rings."""
     im = background((60, 90, 190), BLUE_D); d = ImageDraw.Draw(im)
-    d.rectangle([0, 1180, W, H], fill=(200, 170, 130))
-    d.rounded_rectangle([680, 700, 900, 1020], radius=110, fill=(255, 236, 180), outline=WHITE, width=8)
+    d.rectangle([0, 1120, W, H], fill=(200, 170, 130))
     u = ease(t / max(dur, 0.1))
-    beam = Image.new("L", (W, H), 0); bd = ImageDraw.Draw(beam)
-    bd.polygon([(680, 1020), (900, 1020), (lerp(700, 520, u) + 380, 1700), (lerp(700, 260, u), 1700)], fill=int(110 + 60 * u))
-    im = Image.composite(Image.new("RGB", (W, H), (255, 236, 180)), im, beam.filter(ImageFilter.GaussianBlur(30)))
-    d = ImageDraw.Draw(im)
-    prayer_mat(d, 470, 1330, 300, 460)
-    for k, ph in enumerate((0.0, 0.5)):  # two pulses = two rak'ahs
-        p = ((t * 0.7 + ph) % 1.0)
-        rr = 60 + 260 * p
-        d.ellipse([470 - rr, 1330 - rr, 470 + rr, 1330 + rr], outline=(255, 230, 150), width=max(1, int(8 * (1 - p))))
+    rays = Image.new("L", (W, H), 0); rd = ImageDraw.Draw(rays)
+    for k in range(5):
+        x0 = 900 + k * 30
+        rd.polygon([(x0, 760), (x0 + 30, 760), (360 + k * 90 + 60, 1480), (300 + k * 90, 1480)], fill=int((70 + 50 * u) * (1 if k % 2 else 0.7)))
+    im = Image.composite(Image.new("RGB", (W, H), (255, 236, 180)), im, rays.filter(ImageFilter.GaussianBlur(22)))
+    im = glow(im, (930, 760), 160, (255, 240, 190), 0.9); d = ImageDraw.Draw(im)
+    d.ellipse([870, 700, 990, 820], fill=(255, 240, 190))
+    cx, cy = 540, 1250
+    prayer_mat(d, cx, cy, 280, 400)
+    for ph in (0.0, 0.5):
+        p_ = (t * 0.7 + ph) % 1.0; rr = 80 + 200 * p_
+        d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=(255, 230, 150), width=max(1, int(8 * (1 - p_))))
+    s = 1 + 0.1 * math.sin(t * 5)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", int(120 * s))
+    d.text((cx, cy + 20), "2", font=f, fill=(255, 220, 90), anchor="mm", stroke_width=6, stroke_fill=(40, 30, 10))
     return im
 
 
 def k_mats(t, dur):
-    """Prayer mats appear one by one in a long row into the distance."""
+    """Prayer mats appear one by one side by side along a diagonal row receding into the distance."""
     im = background((50, 80, 190), BLUE_D); d = ImageDraw.Draw(im)
-    d.polygon([(0, 1000), (W, 1000), (W, H), (0, H)], fill=(196, 166, 126))
-    im = glow(im, (540, 960), 280, (255, 236, 180), 0.8); d = ImageDraw.Draw(im)
-    d.line([0, 1000, W, 1000], fill=WHITE, width=5)
-    n = 9
-    shown = min(n, 1 + int(t / max(0.1, dur * 0.8) * n))
+    d.polygon([(0, 900), (W, 900), (W, H), (0, H)], fill=(196, 166, 126))
+    im = glow(im, (880, 880), 260, (255, 236, 180), 0.8); d = ImageDraw.Draw(im)
+    d.line([0, 900, W, 900], fill=WHITE, width=5)
+    n = 8
+    shown = min(n, 1 + int(t / max(0.1, dur * 0.75) * n))
     for i in reversed(range(shown)):
         k = i / (n - 1)
-        y = lerp(1600, 1030, k ** 0.7); s = lerp(1.0, 0.12, k ** 0.7)
-        pop = min(1, (t - i * dur * 0.8 / n) / 0.25) if i == shown - 1 else 1
-        prayer_mat(d, 540, y, 300 * s * pop, 220 * s * pop, (30 + 10 * (i % 3), 120 - 8 * (i % 2), 90))
+        x = lerp(250, 860, k); y = lerp(1480, 960, k); s = lerp(1.0, 0.3, k)
+        pop = min(1, (t - i * dur * 0.75 / n) / 0.25) if i == shown - 1 else 1
+        prayer_mat(d, x, y, 190 * s * max(0.05, pop), 300 * s * max(0.05, pop), (30 + 10 * (i % 3), 120 - 8 * (i % 2), 90))
     return im
 
 
 def k_trapped(t, dur):
-    """Full frame: the narrator sits in a small dark box; light opens above; he stands and looks up."""
+    """Full frame: the narrator sits in a small dark box; the lid opens and light pours in; he stands, arms open."""
     im = background(NAVY, (6, 10, 34)); d = ImageDraw.Draw(im)
-    u = ease((t - dur * 0.3) / (dur * 0.35))
+    u = ease((t - dur * 0.3) / (dur * 0.3))
     bx0, by0, bx1, by1 = 250, 560, 830, 1260
     if u > 0:
         beam = Image.new("L", (W, H), 0); bd = ImageDraw.Draw(beam)
-        bd.polygon([(bx0 + 60, 0), (bx1 - 60, 0), (bx1, by1), (bx0, by1)], fill=int(170 * u))
+        bd.polygon([(bx0 + 60, 300), (bx1 - 60, 300), (bx1, by1), (bx0, by1)], fill=int(170 * u))
         im = Image.composite(Image.new("RGB", (W, H), (255, 236, 170)), im, beam.filter(ImageFilter.GaussianBlur(30)))
-        im = glow(im, (540, 450), 360, GOLD, 0.6 * u)
+        im = glow(im, (540, 600), 340, GOLD, 0.6 * u)
         d = ImageDraw.Draw(im)
         random.seed(31)
         for i in range(30):
-            x = random.randrange(bx0 + 40, bx1 - 40); y = (random.uniform(0, 1240) + t * 160) % 1240
+            x = random.randrange(bx0 + 40, bx1 - 40); y = 320 + (random.uniform(0, 920) + t * 160) % 920
             star(d, x, y, random.choice([4, 6]), (255, 230, 140))
     d.rectangle([bx0, by0, bx1, by1], outline=WHITE, width=12)
-    lid = lerp(0, 1, u)  # lid swings open
-    d.line([bx0, by0, bx0 + (bx1 - bx0) * math.cos(lid * 1.2), by0 - (bx1 - bx0) * math.sin(lid * 1.2)], fill=WHITE, width=12)
-    sit = {"torso": -90, "ul_l": 170, "ll_l": 80, "ul_r": 10, "ll_r": 100, "ua_l": 140, "la_l": 30, "ua_r": 40, "la_r": 150, "head_tilt": 25}
-    stand = {"torso": -90, "ul_l": 105, "ll_l": 95, "ul_r": 75, "ll_r": 85, "ua_l": -130, "la_l": -115, "ua_r": -50, "la_r": -65, "head_tilt": -25}
-    pose = {k: lerp(sit[k], stand[k], u) for k in sit}
-    hip_y = lerp(1125, 995, u) + 4 * math.sin(t * 3)
-    stickman(d, 540, hip_y, 0.95, pose)
+    a = 0.55 * u  # lid hinged at the top-left corner, opens upward a little (stays below y ~ 270)
+    d.line([bx0, by0, bx0 + (bx1 - bx0) * math.cos(a), by0 - (bx1 - bx0) * math.sin(a)], fill=WHITE, width=12)
+    if u < 0.5:  # seated: knees bent, feet on the box floor, hands on knees
+        pose = {"torso": -90, "ul_l": 155, "ll_l": 15, "ul_r": 25, "ll_r": 165,
+                "ua_l": 115, "la_l": 60, "ua_r": 65, "la_r": 120, "head_tilt": 20}
+        stickman(d, 540, by1 - 20 - 90, 0.95, pose)
+    else:  # standing, arms open wide and up, clear of the head
+        hop = 12 * abs(math.sin(min(1.0, (u - 0.5) * 2) * math.pi))
+        pose = {"torso": -90, "ul_l": 105, "ll_l": 95, "ul_r": 75, "ll_r": 85,
+                "ua_l": -150, "la_l": -125, "ua_r": -30, "la_r": -55, "head_tilt": -15}
+        stickman(d, 540, by1 - 20 - 255 - hop, 0.95, pose)
     return im
 
 
@@ -341,6 +354,7 @@ SCENES.update({
     "k3b": _n(k_road, "nod", 1200, 0.06),
     "k4": _n(k_prison, "awe", 1180, 0.1),
     "k5": _n(k_window, "nod", 1120, 0.08),
+    "k3a": _n(s_story_frame, "point", 1060, 0.05, 540, 1.6),
     "k5b": _n(k_window, "awe", 1140, 0.1, 540, 1.4),
     "k6": _n(k_grapes, "shock", 1180, 0.12),
     "k7": _n(k_rizq, "awe", 1150, 0.08),
