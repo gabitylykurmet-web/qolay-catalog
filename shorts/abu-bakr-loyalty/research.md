@@ -1,11 +1,16 @@
 # Verification Report: Abu Bakr as-Siddiq and his loyalty to the Prophet ﷺ
 
 **Overall verdict:** ⚠️ Needs live check. The content is believed correct, but no source was opened.
-**Verification mode:** No web access. The sunnah.com and quran.com requests were blocked in this session, so every item is 🟡 FROM MEMORY – VERIFY.
+**Verification mode:** quran.com checked live (9:40 ✅). sunnah.com and dorar.net refuse automated requests (HTTP 403), so the hadith items stay 🟡. They must be checked by hand in a browser:
+- https://sunnah.com/bukhari:3653
+- https://sunnah.com/tirmidhi:3675
+- https://sunnah.com/abudawud:1678
+- https://sunnah.com/bukhari:3654
+- https://sunnah.com/bukhari:3662
 
 ## 1. Quran
-**Surah At-Tawbah (9:40)** — 🟡 FROM MEMORY – VERIFY
-- Meaning (Saheeh International, part of the ayah): "...as one of two, when they were in the cave and he said to his companion, 'Do not grieve; indeed Allah is with us.' And Allah sent down His tranquility upon him..."
+**Surah At-Tawbah (9:40)** — ✅ VERIFIED (quran.com/9:40?translations=20, 2026-12-01)
+- Meaning (Saheeh International, verbatim clause): "when they were in the cave and he [i.e., Muḥammad (ﷺ)] said to his companion, "Do not grieve; indeed Allāh is with us.""
 - Context: Ibn Kathir and others explain "his companion" as Abu Bakr, at the cave of Thawr during the Hijrah.
 
 ## 2. Hadith
