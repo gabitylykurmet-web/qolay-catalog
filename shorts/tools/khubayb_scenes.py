@@ -313,16 +313,16 @@ def k_trapped(t, dur):
     """Full frame: the narrator sits in a small dark box; light opens above; he stands and looks up."""
     im = background(NAVY, (6, 10, 34)); d = ImageDraw.Draw(im)
     u = ease((t - dur * 0.3) / (dur * 0.35))
-    bx0, by0, bx1, by1 = 250, 820, 830, 1520
+    bx0, by0, bx1, by1 = 250, 560, 830, 1260
     if u > 0:
         beam = Image.new("L", (W, H), 0); bd = ImageDraw.Draw(beam)
         bd.polygon([(bx0 + 60, 0), (bx1 - 60, 0), (bx1, by1), (bx0, by1)], fill=int(170 * u))
         im = Image.composite(Image.new("RGB", (W, H), (255, 236, 170)), im, beam.filter(ImageFilter.GaussianBlur(30)))
-        im = glow(im, (540, 700), 360, GOLD, 0.6 * u)
+        im = glow(im, (540, 450), 360, GOLD, 0.6 * u)
         d = ImageDraw.Draw(im)
         random.seed(31)
         for i in range(30):
-            x = random.randrange(bx0 + 40, bx1 - 40); y = (random.uniform(0, 1500) + t * 160) % 1500
+            x = random.randrange(bx0 + 40, bx1 - 40); y = (random.uniform(0, 1240) + t * 160) % 1240
             star(d, x, y, random.choice([4, 6]), (255, 230, 140))
     d.rectangle([bx0, by0, bx1, by1], outline=WHITE, width=12)
     lid = lerp(0, 1, u)  # lid swings open
@@ -330,7 +330,7 @@ def k_trapped(t, dur):
     sit = {"torso": -90, "ul_l": 170, "ll_l": 80, "ul_r": 10, "ll_r": 100, "ua_l": 140, "la_l": 30, "ua_r": 40, "la_r": 150, "head_tilt": 25}
     stand = {"torso": -90, "ul_l": 105, "ll_l": 95, "ul_r": 75, "ll_r": 85, "ua_l": -130, "la_l": -115, "ua_r": -50, "la_r": -65, "head_tilt": -25}
     pose = {k: lerp(sit[k], stand[k], u) for k in sit}
-    hip_y = lerp(1385, 1255, u) + 4 * math.sin(t * 3)
+    hip_y = lerp(1125, 995, u) + 4 * math.sin(t * 3)
     stickman(d, 540, hip_y, 0.95, pose)
     return im
 
