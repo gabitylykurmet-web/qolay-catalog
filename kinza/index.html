@@ -95,7 +95,7 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 <div class="w">
 <span class="tag rv">Saudi Arabia · с 2022</span>
 <h1 class="rv" style="--d:.1s">Вкус Аравии <br><span>в каждой банке</span></h1>
-<p class="lead rv" style="--d:.2s">Kinza — «сокровище» по-арабски. Газированные напитки из Саудовской Аравии: 9 вкусов для вашей витрины и холодильника.</p>
+<p class="lead rv" style="--d:.2s">Kinza — «сокровище» по-арабски. Газированные напитки из Саудовской Аравии: 6 вкусов в банке 320 мл для вашей витрины и холодильника.</p>
 <div class="cans" id="heroCans"></div>
 <a class="btn rv" style="--d:.3s" href="#flavors">Смотреть вкусы ↓</a>
 </div>
@@ -107,7 +107,7 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 <h2 class="rv">Бренд с арабским характером</h2>
 <p class="sub rv">Kinza принадлежит Al-Jameel International — крупной семейной компании из Саудовской Аравии. Напитки разливают на одном из крупнейших заводов королевства.</p>
 <div class="facts">
-<div class="fact rv"><b data-n="9">0</b><span>вкусов в линейке, включая Diet и Zero</span></div>
+<div class="fact rv"><b data-n="6">0</b><span>вкусов в линейке, банка 320 мл</span></div>
 <div class="fact rv" style="--d:.1s"><b data-n="2022">0</b><span>год запуска бренда</span></div>
 <div class="fact rv" style="--d:.2s"><b>🇸🇦</b><span>производство в Саудовской Аравии</span></div>
 <div class="fact rv" style="--d:.3s"><b>كنز</b><span>«Кинз» — сокровище</span></div>
@@ -125,7 +125,7 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 <div class="why">
 <div class="rv"><em>🥤</em><h3>Новинка на полке</h3><p>Яркий арабский дизайн привлекает внимание и выделяется среди привычных брендов.</p></div>
 <div class="rv" style="--d:.1s"><em>🎯</em><h3>Для своей аудитории</h3><p>Хорошо подходит магазинам с халяль-ассортиментом, кафе, шаурмичным и продуктовым у дома.</p></div>
-<div class="rv" style="--d:.2s"><em>🍋</em><h3>Широкий выбор</h3><p>От классической колы до граната и яблока с мятой — и версии без сахара.</p></div>
+<div class="rv" style="--d:.2s"><em>🍋</em><h3>Широкий выбор</h3><p>От классической колы и цитрусов до чёрной смородины и граната.</p></div>
 <div class="rv" style="--d:.3s"><em>🤝</em><h3>Работаю напрямую</h3><p>Я дилер: условия, остатки и доставка — через меня, без посредников.</p></div>
 </div>
 </div></section>
@@ -144,27 +144,25 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 // ===== НАСТРОЙКИ ДИЛЕРА =====
 const PHONE = "77066816751";   // номер WhatsApp для заявок (замените на свой)
 const BOX = 24;                // банок в коробке (проверьте у поставщика)
+const VOL = "320 мл";
 // ============================
 const P=[
-{n:"Cola",ar:"كولا",c:"#c0392b",d:"Классическая кола: карамель, цитрусовая искра и мягкие пузырьки.",t:["Классика","Хит"]},
-{n:"Lemon",ar:"ليمون",c:"#d4b400",d:"Свежий лимонный вкус с лёгкой кислинкой — отлично освежает в жару.",t:["Освежает","Кислинка"]},
-{n:"Orange",ar:"برتقال",c:"#f08a00",d:"Сладкий апельсиновый вкус, который нравится и детям, и взрослым.",t:["Сладкий","Для всех"]},
-{n:"Citrus",ar:"حمضيات",c:"#7fb800",d:"Микс лимона, лайма и апельсина — яркий и бодрый вкус.",t:["Микс","Бодрит"]},
-{n:"Blackcurrant",ar:"كشمش أسود",c:"#6a2c91",d:"Насыщенная чёрная смородина с глубоким ягодным оттенком.",t:["Ягодный","Насыщенный"]},
-{n:"Pomegranate",ar:"رمان",c:"#b3123f",d:"Гранат — восточный вкус со сладко-терпкой нотой.",t:["Восточный","Терпкий"]},
-{n:"Apple Mint",ar:"تفاح ونعناع",c:"#2ea66a",d:"Яблоко с мятой — «саудийский коктейль», прохладный и лёгкий.",t:["Мята","Лето"]},
-{n:"Diet Cola",ar:"دايت كولا",c:"#444b57",d:"Привычный вкус колы без сахара — для тех, кто следит за калориями.",t:["Без сахара"]},
-{n:"Zero Lemon",ar:"ليمون زيرو",c:"#9bb800",d:"Лимонный вкус и ноль сахара — лёгкая свежесть без угрызений.",t:["Zero","Без сахара"]}
+{n:"Cola",ar:"كولا",c:"#1f4fa3",d:"Классическая кола: карамель, цитрусовая искра и мягкие пузырьки.",t:["Классика","Хит"]},
+{n:"Orange",ar:"برتقال",c:"#f08a00",d:"Сочный апельсин — яркий и освежающий вкус, который нравится и детям, и взрослым.",t:["Сочный","Для всех"]},
+{n:"Lemon",ar:"ليمون",c:"#8cc800",d:"Свежий лимонный вкус с лёгкой кислинкой — отлично освежает в жару.",t:["Освежает","Кислинка"]},
+{n:"Citrus",ar:"حمضيات",c:"#1e9e57",d:"Микс лимона, лайма и апельсина — яркий и бодрый вкус.",t:["Микс","Бодрит"]},
+{n:"Blackcurrant",ar:"كشمش أسود",c:"#6a2c91",d:"Насыщенный вкус чёрной смородины с глубоким ягодным оттенком.",t:["Ягодный","Насыщенный"]},
+{n:"Pomegranate",ar:"رمان",c:"#c4143f",d:"Гранат — восточный вкус со сладко-терпкой нотой.",t:["Восточный","Терпкий"]}
 ];
-const can=(c,n)=>`<svg class="can" viewBox="0 0 80 150" aria-hidden="true"><defs><linearGradient id="g${n.replace(/\W/g,'')}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><rect x="6" y="4" width="68" height="14" rx="5" fill="#cfd3da"/><rect x="6" y="12" width="68" height="126" rx="10" fill="${c}"/><rect x="6" y="132" width="68" height="14" rx="5" fill="#cfd3da"/><text x="40" y="66" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="17" fill="#fff">KINZA</text><text x="40" y="88" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#ffc83d">${n.toUpperCase()}</text><circle cx="40" cy="110" r="8" fill="#ffc83d" opacity=".9"/><rect x="6" y="12" width="68" height="126" rx="10" fill="url(#g${n.replace(/\W/g,'')})"/></svg>`;
-document.getElementById("heroCans").innerHTML=[0,3,6,1,5].map(i=>can(P[i].c,P[i].n)).join("");
+const can=(c,n)=>{const id="g"+n.replace(/\W/g,'');return `<svg class="can" viewBox="0 0 80 150" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".32"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path d="M12 6h56l4 8v4H8v-4z" fill="#cfd3da"/><rect x="8" y="14" width="64" height="122" rx="6" fill="${c}"/><path d="M8 136h64v4l-4 6H12l-4-6z" fill="#cfd3da"/><text transform="translate(47 118) rotate(-90)" font-family="Montserrat" font-weight="900" font-size="38" letter-spacing="-1" fill="#fff">kinza</text><text transform="translate(63 118) rotate(-90)" font-family="Montserrat" font-weight="700" font-size="7.5" letter-spacing="1" fill="#fff" opacity=".85">${n.toUpperCase()}</text><circle cx="22" cy="34" r="3.5" fill="#fff" opacity=".35"/><circle cx="22" cy="46" r="3.5" fill="#fff" opacity=".35"/><rect x="8" y="14" width="64" height="122" rx="6" fill="url(#${id})"/></svg>`};
+document.getElementById("heroCans").innerHTML=[4,1,2,3,5,0].map(i=>can(P[i].c,P[i].n)).join("");
 document.getElementById("mq").innerHTML=Array(2).fill(P.map(p=>p.n.toUpperCase()+" ✦ ").join("")+"KINZA ✦ ").join("");
 const qty=P.map(()=>0);
 document.getElementById("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--c:${p.c};--d:${(i%3)*.1}s"><div class="big">${i+1}</div>${can(p.c,p.n)}<h3>${p.n}</h3><div class="ar2">${p.ar}</div><p>${p.d}</p><div class="chips">${p.t.map(t=>`<i>${t}</i>`).join("")}</div><div class="qty"><span>коробок</span><div><button data-i="${i}" data-s="-1" aria-label="Меньше">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Больше">+</button></div></div></article>`).join("");
 // qty + order link
 const bar=document.getElementById("bar"),cnt=document.getElementById("cnt");
 function upd(){const tot=qty.reduce((a,b)=>a+b,0);cnt.textContent=tot;bar.classList.toggle("show",tot>0);
- const lines=P.map((p,i)=>qty[i]?`• Kinza ${p.n} — ${qty[i]} кор.`:"").filter(Boolean);
+ const lines=P.map((p,i)=>qty[i]?`• Kinza ${p.n} ${VOL} — ${qty[i]} кор.`:"").filter(Boolean);
  const msg=tot?`Здравствуйте! Хочу заказать Kinza:\n${lines.join("\n")}\nИтого: ${tot} кор. (${BOX} банок в коробке)`:"Здравствуйте! Интересует Kinza оптом. Пришлите цены и условия.";
  document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`)}
 document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,qty[i]+ +b.dataset.s);document.getElementById("q"+i).textContent=qty[i];upd()});
