@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinza — оптовый каталог для магазинов</title>
+<meta name="description" content="Kinza (كنز) — саудовские газированные напитки. Каталог вкусов и заказ оптом в WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a14;--ink:#fff;--mut:#b9b6cc;--gold:#ffc83d;--a:#ff6b4a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(14px);background:rgba(11,10,20,.55)}
+nav b{font:900 22px Montserrat;letter-spacing:.04em}nav b i{font-style:normal;color:var(--gold)}
+nav a.cta{background:var(--gold);color:#1a1300;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:99px;font-size:14px}
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:110px 0 60px;text-align:center}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#ff3d6e;top:-80px;left:-100px}
+.b2{width:380px;height:380px;background:#ffb300;bottom:-80px;right:-80px;animation-delay:-5s}
+.b3{width:300px;height:300px;background:#7b3dff;top:40%;left:55%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.2)}}
+.ar{font:900 clamp(60px,16vw,150px)/1 Montserrat,serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.25);position:absolute;top:14%;left:0;right:0;pointer-events:none}
+.hero .w{position:relative;z-index:2}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,9vw,92px)}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),#ff6b4a,#ff3d6e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero p.lead{max-width:560px;margin:18px auto 0;color:var(--mut);font-size:18px}
+.cans{display:flex;justify-content:center;gap:clamp(4px,2vw,22px);margin-top:44px;perspective:900px}
+.cans .can{width:clamp(54px,12vw,110px);animation:float 4s ease-in-out infinite}
+.cans .can:nth-child(2n){animation-delay:-1.3s;margin-top:34px}
+.cans .can:nth-child(3n){animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-18px) rotate(3deg)}}
+.btn{display:inline-block;margin-top:34px;background:var(--gold);color:#1a1300;text-decoration:none;font:800 17px Montserrat;padding:16px 30px;border-radius:99px;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 0 rgba(255,200,61,.6);animation:pulse 2.4s infinite}
+.btn:hover{transform:scale(1.06)}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(255,200,61,0)}}
+/* marquee */
+.mq{background:var(--gold);color:#1a1300;overflow:hidden;white-space:nowrap;padding:14px 0;font:900 20px Montserrat;transform:rotate(-1.2deg);margin:0 -20px}
+.mq div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+h2{font-size:clamp(30px,6vw,54px);margin-bottom:14px}
+.sub{color:var(--mut);max-width:620px;margin-bottom:44px}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.fact{background:#161426;border-radius:22px;padding:26px}
+.fact b{display:block;font:900 40px Montserrat;color:var(--gold)}
+.fact span{color:var(--mut);font-size:15px}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{--c:#ff6b4a;position:relative;border-radius:26px;padding:24px 22px 22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 38%,#161426),#161426 70%);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s}
+.card:hover{box-shadow:0 20px 50px -15px var(--c)}
+.card .big{position:absolute;right:-10px;top:-18px;font:900 120px Montserrat;color:rgba(255,255,255,.06);pointer-events:none}
+.card .can{width:84px;margin:6px auto 12px;display:block;transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.card:hover .can{transform:translateY(-12px) rotate(-8deg) scale(1.12)}
+.card h3{font-size:24px}
+.card .ar2{color:var(--gold);font-size:14px;margin-bottom:8px}
+.card p{color:#d9d6ea;font-size:14.5px;min-height:66px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chips i{font-style:normal;font-size:12px;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:99px}
+.qty{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.35);border-radius:99px;padding:5px}
+.qty span{font-size:13px;color:var(--mut);padding-left:12px}
+.qty div{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:0;background:var(--c);color:#fff;font:800 20px Inter;cursor:pointer;transition:transform .15s}
+.qty button:active{transform:scale(.85)}
+.qty output{min-width:30px;text-align:center;font-weight:700}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.why div{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px}
+.why h3{font-size:20px;margin-bottom:8px}.why p{color:var(--mut);font-size:15px}
+.why em{font-style:normal;font-size:32px;display:block;margin-bottom:8px}
+/* order bar */
+#bar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate(-50%,160%);z-index:30;width:min(94vw,520px);background:var(--gold);color:#1a1300;border-radius:99px;padding:8px 8px 8px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .5s cubic-bezier(.2,.9,.3,1.3);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#bar.show{transform:translate(-50%,0)}
+#bar b{font-family:Montserrat}
+#bar a{background:#1a1300;color:var(--gold);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:99px}
+footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><b>KIN<i>Z</i>A</b><a class="cta" href="#order" data-wa>Заказать оптом</a></nav>
+
+<header class="hero">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="ar">كنز</div>
+<div class="w">
+<span class="tag rv">Saudi Arabia · с 2022</span>
+<h1 class="rv" style="--d:.1s">Вкус Аравии <br><span>в каждой банке</span></h1>
+<p class="lead rv" style="--d:.2s">Kinza — «сокровище» по-арабски. Газированные напитки из Саудовской Аравии: 9 вкусов для вашей витрины и холодильника.</p>
+<div class="cans" id="heroCans"></div>
+<a class="btn rv" style="--d:.3s" href="#flavors">Смотреть вкусы ↓</a>
+</div>
+</header>
+
+<div style="overflow:hidden"><div class="mq"><div id="mq"></div></div></div>
+
+<section><div class="w">
+<h2 class="rv">Бренд с арабским характером</h2>
+<p class="sub rv">Kinza принадлежит Al-Jameel International — крупной семейной компании из Саудовской Аравии. Напитки разливают на одном из крупнейших заводов королевства.</p>
+<div class="facts">
+<div class="fact rv"><b data-n="9">0</b><span>вкусов в линейке, включая Diet и Zero</span></div>
+<div class="fact rv" style="--d:.1s"><b data-n="2022">0</b><span>год запуска бренда</span></div>
+<div class="fact rv" style="--d:.2s"><b>🇸🇦</b><span>производство в Саудовской Аравии</span></div>
+<div class="fact rv" style="--d:.3s"><b>كنز</b><span>«Кинз» — сокровище</span></div>
+</div>
+</div></section>
+
+<section id="flavors"><div class="w">
+<h2 class="rv">Все вкусы</h2>
+<p class="sub rv">Выберите, что хотите завести в магазин, — количество коробок считается внизу, а заявка уйдёт мне в WhatsApp.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="w">
+<h2 class="rv">Почему это продаётся</h2>
+<div class="why">
+<div class="rv"><em>🥤</em><h3>Новинка на полке</h3><p>Яркий арабский дизайн привлекает внимание и выделяется среди привычных брендов.</p></div>
+<div class="rv" style="--d:.1s"><em>🎯</em><h3>Для своей аудитории</h3><p>Хорошо подходит магазинам с халяль-ассортиментом, кафе, шаурмичным и продуктовым у дома.</p></div>
+<div class="rv" style="--d:.2s"><em>🍋</em><h3>Широкий выбор</h3><p>От классической колы до граната и яблока с мятой — и версии без сахара.</p></div>
+<div class="rv" style="--d:.3s"><em>🤝</em><h3>Работаю напрямую</h3><p>Я дилер: условия, остатки и доставка — через меня, без посредников.</p></div>
+</div>
+</div></section>
+
+<section id="order"><div class="w" style="text-align:center">
+<h2 class="rv">Готовы попробовать?</h2>
+<p class="sub rv" style="margin-inline:auto">Отметьте вкусы выше и нажмите кнопку — сообщение с заявкой откроется в WhatsApp. Цены и условия — по запросу.</p>
+<a class="btn" data-wa href="#">Написать в WhatsApp</a>
+</div></section>
+
+<footer>Kinza — торговая марка Al-Jameel International. Каталог дилера.</footer>
+
+<div id="bar"><span><b id="cnt">0</b> коробок</span><a data-wa href="#">Отправить заявку</a></div>
+
+<script>
+// ===== НАСТРОЙКИ ДИЛЕРА =====
+const PHONE = "77066816751";   // номер WhatsApp для заявок (замените на свой)
+const BOX = 24;                // банок в коробке (проверьте у поставщика)
+// ============================
+const P=[
+{n:"Cola",ar:"كولا",c:"#c0392b",d:"Классическая кола: карамель, цитрусовая искра и мягкие пузырьки.",t:["Классика","Хит"]},
+{n:"Lemon",ar:"ليمون",c:"#d4b400",d:"Свежий лимонный вкус с лёгкой кислинкой — отлично освежает в жару.",t:["Освежает","Кислинка"]},
+{n:"Orange",ar:"برتقال",c:"#f08a00",d:"Сладкий апельсиновый вкус, который нравится и детям, и взрослым.",t:["Сладкий","Для всех"]},
+{n:"Citrus",ar:"حمضيات",c:"#7fb800",d:"Микс лимона, лайма и апельсина — яркий и бодрый вкус.",t:["Микс","Бодрит"]},
+{n:"Blackcurrant",ar:"كشمش أسود",c:"#6a2c91",d:"Насыщенная чёрная смородина с глубоким ягодным оттенком.",t:["Ягодный","Насыщенный"]},
+{n:"Pomegranate",ar:"رمان",c:"#b3123f",d:"Гранат — восточный вкус со сладко-терпкой нотой.",t:["Восточный","Терпкий"]},
+{n:"Apple Mint",ar:"تفاح ونعناع",c:"#2ea66a",d:"Яблоко с мятой — «саудийский коктейль», прохладный и лёгкий.",t:["Мята","Лето"]},
+{n:"Diet Cola",ar:"دايت كولا",c:"#444b57",d:"Привычный вкус колы без сахара — для тех, кто следит за калориями.",t:["Без сахара"]},
+{n:"Zero Lemon",ar:"ليمون زيرو",c:"#9bb800",d:"Лимонный вкус и ноль сахара — лёгкая свежесть без угрызений.",t:["Zero","Без сахара"]}
+];
+const can=(c,n)=>`<svg class="can" viewBox="0 0 80 150" aria-hidden="true"><defs><linearGradient id="g${n.replace(/\W/g,'')}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><rect x="6" y="4" width="68" height="14" rx="5" fill="#cfd3da"/><rect x="6" y="12" width="68" height="126" rx="10" fill="${c}"/><rect x="6" y="132" width="68" height="14" rx="5" fill="#cfd3da"/><text x="40" y="66" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="17" fill="#fff">KINZA</text><text x="40" y="88" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="8.5" fill="#ffc83d">${n.toUpperCase()}</text><circle cx="40" cy="110" r="8" fill="#ffc83d" opacity=".9"/><rect x="6" y="12" width="68" height="126" rx="10" fill="url(#g${n.replace(/\W/g,'')})"/></svg>`;
+document.getElementById("heroCans").innerHTML=[0,3,6,1,5].map(i=>can(P[i].c,P[i].n)).join("");
+document.getElementById("mq").innerHTML=Array(2).fill(P.map(p=>p.n.toUpperCase()+" ✦ ").join("")+"KINZA ✦ ").join("");
+const qty=P.map(()=>0);
+document.getElementById("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--c:${p.c};--d:${(i%3)*.1}s"><div class="big">${i+1}</div>${can(p.c,p.n)}<h3>${p.n}</h3><div class="ar2">${p.ar}</div><p>${p.d}</p><div class="chips">${p.t.map(t=>`<i>${t}</i>`).join("")}</div><div class="qty"><span>коробок</span><div><button data-i="${i}" data-s="-1" aria-label="Меньше">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Больше">+</button></div></div></article>`).join("");
+// qty + order link
+const bar=document.getElementById("bar"),cnt=document.getElementById("cnt");
+function upd(){const tot=qty.reduce((a,b)=>a+b,0);cnt.textContent=tot;bar.classList.toggle("show",tot>0);
+ const lines=P.map((p,i)=>qty[i]?`• Kinza ${p.n} — ${qty[i]} кор.`:"").filter(Boolean);
+ const msg=tot?`Здравствуйте! Хочу заказать Kinza:\n${lines.join("\n")}\nИтого: ${tot} кор. (${BOX} банок в коробке)`:"Здравствуйте! Интересует Kinza оптом. Пришлите цены и условия.";
+ document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`)}
+document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,qty[i]+ +b.dataset.s);document.getElementById("q"+i).textContent=qty[i];upd()});
+upd();
+// scroll reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
+ const n=e.target.querySelector("[data-n]");if(n){const to=+n.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// 3D tilt
+if(matchMedia("(hover:hover)").matches)document.querySelectorAll(".card").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
+</script>
+</body>
+</html>
