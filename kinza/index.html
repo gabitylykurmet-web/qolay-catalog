@@ -61,6 +61,7 @@ h2{font-size:clamp(30px,6vw,54px);margin-bottom:14px}
 .card .big{position:absolute;right:-10px;top:-18px;font:900 120px Montserrat;color:rgba(255,255,255,.06);pointer-events:none}
 .card .can{width:84px;margin:6px auto 12px;display:block;transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}
 .card:hover .can{transform:translateY(-12px) rotate(-8deg) scale(1.12)}
+.ph{background:#fff;border-radius:18px;height:190px;margin:2px 0 14px;display:grid;place-items:center;overflow:hidden}.ph img{height:100%;width:auto;transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}.card:hover .ph img{transform:scale(1.1) rotate(-3deg)}
 .card h3{font-size:24px}
 .card .ar2{color:var(--gold);font-size:14px;margin-bottom:8px}
 .card p{color:#d9d6ea;font-size:14.5px;min-height:66px}
@@ -148,17 +149,17 @@ const VOL = "320 мл";
 // ============================
 const P=[
 {n:"Cola",ar:"كولا",c:"#1f4fa3",d:"Классическая кола: карамель, цитрусовая искра и мягкие пузырьки.",t:["Классика","Хит"]},
-{n:"Orange",ar:"برتقال",c:"#f08a00",d:"Сочный апельсин — яркий и освежающий вкус, который нравится и детям, и взрослым.",t:["Сочный","Для всех"]},
+{n:"Orange",img:"img/orange.jpg",ar:"برتقال",c:"#f08a00",d:"Сочный апельсин — яркий и освежающий вкус, который нравится и детям, и взрослым.",t:["Сочный","Для всех"]},
 {n:"Lemon",ar:"ليمون",c:"#8cc800",d:"Свежий лимонный вкус с лёгкой кислинкой — отлично освежает в жару.",t:["Освежает","Кислинка"]},
 {n:"Citrus",ar:"حمضيات",c:"#1e9e57",d:"Микс лимона, лайма и апельсина — яркий и бодрый вкус.",t:["Микс","Бодрит"]},
-{n:"Blackcurrant",ar:"كشمش أسود",c:"#6a2c91",d:"Насыщенный вкус чёрной смородины с глубоким ягодным оттенком.",t:["Ягодный","Насыщенный"]},
+{n:"Blackcurrant",img:"img/blackcurrant.jpg",ar:"كشمش أسود",c:"#6a2c91",d:"Насыщенный вкус чёрной смородины с глубоким ягодным оттенком.",t:["Ягодный","Насыщенный"]},
 {n:"Pomegranate",ar:"رمان",c:"#c4143f",d:"Гранат — восточный вкус со сладко-терпкой нотой.",t:["Восточный","Терпкий"]}
 ];
 const can=(c,n)=>{const id="g"+n.replace(/\W/g,'');return `<svg class="can" viewBox="0 0 80 150" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".32"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path d="M12 6h56l4 8v4H8v-4z" fill="#cfd3da"/><rect x="8" y="14" width="64" height="122" rx="6" fill="${c}"/><path d="M8 136h64v4l-4 6H12l-4-6z" fill="#cfd3da"/><text transform="translate(47 118) rotate(-90)" font-family="Montserrat" font-weight="900" font-size="38" letter-spacing="-1" fill="#fff">kinza</text><text transform="translate(63 118) rotate(-90)" font-family="Montserrat" font-weight="700" font-size="7.5" letter-spacing="1" fill="#fff" opacity=".85">${n.toUpperCase()}</text><circle cx="22" cy="34" r="3.5" fill="#fff" opacity=".35"/><circle cx="22" cy="46" r="3.5" fill="#fff" opacity=".35"/><rect x="8" y="14" width="64" height="122" rx="6" fill="url(#${id})"/></svg>`};
 document.getElementById("heroCans").innerHTML=[4,1,2,3,5,0].map(i=>can(P[i].c,P[i].n)).join("");
 document.getElementById("mq").innerHTML=Array(2).fill(P.map(p=>p.n.toUpperCase()+" ✦ ").join("")+"KINZA ✦ ").join("");
 const qty=P.map(()=>0);
-document.getElementById("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--c:${p.c};--d:${(i%3)*.1}s"><div class="big">${i+1}</div>${can(p.c,p.n)}<h3>${p.n}</h3><div class="ar2">${p.ar}</div><p>${p.d}</p><div class="chips">${p.t.map(t=>`<i>${t}</i>`).join("")}</div><div class="qty"><span>коробок</span><div><button data-i="${i}" data-s="-1" aria-label="Меньше">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Больше">+</button></div></div></article>`).join("");
+document.getElementById("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--c:${p.c};--d:${(i%3)*.1}s"><div class="big">${i+1}</div>${p.img?`<div class="ph"><img src="${p.img}" alt="Kinza ${p.n}"></div>`:can(p.c,p.n)}<h3>${p.n}</h3><div class="ar2">${p.ar}</div><p>${p.d}</p><div class="chips">${p.t.map(t=>`<i>${t}</i>`).join("")}</div><div class="qty"><span>коробок</span><div><button data-i="${i}" data-s="-1" aria-label="Меньше">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Больше">+</button></div></div></article>`).join("");
 // qty + order link
 const bar=document.getElementById("bar"),cnt=document.getElementById("cnt");
 function upd(){const tot=qty.reduce((a,b)=>a+b,0);cnt.textContent=tot;bar.classList.toggle("show",tot>0);
