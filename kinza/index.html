@@ -17,6 +17,16 @@ h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:-.02em
 nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(14px);background:rgba(11,10,20,.55)}
 nav b{font:900 22px Montserrat;letter-spacing:.04em}nav b i{font-style:normal;color:var(--gold)}
 nav a.cta{background:var(--gold);color:#1a1300;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:99px;font-size:14px}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.ph{position:relative}
+.hint{position:absolute;left:10px;bottom:10px;z-index:3;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font:700 12px Inter;color:#fff;pointer-events:none;animation:hint 1.8s ease-in-out infinite;transition:opacity .4s}
+.hint.off{opacity:0;animation:none}
+@keyframes hint{50%{transform:translateY(-4px);background:rgba(255,200,61,.9);color:#1a1300}}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-1px,1px) rotate(-.4deg)}20%,80%{transform:translate(2px,-2px) rotate(.5deg)}30%,50%,70%{transform:translate(-4px,3px) rotate(-.8deg)}40%,60%{transform:translate(4px,-2px) rotate(.8deg)}}
+.tip{text-align:center;color:var(--gold);font-weight:700;margin-top:18px;font-size:14px;letter-spacing:.04em}
 /* hero */
 .hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:110px 0 60px;text-align:center}
 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
@@ -86,6 +96,7 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <nav><b>KIN<i>Z</i>A</b><a class="cta" href="#order" data-wa>Заказать оптом</a></nav>
 
 <header class="hero">
@@ -96,6 +107,7 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 <h1 class="rv" style="--d:.1s">Вкус Аравии <br><span>в каждой банке</span></h1>
 <p class="lead rv" style="--d:.2s">Kinza — «сокровище» по-арабски. Газированные напитки из Саудовской Аравии: 10 позиций в банке 320 мл для вашей витрины и холодильника.</p>
 <div class="cans" id="heroCans"></div>
+<p class="tip rv" style="--d:.25s">👆 Нажми на банку — она откроется</p>
 <a class="btn rv" style="--d:.3s" href="#flavors">Смотреть вкусы ↓</a>
 </div>
 </header>
@@ -115,7 +127,7 @@ footer{padding:50px 0 120px;text-align:center;color:var(--mut);font-size:14px}
 
 <section id="flavors"><div class="w">
 <h2 class="rv">Все вкусы</h2>
-<p class="sub rv">Выберите, что хотите завести в магазин, — количество коробок считается внизу, а заявка уйдёт мне в WhatsApp.</p>
+<p class="sub rv">Нажмите на банку — она откроется. Выберите, что хотите завести в магазин, — количество коробок считается внизу, а заявка уйдёт мне в WhatsApp.</p>
 <div class="grid" id="grid"></div>
 </div></section>
 
@@ -157,10 +169,10 @@ const P=[
 {n:"Saudi Cocktail",img:"cocktail",ar:"كوكتيل سعودي",c:"#d9a520",d:"Новинка: гармоничная сладость и свежесть яркого микса яблока и мяты.",t:["Яблоко + мята","Новинка"]},
 {n:"Soda Water",img:"soda",ar:"ماء الصودا",c:"#3b7a9a",d:"Газированная вода — чистота и свежесть, основа для лимонадов и коктейлей.",t:["Без вкуса","Для миксов"]}
 ];
-document.getElementById("heroCans").innerHTML=[6,5,0,7,2].map(i=>`<img class="can" src="img/${P[i].img}.jpg" alt="Kinza ${P[i].n}">`).join("");
+document.getElementById("heroCans").innerHTML=[6,5,0,7,2].map(i=>`<img class="can tap" data-i="${i}" src="img/${P[i].img}.jpg" alt="Kinza ${P[i].n}">`).join("");
 document.getElementById("mq").innerHTML=Array(2).fill(P.map(p=>p.n.toUpperCase()+" ✦ ").join("")+"KINZA ✦ ").join("");
 const qty=P.map(()=>0);
-document.getElementById("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--c:${p.c};--d:${(i%3)*.1}s"><div class="big">${i+1}</div><div class="ph"><img src="img/${p.img}.jpg" alt="Kinza ${p.n}" loading="lazy"></div><h3>${p.n}</h3><div class="ar2">${p.ar}</div><p>${p.d}</p><div class="chips">${p.t.map(t=>`<i>${t}</i>`).join("")}</div><div class="qty"><span>коробок</span><div><button data-i="${i}" data-s="-1" aria-label="Меньше">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Больше">+</button></div></div></article>`).join("");
+document.getElementById("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--c:${p.c};--d:${(i%3)*.1}s"><div class="big">${i+1}</div><div class="ph"><img class="tap" data-i="${i}" src="img/${p.img}.jpg" alt="Kinza ${p.n}" loading="lazy"><span class="hint">👆 нажми — открой</span></div><h3>${p.n}</h3><div class="ar2">${p.ar}</div><p>${p.d}</p><div class="chips">${p.t.map(t=>`<i>${t}</i>`).join("")}</div><div class="qty"><span>коробок</span><div><button data-i="${i}" data-s="-1" aria-label="Меньше">−</button><output id="q${i}">0</output><button data-i="${i}" data-s="1" aria-label="Больше">+</button></div></div></article>`).join("");
 // qty + order link
 const bar=document.getElementById("bar"),cnt=document.getElementById("cnt");
 function upd(){const tot=qty.reduce((a,b)=>a+b,0);cnt.textContent=tot;bar.classList.toggle("show",tot>0);
@@ -173,6 +185,64 @@ upd();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
  const n=e.target.querySelector("[data-n]");if(n){const to=+n.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+// ===== ЭФФЕКТ ОТКРЫТИЯ БАНКИ =====
+// координаты горлышка на фото: [x, y, ширина] в долях изображения, цвет брызг
+const OPEN={cola:[.70,.215,.23,"#d38a3c"],"cola-zero":[.668,.13,.2,"#d6deee"],lemon:[.708,.167,.25,"#e8e46a"],"lemon-zero":[.72,.17,.245,"#f2efa0"],citrus:[.714,.13,.25,"#b8e23c"],orange:[.697,.147,.24,"#ff9d1c"],blackcurrant:[.707,.155,.235,"#8a3fc4"],pomegranate:[.726,.13,.25,"#d9264f"],cocktail:[.721,.186,.25,"#f2d56a"],soda:[.78,.195,.24,"#d4eef8"]};
+const fx=document.getElementById("fx"),g=fx.getContext("2d");
+let DPR=Math.min(2,devicePixelRatio||1),parts=[],lids=[],mouths=[],rings=[],raf=0;
+function size(){fx.width=innerWidth*DPR;fx.height=innerHeight*DPR;g.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener("resize",size);
+const R=(a,b)=>a+Math.random()*(b-a);
+// звук: щелчок кольца + шипение газа
+let AC;function sound(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();const t=AC.currentTime;
+ const o=AC.createOscillator(),og=AC.createGain();o.type="square";o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(500,t+.05);og.gain.setValueAtTime(.12,t);og.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(og).connect(AC.destination);o.start(t);o.stop(t+.08);
+ const len=AC.sampleRate*1.1,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.6);
+ const n=AC.createBufferSource();n.buffer=buf;const f=AC.createBiquadFilter();f.type="bandpass";f.frequency.setValueAtTime(3500,t+.1);f.frequency.linearRampToValueAtTime(7500,t+1.1);f.Q.value=.7;const ng=AC.createGain();ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.35,t+.14);ng.gain.exponentialRampToValueAtTime(.001,t+1.1);n.connect(f).connect(ng).connect(AC.destination);n.start(t+.1);}catch(e){}}
+// где на экране горлышко банки (учитывает object-fit: cover)
+function origin(img){const [fx_,fy_,fw,col]=OPEN[P[+img.dataset.i].img];const r=img.getBoundingClientRect(),nw=img.naturalWidth||828,nh=img.naturalHeight||700;
+ const sc=Math.max(r.width/nw,r.height/nh),dw=nw*sc,dh=nh*sc;
+ const pos=getComputedStyle(img).objectPosition.split(" ").map(v=>parseFloat(v)/100);
+ const x=r.left+(r.width-dw)*(pos[0]??.5)+fx_*dw,y=r.top+(r.height-dh)*(pos[1]??.5)+fy_*dh;
+ return {x:x+scrollX,y:y+scrollY,w:fw*dw,col}}
+function open(img){
+ if(!img.naturalWidth)return;const o=origin(img);sound();
+ const host=img.closest(".ph")||img;host.classList.remove("shake");void host.offsetWidth;host.classList.add("shake");
+ document.querySelectorAll(".hint").forEach(h=>h.classList.add("off"));
+ if(navigator.vibrate)navigator.vibrate([20,40,60]);
+ const now=performance.now();
+ mouths.push({x:o.x,y:o.y,w:o.w,t:now});
+ rings.push({x:o.x,y:o.y,w:o.w,t:now,col:o.col});
+ // крышка-кольцо слетает вверх
+ lids.push({x:o.x,y:o.y,vx:R(-1.5,2),vy:-R(9,12),r:0,vr:R(.2,.4),w:o.w*.42,t:now});
+ // струя брызг
+ const N=matchMedia("(prefers-reduced-motion:reduce)").matches?0:170;
+ for(let i=0;i<N;i++){const a=-Math.PI/2+R(-.55,.55),sp=R(6,17)*(.6+Math.random()),type=Math.random();
+  parts.push({x:o.x+R(-o.w*.3,o.w*.3),y:o.y,vx:Math.cos(a)*sp*.7,vy:Math.sin(a)*sp,g:R(.28,.4),
+   s:type<.55?R(2,6):R(1.5,4),col:type<.7?o.col:"#fff",a:1,life:R(55,110),age:-Math.floor(R(0,10)),foam:type>.7,drop:type<.55})}
+ // мелкий туман газа
+ for(let i=0;i<60;i++)parts.push({x:o.x+R(-o.w*.4,o.w*.4),y:o.y,vx:R(-1.2,1.2),vy:-R(1,5),g:-.01,s:R(6,18),col:"#fff",a:.25,life:R(40,80),age:-Math.floor(R(0,20)),mist:true});
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(now){
+ g.clearRect(0,0,innerWidth,innerHeight);const sy=scrollY,sx=scrollX;
+ // открытое горлышко
+ mouths=mouths.filter(m=>now-m.t<1800);for(const m of mouths){const k=(now-m.t)/1800,a=k<.8?1:(1-k)/.2;g.save();g.globalAlpha=a;g.translate(m.x-sx,m.y-sy);
+  g.fillStyle="#0a0a0f";g.strokeStyle="#e5e8ee";g.lineWidth=2;g.beginPath();g.ellipse(0,0,m.w*.46,m.w*.12,0,0,7);g.fill();g.stroke();g.restore()}
+ // ударная волна
+ rings=rings.filter(r=>now-r.t<600);for(const r of rings){const k=(now-r.t)/600;g.save();g.globalAlpha=(1-k)*.7;g.strokeStyle=r.col;g.lineWidth=3;g.beginPath();g.ellipse(r.x-sx,r.y-sy,r.w*(.5+k*1.2),r.w*(.14+k*.3),0,0,7);g.stroke();g.restore()}
+ // частицы
+ parts=parts.filter(p=>p.age<p.life&&p.y-sy<innerHeight+40);
+ for(const p of parts){p.age++;if(p.age<0)continue;p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;if(!p.mist)p.vx*=.995;
+  const k=p.age/p.life;g.globalAlpha=Math.max(0,(p.mist?p.a*(1-k):(k>.7?(1-k)/.3:1)*p.a));
+  const X=p.x-sx,Y=p.y-sy;
+  if(p.mist){g.fillStyle="rgba(255,255,255,.5)";g.beginPath();g.arc(X,Y,p.s*(1+k),0,7);g.fill()}
+  else if(p.foam){g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=1;g.beginPath();g.arc(X,Y,p.s,0,7);g.stroke();g.fillStyle="rgba(255,255,255,.25)";g.fill()}
+  else{const ang=Math.atan2(p.vy,p.vx),L=Math.min(14,Math.hypot(p.vx,p.vy)*1.1);g.strokeStyle=p.col;g.lineWidth=p.s;g.lineCap="round";g.beginPath();g.moveTo(X,Y);g.lineTo(X-Math.cos(ang)*L,Y-Math.sin(ang)*L);g.stroke();g.fillStyle=p.col;g.beginPath();g.arc(X,Y,p.s*.7,0,7);g.fill()}}
+ g.globalAlpha=1;
+ // крышка-кольцо
+ lids=lids.filter(l=>now-l.t<1500);for(const l of lids){l.vy+=.45;l.x+=l.vx;l.y+=l.vy;l.r+=l.vr;const k=(now-l.t)/1500;g.save();g.globalAlpha=1-k*k;g.translate(l.x-sx,l.y-sy);g.rotate(l.r);
+  const gr=g.createLinearGradient(-l.w,0,l.w,0);gr.addColorStop(0,"#9aa1ad");gr.addColorStop(.5,"#fff");gr.addColorStop(1,"#8b929e");g.fillStyle=gr;g.beginPath();g.ellipse(0,0,l.w,l.w*.55,0,0,7);g.fill();g.fillStyle="#222";g.beginPath();g.ellipse(l.w*.2,0,l.w*.35,l.w*.2,0,0,7);g.fill();g.restore()}
+ if(parts.length||lids.length||mouths.length||rings.length)raf=requestAnimationFrame(tick);else{raf=0;g.clearRect(0,0,innerWidth,innerHeight)}}
+document.addEventListener("click",e=>{const im=e.target.closest("img.tap");if(im)open(im)});
 // 3D tilt
 if(matchMedia("(hover:hover)").matches)document.querySelectorAll(".card").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
 </script>
