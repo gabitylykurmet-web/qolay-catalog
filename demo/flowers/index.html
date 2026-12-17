@@ -222,7 +222,7 @@ function sendWA(){
  const open=!$("#fields").hidden,v=k=>open?(form[k]||"").trim():"";
  const parts=["Здравствуйте! Хочу заказать и оплатить:",...lines,"Итого: "+fmt(total())];
  const det=[v("f1")&&"Имя: "+v("f1"),v("f2")&&"Получатель: "+v("f2"),v("f3")&&"Адрес и время: "+v("f3"),v("f4")&&"Открытка: "+v("f4")].filter(Boolean);
- if(det.length){parts.push("",...det)}else{parts.push("","Адрес, дату и время доставки напишу здесь.")}
+ if(det.length){parts.push("",...det)}
  const url="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(parts.join("\n"));
  const w=window.open(url,"_blank");if(!w)window.location.href=url;
 }
