@@ -135,7 +135,7 @@ function tiles(){
  list=ITEMS.filter(i=>cat==="Все"||i.cat===cat);
  if(!list.length){$("#cols").innerHTML='<div class="empty">В этой категории пока нет букетов.</div>';return}
  const cols=[[],[]],H=[[300,210],[210,300]];
- list.forEach((it,k)=>{const c=k%2,r=Math.floor(k/2);cols[c].push(`<button class="tile" data-i="${it.id}" style="height:${H[c][r%2]}px"><img src="${it.img}" alt="${it.name}" loading="lazy"><span class="plus${cart[it.id]?" on":""}" data-p="${it.id}">${cart[it.id]?cart[it.id]:"+"}</span><span class="n"><b>${it.name}</b><span>${fmt(it.price)}</span></span></button>`)});
+ list.forEach((it,k)=>{const c=k%2,r=Math.floor(k/2);cols[c].push(`<button class="tile" data-i="${it.id}" style="height:${H[c][r%2]}px"><img src="${it.img}" alt="${it.name}" decoding="async"><span class="plus${cart[it.id]?" on":""}" data-p="${it.id}">${cart[it.id]?cart[it.id]:"+"}</span><span class="n"><b>${it.name}</b><span>${fmt(it.price)}</span></span></button>`)});
  $("#cols").innerHTML=cols.map(c=>`<div class="col">${c.join("")}</div>`).join("");
 }
 function bar(){const n=count();$("#bar").classList.toggle("show",n>0);$("#bn").textContent=plural(n,"букет","букета","букетов");$("#bt").textContent=fmt(total());$("#dcart").textContent="Заказ "+n}
