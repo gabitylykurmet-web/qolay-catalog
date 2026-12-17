@@ -26,8 +26,8 @@ h1{font-size:46px;line-height:.95;font-weight:300;letter-spacing:-1.2px}
 .chip.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
 .cols{position:relative;z-index:1;display:flex;gap:8px;padding:0 12px 130px;align-items:flex-start}
 .col{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
-.tile{position:relative;border-radius:26px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;text-align:left;width:100%;transition:transform .18s}
-.tile:active{transform:scale(.98)}
+.tile{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(110deg,#161219 30%,#211a27 50%,#161219 70%);background-size:200% 100%;animation:sh 1.6s linear infinite;display:flex;flex-direction:column;text-align:left;width:100%;transition:transform .18s}
+.tile:active{transform:scale(.98)}@keyframes sh{to{background-position:-200% 0}}
 .tile img{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
 .tile .n{flex:none;padding:10px 14px 12px}
 .tile .n b{display:block;font-family:"Fira Sans Condensed",Bahnschrift,sans-serif;font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -115,12 +115,12 @@ h1{font-size:46px;line-height:.95;font-weight:300;letter-spacing:-1.2px}
 const SHOP={name:"Gul Bahsha",phone:"77066816751",sub:"Привезём за 2 часа и пришлём фото до отправки"};
 const CATS=["Все","Розы","Пионы","Тюльпаны","Авторские"];
 const ITEMS=[
- {id:0,cat:"Пионы",name:"Нежность",desc:"Пионы, перевязанные лентой. Нежный букет для близких.",price:24900,img:"img/peony.jpg"},
- {id:1,cat:"Розы",name:"Красный бархат",desc:"Красные розы с эвкалиптом и хвоей.",price:29900,img:"img/redrose.jpg"},
- {id:2,cat:"Авторские",name:"Закат",desc:"Оранжевые цветы и зелень в бумажной упаковке.",price:17900,img:"img/orange.jpg"},
- {id:3,cat:"Розы",name:"Пудра",desc:"Нежно-розовые розы в прозрачной обёртке.",price:21900,img:"img/pinkwrap.jpg"},
- {id:4,cat:"Тюльпаны",name:"Оранжевые тюльпаны",desc:"Свежие тюльпаны, которые радуют с порога.",price:18900,img:"img/tulip.jpg"},
- {id:5,cat:"Розы",name:"Сад",desc:"Садовые розы мягких оттенков на каждый день.",price:22900,img:"img/garden.jpg"}];
+ {id:0,cat:"Пионы",name:"Нежность",desc:"Пионы, перевязанные лентой. Нежный букет для близких.",price:24900,img:"img/peony.jpg",thumb:"img/t/peony.jpg"},
+ {id:1,cat:"Розы",name:"Красный бархат",desc:"Красные розы с эвкалиптом и хвоей.",price:29900,img:"img/redrose.jpg",thumb:"img/t/redrose.jpg"},
+ {id:2,cat:"Авторские",name:"Закат",desc:"Оранжевые цветы и зелень в бумажной упаковке.",price:17900,img:"img/orange.jpg",thumb:"img/t/orange.jpg"},
+ {id:3,cat:"Розы",name:"Пудра",desc:"Нежно-розовые розы в прозрачной обёртке.",price:21900,img:"img/pinkwrap.jpg",thumb:"img/t/pinkwrap.jpg"},
+ {id:4,cat:"Тюльпаны",name:"Оранжевые тюльпаны",desc:"Свежие тюльпаны, которые радуют с порога.",price:18900,img:"img/tulip.jpg",thumb:"img/t/tulip.jpg"},
+ {id:5,cat:"Розы",name:"Сад",desc:"Садовые розы мягких оттенков на каждый день.",price:22900,img:"img/garden.jpg",thumb:"img/t/garden.jpg"}];
 const $=s=>document.querySelector(s);
 const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸";
 let cat="Все",cart={},cur=0,list=[];
@@ -135,7 +135,7 @@ function tiles(){
  list=ITEMS.filter(i=>cat==="Все"||i.cat===cat);
  if(!list.length){$("#cols").innerHTML='<div class="empty">В этой категории пока нет букетов.</div>';return}
  const cols=[[],[]],H=[[300,210],[210,300]];
- list.forEach((it,k)=>{const c=k%2,r=Math.floor(k/2);cols[c].push(`<button class="tile" data-i="${it.id}" style="height:${H[c][r%2]}px"><img src="${it.img}" alt="${it.name}" decoding="async"><span class="plus${cart[it.id]?" on":""}" data-p="${it.id}">${cart[it.id]?cart[it.id]:"+"}</span><span class="n"><b>${it.name}</b><span>${fmt(it.price)}</span></span></button>`)});
+ list.forEach((it,k)=>{const c=k%2,r=Math.floor(k/2);cols[c].push(`<button class="tile" data-i="${it.id}" style="height:${H[c][r%2]}px"><img src="${it.thumb}" alt="${it.name}" decoding="async"><span class="plus${cart[it.id]?" on":""}" data-p="${it.id}">${cart[it.id]?cart[it.id]:"+"}</span><span class="n"><b>${it.name}</b><span>${fmt(it.price)}</span></span></button>`)});
  $("#cols").innerHTML=cols.map(c=>`<div class="col">${c.join("")}</div>`).join("");
 }
 function bar(){const n=count();$("#bar").classList.toggle("show",n>0);$("#bn").textContent=plural(n,"букет","букета","букетов");$("#bt").textContent=fmt(total());$("#dcart").textContent="Заказ "+n}
