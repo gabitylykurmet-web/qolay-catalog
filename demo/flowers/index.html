@@ -82,13 +82,13 @@ h1{font-size:50px;line-height:.95;font-weight:300;letter-spacing:-1.4px}
 .order.open{visibility:visible}
 .scrim{position:absolute;inset:0;background:rgba(20,6,24,.66);opacity:0;transition:opacity .22s}
 .order.open .scrim{opacity:1}
-.osheet{position:absolute;left:50%;bottom:0;top:44px;transform:translate(-50%,100%);width:100%;max-width:480px;overflow:auto;overscroll-behavior:contain;background:#fff;color:#2a1232;border-radius:26px 26px 0 0;padding:14px 22px calc(var(--bo) + 30px + env(safe-area-inset-bottom));transition:transform .28s}
+.osheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:480px;max-height:90%;overflow:auto;overscroll-behavior:contain;background:#fff;color:#2a1232;border-radius:26px 26px 0 0;padding:14px 22px calc(var(--bo) + 30px + env(safe-area-inset-bottom));transition:transform .28s}
 .order.open .osheet{transform:translate(-50%,0)}
 .grab{width:40px;height:4px;border-radius:2px;background:#d9d0dc;margin:0 auto 18px}
 .osheet h3{font-family:"Fira Sans Condensed",Bahnschrift,sans-serif;font-size:36px;font-weight:300;letter-spacing:-1px}
 .lines{margin-top:14px;border-top:1px solid #e6dde8}
 .ln{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e6dde8;font-size:16px}
-.ln .nm{flex:1;min-width:0;padding-right:8px}.ln .q{display:flex;align-items:center;border:1px solid #d9d0dc;border-radius:999px;height:36px;margin-right:12px}.ln .q button{width:34px;height:36px;font-size:19px}.ln .q b{min-width:20px;text-align:center;font-size:15px}.ln .pp{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.hint{margin-top:18px;font-size:13.5px;color:#7d6f82}
+.ln .nm{flex:1;min-width:0;padding-right:8px}.ln .q{display:flex;align-items:center;border:1px solid #d9d0dc;border-radius:999px;height:36px;margin-right:12px}.ln .q button{width:34px;height:36px;font-size:19px}.ln .q b{min-width:20px;text-align:center;font-size:15px}.ln .pp{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.hint{margin-top:18px;font-size:13.5px;color:#7d6f82}.more{display:block;margin-top:16px;color:#2a1232;font-weight:600;font-size:15.5px;text-decoration:underline;text-underline-offset:4px}.more[hidden]{display:none}#fields[hidden]{display:none}
 .f{margin-top:16px}.f label{display:block;font-size:13px;color:#7d6f82;margin-bottom:2px}
 .f input{width:100%;border:0;border-bottom:1.5px solid #2a1232;padding:8px 0 9px;font:inherit;font-size:17px;color:#2a1232;background:none;outline:0;border-radius:0}
 .f input:focus{border-bottom-color:var(--hot)}.f input::placeholder{color:#b8aebb}
@@ -119,11 +119,13 @@ h1{font-size:50px;line-height:.95;font-weight:300;letter-spacing:-1.4px}
 <div class="order" id="order"><div class="scrim" id="oscrim"></div><div class="osheet" id="osheet">
 <button class="oclose" id="oclose" aria-label="Закрыть">×</button><div class="grab"></div><h3>Корзина</h3>
 <div class="lines" id="olines"></div>
-<div class="hint">Адрес, дату и открытку можно заполнить здесь или написать в чате WhatsApp.</div>
+<button class="more" id="more">Добавить адрес и открытку</button>
+<div id="fields" hidden>
 <div class="f"><label for="f1">Ваше имя</label><input id="f1" autocomplete="name" placeholder="Айгерим"></div>
 <div class="f"><label for="f2">Имя и телефон получателя</label><input id="f2" autocomplete="off" placeholder="Мама, +7 777 000 00 00"></div>
 <div class="f"><label for="f3">Адрес, дата и время доставки</label><input id="f3" autocomplete="street-address" placeholder="Абая 12, кв. 5, завтра до 12:00"></div>
 <div class="f"><label for="f4">Текст открытки</label><input id="f4" autocomplete="off" placeholder="Для тебя, мама"></div>
+</div>
 <div class="tot"><span>Итого<br><small>доставка по городу бесплатно</small></span><b id="otot"></b></div>
 <button class="ogo" id="ogo">Оплатить в WhatsApp</button>
 </div></div>
@@ -212,19 +214,19 @@ function renderLines(){
 $("#olines").addEventListener("click",e=>{const m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]");if(!m&&!p)return;const id=+(m||p).dataset[m?"m":"p"];if(m){if(cart[id]>1)cart[id]--;else delete cart[id]}else cart[id]=Math.min(20,(cart[id]||0)+1);save();if(!count()){backLayer();return}renderLines();tiles();bar()});
 function showOrder(){renderLines();lock(true);$("#order").classList.add("open");bar()}
 function openOrder(){if(!count()||isOpen("#order"))return;showOrder();pushLayer("order")}
-function hideOrder(){$("#order").classList.remove("open");lock(false);tiles();bar()}
+function hideOrder(){$("#order").classList.remove("open");lock(false);tiles();bar();$("#fields").hidden=true;$("#more").hidden=false}
 function goOrderFromDetail(){if(!count()){toast("Корзина пуста");return}hideDetail();swapLayer("order");showOrder()}
 function sendWA(){
  if(!count()){toast("Корзина пуста");return}
  const lines=ITEMS.filter(i=>cart[i.id]).map(i=>`• ${i.name} × ${cart[i.id]}: ${fmt(i.price*cart[i.id])}`);
- const v=k=>(form[k]||"").trim();
+ const open=!$("#fields").hidden,v=k=>open?(form[k]||"").trim():"";
  const parts=["Здравствуйте! Хочу заказать и оплатить:",...lines,"Итого: "+fmt(total())];
  const det=[v("f1")&&"Имя: "+v("f1"),v("f2")&&"Получатель: "+v("f2"),v("f3")&&"Адрес и время: "+v("f3"),v("f4")&&"Открытка: "+v("f4")].filter(Boolean);
  if(det.length){parts.push("",...det)}else{parts.push("","Адрес, дату и время доставки напишу здесь.")}
  const url="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(parts.join("\n"));
  const w=window.open(url,"_blank");if(!w)window.location.href=url;
 }
-$("#cartbtn").onclick=openOrder;$("#hopen").onclick=openOrder;$("#pay").onclick=sendWA;$("#hpay").onclick=sendWA;$("#ogo").onclick=sendWA;$("#oscrim").onclick=backLayer;$("#oclose").onclick=backLayer;
+$("#more").onclick=()=>{$("#fields").hidden=false;$("#more").hidden=true};$("#cartbtn").onclick=openOrder;$("#hopen").onclick=openOrder;$("#pay").onclick=sendWA;$("#hpay").onclick=sendWA;$("#ogo").onclick=sendWA;$("#oscrim").onclick=backLayer;$("#oclose").onclick=backLayer;
 /* list events */
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips();tiles()});
 $("#cols").addEventListener("click",e=>{const p=e.target.closest(".plus");const t=e.target.closest(".tile");if(!t)return;const id=+t.dataset.i;if(p){if(cart[id])delete cart[id];else{cart[id]=1;toast("Добавлено в корзину")}save();tiles();bar();e.stopPropagation();return}openDetail(id)});
