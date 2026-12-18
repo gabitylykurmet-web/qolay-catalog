@@ -85,6 +85,15 @@ h2 b{font-weight:700}
 .demo span em{font-style:normal;font-size:13px;font-weight:600;padding:5px 10px;white-space:nowrap;border-radius:999px;background:var(--acc);color:var(--ink)}
 .demo span{gap:6px;flex-wrap:wrap;font-size:18px}
 .demo:last-child{grid-column:1/-1;aspect-ratio:16/9}
+.need{display:grid;gap:10px;margin-top:24px}
+.need .card{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
+.ico{flex:none;width:36px;height:36px;border-radius:12px;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-weight:700}
+.need h3{font-size:18px;margin-top:0}.need p{margin-top:3px;font-size:15.5px}
+.times{display:grid;gap:12px;margin-top:14px}
+.times .card h3{font-size:19px;margin:0 0 12px}
+.times .row{display:flex;align-items:baseline;gap:12px;margin-top:6px}
+.times .big{font-family:"Fira Sans Condensed",sans-serif;font-size:40px;font-weight:700;line-height:1;color:var(--acc);white-space:nowrap}
+.times .lbl{color:var(--mut);font-size:15.5px}
 .plans{display:grid;gap:12px;margin-top:28px}
 .plan{border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:24px}
 .plan.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
@@ -112,6 +121,7 @@ footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);
  .chips{margin-right:0;padding-right:0}
  .stage{min-height:640px}.phone{width:310px}
  .steps,.plans{grid-template-columns:repeat(3,1fr)}
+ .need,.times{grid-template-columns:repeat(2,1fr)}
  .demos{grid-template-columns:repeat(5,1fr)}
  .demo:last-child{grid-column:auto;aspect-ratio:3/4}
  section{padding:80px 0}
@@ -163,6 +173,21 @@ footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);
   <div class="plan rv"><h3>Премиум</h3><div class="price"><small>от</small> 40 000 <small>₸</small></div><ul><li>Индивидуальный дизайн</li><li>Без лимита товаров</li><li>Ролики для рекламы</li></ul></div>
  </div>
  <p class="note rv">Точную сумму для большого каталога назовём после короткого разговора.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="rv"><h2>Сроки и <b>что нужно от вас</b></h2><p class="sub">Срок считается с того дня, когда вы прислали всё нужное. Пока нет фото, цен и номера, начать мы не можем.</p></div>
+ <div class="need">
+  <div class="card rv"><div class="ico">1</div><div><h3>Фото товаров</h3><p>По одному чёткому фото на товар, без чужих водяных знаков.</p></div></div>
+  <div class="card rv"><div class="ico">2</div><div><h3>Названия и цены</h3><p>Списком, можно текстом в WhatsApp. Короткое описание по желанию.</p></div></div>
+  <div class="card rv"><div class="ico">3</div><div><h3>Номер WhatsApp</h3><p>На него будут приходить заказы: к нему мы привязываем каталог.</p></div></div>
+  <div class="card rv"><div class="ico">4</div><div><h3>Название магазина</h3><p>Для «Бизнес» и «Премиум» ещё логотип и ваши цвета.</p></div></div>
+ </div>
+ <div class="times">
+  <div class="card rv"><h3>Старт и Бизнес</h3><div class="row"><span class="big">1 день</span><span class="lbl">первая версия</span></div><div class="row"><span class="big">до 3 дней</span><span class="lbl">с вашими правками</span></div></div>
+  <div class="card rv"><h3>Премиум</h3><div class="row"><span class="big">5-7 дней</span><span class="lbl">индивидуальный дизайн и ролики</span></div></div>
+ </div>
+ <p class="note rv">Правки по вашим замечаниям вносим в этот срок. Чем быстрее вы отвечаете, тем быстрее каталог готов.</p>
 </div></section>
 
 <section><div class="wrap">
