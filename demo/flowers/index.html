@@ -71,6 +71,8 @@ h1{font-size:50px;line-height:.95;font-weight:300;letter-spacing:-1.4px}
 .row1 h2{font-family:"Fira Sans Condensed",Bahnschrift,sans-serif;font-size:clamp(38px,11vw,54px);line-height:.95;font-weight:700;letter-spacing:-1.2px}
 .pr{font-size:24px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;padding-bottom:3px;white-space:nowrap}
 .d{margin-top:8px;font-size:16.5px;color:#fff;line-height:1.38}
+.row1,.d,.tags{transition:opacity .14s}
+.sheet.mv .row1,.sheet.mv .d,.sheet.mv .tags{opacity:0}
 .tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .tags span{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:500;background:rgba(255,255,255,.12);border:1px solid rgba(242,207,154,.45)}
 .buy{display:flex;gap:10px;margin-top:14px;padding-bottom:calc(var(--bo) + env(safe-area-inset-bottom))}
@@ -185,7 +187,14 @@ function info(i){
  upgrade(i);syncBuy();
 }
 function syncBuy(){const it=list[cur];if(!it)return;const inCart=!!cart[it.id];$("#dq").textContent=cart[it.id]||q;$("#dadd").textContent=inCart?"Оплатить в WhatsApp":"Добавить в заказ";$("#dadd").classList.toggle("go",inCart);bar()}
-let raf=0;pager.addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const w=pager.clientWidth||1,i=Math.round(pager.scrollLeft/w);if(i!==cur&&list[i]){q=1;info(i)}})},{passive:true});
+/* текст меняется только когда фото остановилось: иначе на миг видно название одного букета на фото другого */
+const sheet=document.querySelector(".sheet");let settleT=0;
+pager.addEventListener("scroll",()=>{
+ const w=pager.clientWidth||1;
+ if(Math.abs(pager.scrollLeft-cur*w)>w*0.04)sheet.classList.add("mv");
+ clearTimeout(settleT);
+ settleT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/w);if(i!==cur&&list[i]){q=1;info(i)}sheet.classList.remove("mv")},110);
+},{passive:true});
 function goto(i,smooth){if(i<0||i>=list.length)return;pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?"smooth":"auto"})}
 function showDetail(id){
  list=ITEMS.filter(i=>cat==="Все"||i.cat===cat);const k=Math.max(0,list.findIndex(i=>i.id===id));q=1;
