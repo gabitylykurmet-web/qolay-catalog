@@ -1,140 +1,258 @@
 <!doctype html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sakura Roll · каталог</title>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#14181b">
+<title>Sakura Roll: суши с доставкой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;500;700&family=Fira+Sans:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root{--bg:#14100f;--card:#221a18;--ink:#fff6f2;--mute:#c8b4ae;--ac:#e8453c;--hero:#e8453c;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
-.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:16px}
-.logo{width:58px;height:58px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font:700 24px 'Rubik',serif;color:var(--bg);float:left;margin-right:14px}
-h1{font:700 clamp(26px,6vw,34px)/1.05 'Rubik',serif;margin:2px 0 4px;letter-spacing:-.01em}
-.tag{color:var(--mute);margin:0}
-.note{clear:both;margin-top:14px;background:var(--card);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--mute)}
-.demo{display:inline-block;font-size:12px;background:var(--ac);color:var(--bg);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:600}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
-.search{width:100%;font:16px Inter,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);background:var(--card);color:var(--ink);margin:6px 0 8px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;border:1px solid color-mix(in srgb,var(--mute) 25%,transparent)}
-.chips a.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-h2{font:700 22px 'Rubik',serif;margin:22px 0 10px;scroll-margin-top:110px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.pic{background:color-mix(in srgb,var(--hero) 22%,var(--card));aspect-ratio:200/170}
-.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}
-.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info b{font-size:15px;line-height:1.25}
-.info small{color:var(--mute);font-size:12.5px;line-height:1.35;flex:1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
-.price{font-weight:700;white-space:nowrap}
-.add{border:0;background:var(--ac);color:var(--bg);font:600 14px Inter,sans-serif;border-radius:10px;min-width:44px;height:38px;padding:0 12px;cursor:pointer}
-.step{display:flex;align-items:center;gap:4px}
-.step button{width:34px;height:34px;border-radius:9px;border:0;background:color-mix(in srgb,var(--ac) 20%,var(--card));color:var(--ink);font-size:18px;cursor:pointer}
-.step span{min-width:18px;text-align:center;font-weight:700}
-.empty{color:var(--mute);padding:30px 0;text-align:center}
-.cart{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
-.cart button{width:100%;max-width:688px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:14px;background:#1faa59;color:#fff;font:600 16px Inter,sans-serif;padding:15px 18px;cursor:pointer;box-shadow:0 6px 20px #0003}
-.sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end}
-.panel{background:var(--bg);width:100%;max-width:720px;margin:0 auto;border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px))}
-.panel h3{font:700 22px 'Rubik',serif;margin:0 0 10px;display:flex;justify-content:space-between}
-.panel h3 button{background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;line-height:1}
-.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--mute) 25%,transparent)}
-.li span:last-child{white-space:nowrap}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:12px 0}
-.panel label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
-.panel input,.panel textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);background:var(--card);color:var(--ink);margin-top:4px}
-.send{display:block;text-align:center;text-decoration:none;margin-top:16px;background:#1faa59;color:#fff;border-radius:14px;padding:15px;font-weight:600;font-size:16px}
-.hint{font-size:12.5px;color:var(--mute);margin-top:8px;text-align:center}
-footer{text-align:center;color:var(--mute);font-size:12.5px;margin:36px 0 10px}
-footer b{color:var(--ink)}
-.credits{color:var(--mute);font-size:11px;opacity:.75;text-align:center;margin:8px 0 0;line-height:1.4}
-</style>
-</head>
+:root{--hot:#ff5c7a;--acc-g:var(--hot);--acc-ink:#2a0f1c;--plum:#3a1b43;--plum2:#2a1232;--plum3:#4a2253;--ink:#2a1232;--paper:#fff;--gold:#f6e7d8;--gold-rgb:246,231,216;--glass:rgba(32,12,38,.86);--muted:#7d6f82;--rule:#e6dde8;--rule2:#d9d0dc;--ph:#b8aebb;--soft:#f1ebf3;--txt2:#f1e6f3;--line:rgba(255,255,255,.22);--bo:14px;--hfont:"Fira Sans Condensed",Bahnschrift,"Segoe UI",system-ui,sans-serif;--bfont:"Fira Sans",Bahnschrift,"Segoe UI",system-ui,sans-serif;--bg-g:radial-gradient(520px 420px at 0% 0%,rgba(255,92,122,.16) 0%,rgba(255,92,122,0) 70%),linear-gradient(180deg,#4a1a4f 0%,#35123f 40%,#2a1232 100%)}
+@media (pointer:coarse){:root{--bo:74px}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--plum2)}
+body{min-height:100vh;color:#fff;font-family:var(--bfont);
+ background:var(--bg-g)}
+html.lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.cr{padding:6px 20px 120px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.45)}
+.cond{font-family:var(--hfont)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:active{filter:brightness(.9)}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100vh;min-height:100svh;overflow-x:clip;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;padding:34px 20px 0}
+h1{font-size:50px;line-height:.95;font-weight:300;letter-spacing:-1.4px}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--acc-g);display:grid;place-items:center;font-weight:700;font-size:21px;margin-bottom:6px;position:relative;color:var(--acc-ink)}
+.logo em{position:absolute;right:-6px;top:-8px;background:#fff;color:#111;font-style:normal;font-size:10px;font-weight:600;padding:2px 6px;border-radius:8px}
+.chips{display:flex;gap:8px;padding:22px 20px 16px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 18px;border-radius:999px;font-size:15.5px;font-weight:500;background:rgba(255,255,255,.14);border:1px solid rgba(var(--gold-rgb),.5);color:#fff}
+.chip.on{background:var(--paper);color:var(--ink);border-color:#fff;font-weight:600}
+.cols{display:flex;gap:8px;padding:0 12px 24px;align-items:flex-start}
+.col{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile{position:relative;border-radius:26px;overflow:hidden;background:var(--plum);display:flex;flex-direction:column;text-align:left;width:100%;box-shadow:0 0 0 1px rgba(var(--gold-rgb),.28)}
+.tile:active{transform:scale(.985)}
+.tile img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;background:var(--plum3)}
+.tile .n{flex:none;padding:10px 14px 12px;background:var(--plum)}
+.tile .n b{display:block;font-family:var(--hfont);font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .n span{display:block;margin-top:3px;font-size:16px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.plus{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:24px;line-height:1;z-index:2}
+.plus.on{background:var(--hot);border-color:var(--hot);color:var(--acc-ink);font-size:16px;font-weight:700}
+.empty{padding:40px 24px;color:var(--txt2);font-size:17px}
+.bar{position:sticky;z-index:20;margin:auto 12px 0;bottom:calc(var(--bo) + env(safe-area-inset-bottom));height:68px;border-radius:22px;background:var(--plum2);border:1px solid rgba(var(--gold-rgb),.5);box-shadow:0 6px 20px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;padding:7px}
+.cartbtn{position:relative;flex:none;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(var(--gold-rgb),.5);display:grid;place-items:center}
+.cartbtn svg{width:26px;height:26px}
+.cartbtn em{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--hot);color:var(--acc-ink);font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;padding:0 5px}
+.pay{flex:1;height:54px;border-radius:16px;background:#25d366;color:#052613;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-weight:700}
+.pay small{font-size:13px;font-weight:600;opacity:.85}.pay b{font-size:20px;font-variant-numeric:tabular-nums}
+.bar[hidden]{display:none}
+.hcart{display:flex;align-items:center;gap:8px;margin:14px 20px 0;height:56px;padding:7px 7px 7px 6px;border-radius:18px;background:var(--paper);color:var(--ink)}
+.hcart[hidden]{display:none}.hcart .info{flex:1;text-align:left;padding:0 10px;font-weight:700;font-size:16px;height:42px;display:flex;align-items:center;gap:8px}
+.hcart .info svg{width:24px;height:24px;flex:none}.hcart .tx{display:flex;flex-direction:column;line-height:1.1}.hcart .tx b{font-size:18px;font-variant-numeric:tabular-nums}.hcart .tx small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.hcart .payS{background:#25d366;color:#052613;border-radius:13px;height:42px;padding:0 14px;font-weight:700;font-size:15px}
+.toast{position:fixed;z-index:60;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;background:var(--paper);color:var(--ink);border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;pointer-events:none;transition:.22s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* detail */
+.detail{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:30;background:var(--plum2);visibility:hidden;opacity:0;transition:opacity .18s;overscroll-behavior:none}
+.detail.open{visibility:visible;opacity:1}
+.dwrap{position:relative;max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.ph{position:relative;flex:1 1 auto;min-height:150px;overflow:hidden;background:var(--plum3)}
+.pager{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,24,.4) 0%,rgba(0,0,0,0) 16%);pointer-events:none}
+.top{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;z-index:3}
+.gl{height:44px;min-width:44px;padding:0 18px;border-radius:22px;background:var(--glass);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:15px;font-weight:600}
+.arr{position:absolute;top:44%;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;}
+.arr svg,.gl svg,.oclose svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gl{display:inline-flex;align-items:center;gap:4px}.gl:has(svg){padding-left:10px}
+.arr.l{left:10px}.arr.r{right:10px}.arr[hidden]{display:none}
+.dots{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center;gap:7px;z-index:3;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.55);transition:width .2s}.dots i.on{width:24px;background:#fff}
+.sheet{position:relative;flex:none;background:var(--plum2);border-radius:30px 30px 0 0;margin-top:-26px;padding:18px 20px 0;box-shadow:0 -8px 24px rgba(20,6,24,.45);z-index:2;border-top:1px solid rgba(var(--gold-rgb),.4)}
+.row1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.row1 h2{font-family:var(--hfont);font-size:clamp(38px,11vw,54px);line-height:.95;font-weight:700;letter-spacing:-1.2px}
+.pr{font-size:24px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;padding-bottom:3px;white-space:nowrap}
+.d{margin-top:8px;font-size:16.5px;color:#fff;line-height:1.38}
+.row1,.d,.tags{transition:opacity .14s}
+.sheet.mv .row1,.sheet.mv .d,.sheet.mv .tags{opacity:0}
+.tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tags span{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:500;background:rgba(255,255,255,.12);border:1px solid rgba(var(--gold-rgb),.45)}
+.buy{display:flex;gap:10px;margin-top:14px;padding-bottom:calc(var(--bo) + env(safe-area-inset-bottom))}
+.step{display:flex;align-items:center;height:56px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(var(--gold-rgb),.45);font-size:24px}
+.step button{width:48px;height:56px}.step b{font-size:19px;min-width:20px;text-align:center}
+.buy .btn{flex:1;height:56px;border-radius:18px;font-size:17px;font-weight:700;background:var(--acc-g);color:var(--acc-ink)}.btn.go{background:#25d366;color:#052613}
+/* order */
+.order{position:fixed;inset:0;z-index:40;visibility:hidden}
+.order.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgba(20,6,24,.66);opacity:0;transition:opacity .22s}
+.order.open .scrim{opacity:1}
+.osheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:480px;max-height:90%;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;padding:14px 22px calc(var(--bo) + 30px + env(safe-area-inset-bottom));transition:transform .28s}
+.order.open .osheet{transform:translate(-50%,0)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--rule2);margin:0 auto 18px}
+.osheet h3{font-family:var(--hfont);font-size:36px;font-weight:300;letter-spacing:-1px}
+.lines{margin-top:14px;border-top:1px solid var(--rule)}
+.ln{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.ln .nm{flex:1;min-width:0;padding-right:8px}.ln .q{display:flex;align-items:center;border:1px solid var(--rule2);border-radius:999px;height:36px;margin-right:12px}.ln .q button{width:34px;height:36px;font-size:19px}.ln .q b{min-width:20px;text-align:center;font-size:15px}.ln .pp{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.hint{margin-top:18px;font-size:13.5px;color:var(--muted)}.more{display:block;margin-top:16px;color:var(--ink);font-weight:600;font-size:15.5px;text-decoration:underline;text-underline-offset:4px}.more[hidden]{display:none}#fields[hidden]{display:none}
+.f{margin-top:16px}.f label{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.f input{width:100%;border:0;border-bottom:1.5px solid var(--ink);padding:8px 0 9px;font:inherit;font-size:17px;color:var(--ink);background:none;outline:0;border-radius:0}
+.f input:focus{border-bottom-color:var(--hot)}.f input::placeholder{color:var(--ph)}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font-size:16px;color:var(--muted);line-height:1.3}
+.tot small{font-size:13px}
+.tot b{font-size:28px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ogo{display:block;width:100%;margin-top:22px;height:58px;border-radius:999px;background:#25d366;color:#052613;font-weight:700;font-size:18px}
+.oclose{position:absolute;right:16px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+:root{--hot:#c6f04e;--acc-ink:#111a05;--plum:#20262a;--plum2:#14181b;--plum3:#2d353a;--ink:#14181b;--paper:#f5f7f2;--gold:#f2f4ee;--gold-rgb:230,236,225;--glass:rgba(14,17,20,.88);--muted:#6f7a73;--rule:#e1e6dd;--rule2:#cfd6ca;--ph:#a9b2a6;--soft:#eaeee5;--txt2:#e6ebe1;--bg-g:radial-gradient(520px 420px at 100% 0%,rgba(198,240,78,.10) 0%,rgba(198,240,78,0) 70%),linear-gradient(180deg,#232a2e 0%,#181d20 42%,#101315 100%)}
+h1{font-size:44px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:.98}
+.row1 h2{font-size:clamp(28px,8.4vw,42px);text-transform:uppercase;letter-spacing:.3px;line-height:1}
+.osheet h3{font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+</style></head>
 <body>
-<header class="wrap">
-<div class="logo" id="logo"></div>
-<h1>Sakura Roll<span class="demo">демо</span></h1>
-<p class="tag">Суши и роллы · доставка за 40 минут</p>
-<div class="note" id="note"></div>
-</header>
-<div class="bar"><div class="wrap">
-<input class="search" id="q" type="search" placeholder="Найти в каталоге" aria-label="Поиск">
-<nav class="chips" id="chips"></nav>
+<div id="app">
+<header><h1 class="cond">Соберите<br>свой сет</h1><div class="logo">S<em>демо</em></div></header>
+<div class="hcart" id="hcart" hidden><button class="info" id="hopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 016 0"/></svg><span class="tx"><b id="hb"></b><small id="hs"></small></span></button><button class="payS" id="hpay">Оплатить в WhatsApp</button></div>
+<div class="chips" id="chips"></div>
+<div class="cols" id="cols"></div>
+<div class="bar" id="bar" hidden><button class="cartbtn" id="cartbtn" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 016 0"/></svg><em id="cc">1</em></button><button class="pay" id="pay"><small>Оплатить в WhatsApp</small><b id="bt"></b></button></div>
+<p class="cr">Фото: Tim Reckmann (CC BY 2.0), Pannet (CC BY-SA 4.0), FranHogan (CC BY-SA 4.0), Jpatokal (CC BY-SA 4.0), Arashiyama (CC BY-SA 3.0), Khaled (CC BY-SA 4.0), Mojmir Churavy (CC0), Yumi Kimura (CC BY-SA 2.0), Wikimedia Commons</p>
+</div>
+<div class="toast" id="toast">Добавлено в заказ</div>
+
+<div class="detail" id="detail"><div class="dwrap" id="dwrap">
+<div class="ph"><div class="pager" id="pager"></div><button class="arr l" id="aprev" aria-label="Предыдущий"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arr r" id="anext" aria-label="Следующий"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="dots" id="ddots"></div></div>
+<div class="top"><button class="gl" id="dback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Назад</button><button class="gl" id="dcart">Заказ 0</button></div>
+<div class="sheet"><div class="row1"><h2 id="dname"></h2><div class="pr" id="dprice"></div></div>
+<div class="d" id="ddesc"></div><div class="tags"><span>Готовим за 40 минут</span><span>Соус и палочки</span></div>
+<div class="buy"><div class="step"><button id="dm" aria-label="Меньше">−</button><b id="dq">1</b><button id="dp" aria-label="Больше">+</button></div><button class="btn" id="dadd">Добавить в заказ</button></div></div>
 </div></div>
-<main class="wrap" id="list"></main>
-<p class="wrap credits">Фото: insatiablemunch (CC BY 2.0); -Jérôme- (CC BY 2.0); Stacy Spensley (CC BY 2.0); www.bluewaikiki.com (CC BY 2.0); Yuri Samoilov Photo (CC BY 2.0)</p>
-<footer class="wrap">Каталог сделан в <b>Qolay Catalog</b> · хотите такой же? Напишите нам</footer>
-<div class="cart" id="cart" hidden><button id="openCart" type="button"><span id="cnt"></span><span>Оформить в WhatsApp · <b id="sum"></b></span></button></div>
-<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-label="Заказ">
-<h3>Ваш заказ <button id="close" type="button" aria-label="Закрыть">×</button></h3>
-<div id="lines"></div>
-<div class="tot"><span>Итого</span><span id="sum2"></span></div>
-<form id="f"></form>
-<a class="send" id="send" href="#" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a>
-<p class="hint">Откроется WhatsApp с готовым текстом заказа. Вам останется нажать «Отправить».</p>
+
+<div class="order" id="order"><div class="scrim" id="oscrim"></div><div class="osheet" id="osheet">
+<button class="oclose" id="oclose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="grab"></div><h3>Корзина</h3>
+<div class="lines" id="olines"></div>
+<button class="more" id="more">Добавить адрес и пожелания</button>
+<div id="fields" hidden>
+<div class="f"><label for="f1">Ваше имя</label><input id="f1" autocomplete="name" placeholder="Айгерим"></div>
+<div class="f"><label for="f2">Телефон для курьера</label><input id="f2" autocomplete="off" placeholder="+7 777 000 00 00"></div>
+<div class="f"><label for="f3">Адрес, дата и время доставки</label><input id="f3" autocomplete="street-address" placeholder="Абая 12, кв. 5, завтра до 12:00"></div>
+<div class="f"><label for="f4">Пожелания</label><input id="f4" autocomplete="off" placeholder="Без васаби, 2 пары палочек"></div>
+</div>
+<div class="tot"><span>Итого<br><small>доставка по городу бесплатно</small></span><b id="otot"></b></div>
+<button class="ogo" id="ogo">Оплатить в WhatsApp</button>
 </div></div>
-<script id="data" type="application/json">{"name": "Sakura Roll", "tagline": "Суши и роллы · доставка за 40 минут", "note": "Работаем 11:00–23:00 · доставка от 5 000 ₸ бесплатно", "phone": "77066816751", "cats": ["Роллы", "Нигири", "Сеты"], "items": [{"id": 0, "cat": 0, "name": "Филадельфия, 8 шт", "desc": "Лосось, авокадо, икра", "price": 4200, "img": "img/u0.jpg"}, {"id": 1, "cat": 0, "name": "Маки с лососем, 12 шт", "desc": "Лосось, рис, нори", "price": 3800, "img": "img/u1.jpg"}, {"id": 2, "cat": 0, "name": "Хосомаки с овощами, 8 шт", "desc": "Огурец, авокадо, кунжут", "price": 3200, "img": "img/u2.jpg"}, {"id": 3, "cat": 1, "name": "Нигири с лососем, 2 шт", "desc": "Свежий лосось", "price": 1800, "img": "img/u3.jpg"}, {"id": 4, "cat": 1, "name": "Нигири с тунцом, 2 шт", "desc": "Тунец, зелёный лук", "price": 2200, "img": "img/u4.jpg"}, {"id": 5, "cat": 1, "name": "Нигири с белой рыбой, 2 шт", "desc": "Белая рыба, лук", "price": 1900, "img": "img/u5.jpg"}, {"id": 6, "cat": 2, "name": "Сет «Токио», 48 шт", "desc": "Роллы и маки на большое застолье", "price": 18900, "img": "img/u6.jpg"}, {"id": 7, "cat": 2, "name": "Сет «Сакура», 32 шт", "desc": "Лучшие роллы повара", "price": 13900, "img": "img/u7.jpg"}, {"id": 8, "cat": 2, "name": "Сет «Классика», 8 шт", "desc": "Роллы на деревянной доске", "price": 4900, "img": "img/u8.jpg"}], "fields": ["Имя", "Адрес доставки или «самовывоз»", "Комментарий (без васаби, палочки и т.п.)"]}</script>
+
 <script>
-{
-const D=JSON.parse(document.getElementById('data').textContent);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
-const cart={};
-document.getElementById('logo').textContent=D.name[0];
-document.getElementById('note').textContent=D.note;
-const chips=document.getElementById('chips');
-chips.innerHTML=D.cats.map((c,i)=>`<a href="#c${i}" data-i="${i}">${esc(c)}</a>`).join('');
-document.getElementById('f').innerHTML=D.fields.map((f,i)=>`<label for="f${i}">${esc(f)}</label>${i===D.fields.length-1?`<textarea id="f${i}" rows="2"></textarea>`:`<input id="f${i}">`}`).join('');
-function card(it){
-  const q=cart[it.id]||0;
-  const ctl=q?`<div class="step"><button type="button" data-m="${it.id}" aria-label="Меньше">−</button><span>${q}</span><button type="button" data-p="${it.id}" aria-label="Больше">+</button></div>`:`<button class="add" type="button" data-p="${it.id}">+</button>`;
-  return `<article class="card"><div class="pic">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" loading="lazy">`:it.svg}</div><div class="info"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small><div class="row"><span class="price">${fmt(it.price)}</span>${ctl}</div></div></article>`;
+const SHOP={name:"Sakura Roll",phone:"77066816751"};
+const CATS=["Все","Роллы","Сеты","Нигири"];
+const ITEMS=[
+ {id:0,cat:"Роллы",name:"Филадельфия",desc:"Лосось, сливочный сыр и авокадо. 8 штук.",price:3500,pos:"50% 50%",img:"img/phila.jpg",thumb:"img/t/phila.jpg"},
+ {id:1,cat:"Сеты",name:"Классика",desc:"Филадельфия и мини-роллы с имбирём и васаби. 24 штуки.",price:8900,pos:"50% 50%",img:"img/classic.jpg",thumb:"img/t/classic.jpg"},
+ {id:2,cat:"Роллы",name:"Дракон",desc:"Ролл с лососем, огурцом и фирменными соусами. 8 штук.",price:4200,pos:"45% 50%",img:"img/dragon.jpg",thumb:"img/t/dragon.jpg"},
+ {id:3,cat:"Роллы",name:"Запечённый",desc:"Запечённые роллы под сырной шапкой. 8 штук.",price:3800,pos:"50% 45%",img:"img/baked.jpg",thumb:"img/t/baked.jpg"},
+ {id:4,cat:"Нигири",name:"Нигири-сет",desc:"Лосось, тунец, угорь и креветка. 10 штук.",price:5900,pos:"50% 50%",img:"img/nigiri.jpg",thumb:"img/t/nigiri.jpg"},
+ {id:5,cat:"Роллы",name:"Темаки",desc:"Хрустящий нори, рис и красная икра. 1 штука.",price:1900,pos:"50% 50%",img:"img/temaki.jpg",thumb:"img/t/temaki.jpg"},
+ {id:6,cat:"Сеты",name:"Лодка",desc:"Большой сет на компанию: роллы и нигири. 60 штук.",price:24900,pos:"50% 50%",img:"img/boat.jpg",thumb:"img/t/boat.jpg"},
+ {id:7,cat:"Сеты",name:"Ассорти",desc:"Роллы, нигири и сашими на одной доске. 32 штуки.",price:12900,pos:"50% 50%",img:"img/assorti.jpg",thumb:"img/t/assorti.jpg"},
+ {id:8,cat:"Нигири",name:"Нигири микс",desc:"Лосось, икра, тамаго и другие нигири. 8 штук.",price:4900,pos:"50% 50%",img:"img/mix.jpg",thumb:"img/t/mix.jpg"}];
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸";
+let cat="Все",cart={},cur=0,list=[],q=1;
+try{cart=JSON.parse(localStorage.getItem("sr_cart")||"{}")}catch(e){}
+for(const k of Object.keys(cart)){if(!ITEMS.some(i=>String(i.id)===k)||!(cart[k]>0))delete cart[k]}
+const save=()=>{try{localStorage.setItem("sr_cart",JSON.stringify(cart))}catch(e){}};
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>ITEMS.reduce((s,i)=>s+(cart[i.id]||0)*i.price,0);
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m==1&&h!=11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c))};
+const isOpen=s=>$(s).classList.contains("open");
+/* scroll lock */
+let locks=0,savedY=0;
+function lock(on){
+ if(on){if(locks===0){savedY=window.scrollY;document.documentElement.classList.add("lock");document.body.style.top=-savedY+"px"}locks++}
+ else{locks=Math.max(0,locks-1);if(locks===0){document.documentElement.classList.remove("lock");document.body.style.top="";window.scrollTo(0,savedY)}}
 }
-function render(){
-  const q=document.getElementById('q').value.trim().toLowerCase();
-  let h='';
-  D.cats.forEach((c,i)=>{
-    const its=D.items.filter(it=>it.cat===i&&(!q||(it.name+' '+it.desc).toLowerCase().includes(q)));
-    if(its.length)h+=`<h2 id="c${i}">${esc(c)}</h2><div class="grid">${its.map(card).join('')}</div>`;
-  });
-  document.getElementById('list').innerHTML=h||'<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>';
-  const ids=Object.keys(cart),n=ids.reduce((a,k)=>a+cart[k],0),s=ids.reduce((a,k)=>a+cart[k]*D.items[k].price,0);
-  document.getElementById('cart').hidden=!n;
-  document.getElementById('cnt').textContent=n+' шт.';
-  document.getElementById('sum').textContent=fmt(s);
-  document.getElementById('sum2').textContent=fmt(s);
-  document.getElementById('lines').innerHTML=ids.map(k=>`<div class="li"><span>${esc(D.items[k].name)} × ${cart[k]}</span><span>${fmt(cart[k]*D.items[k].price)}</span></div>`).join('');
-  link();
+/* layers + history: the system Back gesture closes the card or the order, never the whole page */
+let stack=[];
+function pushLayer(n){stack.push(n);try{history.pushState({gb:stack.length},"")}catch(e){}}
+function swapLayer(n){stack[stack.length-1]=n;try{history.replaceState({gb:stack.length},"")}catch(e){}}
+function backLayer(){if(stack.length){try{history.back()}catch(e){popTop()}}}
+function popTop(){const t=stack.pop();if(t==="order")hideOrder();else if(t==="detail")hideDetail()}
+window.addEventListener("popstate",()=>{if(stack.length)popTop()});
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1500)}
+function chips(){$("#chips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${c}</button>`).join("");}
+function tiles(){
+ list=ITEMS.filter(i=>cat==="Все"||i.cat===cat);
+ if(!list.length){$("#cols").innerHTML='<div class="empty">В этой категории пока нет позиций.</div>';return}
+ const cols=[[],[]],H=[[300,210],[210,300]];
+ list.forEach((it,k)=>{const c=k%2,r=Math.floor(k/2);cols[c].push(`<button class="tile" data-i="${it.id}" style="height:${H[c][r%2]}px"><img src="${it.thumb}" alt="${it.name}" decoding="async" style="object-position:${it.pos||'50% 45%'}"><span class="plus${cart[it.id]?" on":""}" data-p="${it.id}">${cart[it.id]?cart[it.id]:"+"}</span><span class="n"><b>${it.name}</b><span>${fmt(it.price)}</span></span></button>`)});
+ $("#cols").innerHTML=cols.map(c=>`<div class="col">${c.join("")}</div>`).join("");
 }
-function link(){
-  const ids=Object.keys(cart);
-  let t=`Здравствуйте! Заказ из каталога ${D.name}:\n`;
-  ids.forEach((k,i)=>{t+=`${i+1}. ${D.items[k].name} × ${cart[k]} = ${fmt(cart[k]*D.items[k].price)}\n`});
-  t+=`Итого: ${fmt(ids.reduce((a,k)=>a+cart[k]*D.items[k].price,0))}\n`;
-  D.fields.forEach((f,i)=>{const v=document.getElementById('f'+i).value.trim();if(v)t+=`${f}: ${v}\n`});
-  document.getElementById('send').href=`https://wa.me/${D.phone}?text=${encodeURIComponent(t)}`;
+function bar(){const n=count(),vis=n>0&&!isOpen("#detail")&&!isOpen("#order");$("#bar").hidden=!vis;$("#hcart").hidden=!vis;$("#cc").textContent=n;$("#bt").textContent=fmt(total());$("#hb").textContent=fmt(total());$("#hs").textContent="Корзина, "+plural(n,"позиция","позиции","позиций");$("#dcart").textContent="Корзина "+n}
+function render(){chips();tiles();bar()}
+/* detail with a native scroll-snap pager (smooth, handled by the browser) */
+const pager=$("#pager");
+function upgrade(i){[i-1,i,i+1].forEach(k=>{const im=pager.children[k]&&pager.children[k].querySelector("img");if(im&&im.dataset.full&&im.src.indexOf("/t/")>-1){const f=new Image();f.onload=()=>{im.src=im.dataset.full};f.src=im.dataset.full}})}
+function info(i){
+ cur=i;const it=list[i];if(!it)return;
+ $("#dname").textContent=it.name;$("#dprice").textContent=fmt(it.price);$("#ddesc").textContent=it.desc;
+ $("#ddots").innerHTML=list.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("");
+ $("#aprev").hidden=i===0;$("#anext").hidden=i===list.length-1;
+ upgrade(i);syncBuy();
 }
-document.addEventListener('click',e=>{
-  const p=e.target.closest('[data-p]'),m=e.target.closest('[data-m]');
-  if(p){cart[p.dataset.p]=(cart[p.dataset.p]||0)+1;render()}
-  if(m){const k=m.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];render()}
-});
-document.getElementById('q').addEventListener('input',render);
-document.getElementById('f').addEventListener('input',link);
-document.getElementById('openCart').onclick=()=>{document.getElementById('sheet').hidden=false};
-document.getElementById('close').onclick=()=>{document.getElementById('sheet').hidden=true};
-document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){chips.querySelectorAll('a').forEach(a=>a.classList.toggle('on','c'+a.dataset.i===en.target.id))}}),{rootMargin:'-120px 0px -70% 0px'});
+function syncBuy(){const it=list[cur];if(!it)return;const inCart=!!cart[it.id];$("#dq").textContent=cart[it.id]||q;$("#dadd").textContent=inCart?"Оплатить в WhatsApp":"Добавить в заказ";$("#dadd").classList.toggle("go",inCart);bar()}
+/* текст меняется только когда фото остановилось: иначе на миг видно название одного блюда на фото другого */
+const sheet=document.querySelector(".sheet");let settleT=0;
+pager.addEventListener("scroll",()=>{
+ const w=pager.clientWidth||1;
+ if(Math.abs(pager.scrollLeft-cur*w)>w*0.04)sheet.classList.add("mv");
+ clearTimeout(settleT);
+ settleT=setTimeout(()=>{const i=Math.round(pager.scrollLeft/w);if(i!==cur&&list[i]){q=1;info(i)}sheet.classList.remove("mv")},110);
+},{passive:true});
+function goto(i,smooth){if(i<0||i>=list.length)return;pager.scrollTo({left:i*pager.clientWidth,behavior:smooth?"smooth":"auto"})}
+function showDetail(id){
+ list=ITEMS.filter(i=>cat==="Все"||i.cat===cat);const k=Math.max(0,list.findIndex(i=>i.id===id));q=1;
+ pager.innerHTML=list.map(it=>`<div class="slide"><img src="${it.thumb}" data-full="${it.img}" alt="${it.name}" decoding="async" style="object-position:${it.pos||'50% 40%'}"></div>`).join("");
+ lock(true);$("#detail").classList.add("open");pager.scrollLeft=k*pager.clientWidth;info(k);
+}
+function openDetail(id){showDetail(id);pushLayer("detail")}
+function hideDetail(){$("#detail").classList.remove("open");lock(false);render()}
+$("#aprev").onclick=()=>goto(cur-1,true);$("#anext").onclick=()=>goto(cur+1,true);
+document.addEventListener("keydown",e=>{if(isOpen("#order")){if(e.key==="Escape")backLayer();return}if(!isOpen("#detail"))return;if(e.key==="ArrowRight")goto(cur+1,true);if(e.key==="ArrowLeft")goto(cur-1,true);if(e.key==="Escape")backLayer()});
+/* keep the card from being dragged down by the browser (pull-to-close): block vertical drags outside the pager */
+let sx=0,sy=0;const dwrap=$("#dwrap");
+dwrap.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+dwrap.addEventListener("touchmove",e=>{const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(Math.abs(dy)>Math.abs(dx)&&e.cancelable)e.preventDefault()},{passive:false});
+$("#dm").onclick=()=>{const it=list[cur];if(cart[it.id]){if(cart[it.id]>1)cart[it.id]--;else{delete cart[it.id];toast("Убрано из корзины")}save();syncBuy()}else{q=Math.max(1,q-1);$("#dq").textContent=q}};
+$("#dp").onclick=()=>{const it=list[cur];if(cart[it.id]){cart[it.id]=Math.min(20,cart[it.id]+1);save();syncBuy()}else{q=Math.min(20,q+1);$("#dq").textContent=q}};
+$("#dadd").onclick=()=>{const it=list[cur];if(cart[it.id]){sendWA();return}cart[it.id]=q;save();toast("Добавлено в корзину");syncBuy()};
+$("#dback").onclick=backLayer;$("#dcart").onclick=()=>goOrderFromDetail();
+/* cart + WhatsApp payment */
+let form={};try{form=JSON.parse(localStorage.getItem("gb_form")||"{}")}catch(e){}
+["f1","f2","f3","f4"].forEach(k=>{const el=$("#"+k);el.value=form[k]||"";el.addEventListener("input",()=>{form[k]=el.value;try{localStorage.setItem("gb_form",JSON.stringify(form))}catch(e){}})});
+function renderLines(){
+ $("#olines").innerHTML=ITEMS.filter(i=>cart[i.id]).map(i=>`<div class="ln"><div class="nm">${i.name}</div><div class="q"><button data-m="${i.id}" aria-label="Меньше">−</button><b>${cart[i.id]}</b><button data-p="${i.id}" aria-label="Больше">+</button></div><span class="pp">${fmt(i.price*cart[i.id])}</span></div>`).join("");
+ $("#otot").textContent=fmt(total());
+}
+$("#olines").addEventListener("click",e=>{const m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]");if(!m&&!p)return;const id=+(m||p).dataset[m?"m":"p"];if(m){if(cart[id]>1)cart[id]--;else delete cart[id]}else cart[id]=Math.min(20,(cart[id]||0)+1);save();if(!count()){backLayer();return}renderLines();tiles();bar()});
+function showOrder(){renderLines();lock(true);$("#order").classList.add("open");bar()}
+function openOrder(){if(!count()||isOpen("#order"))return;showOrder();pushLayer("order")}
+function hideOrder(){$("#order").classList.remove("open");lock(false);tiles();bar();$("#fields").hidden=true;$("#more").hidden=false}
+function goOrderFromDetail(){if(!count()){toast("Корзина пуста");return}hideDetail();swapLayer("order");showOrder()}
+function sendWA(){
+ if(!count()){toast("Корзина пуста");return}
+ const lines=ITEMS.filter(i=>cart[i.id]).map(i=>`• ${i.name} × ${cart[i.id]}: ${fmt(i.price*cart[i.id])}`);
+ const open=!$("#fields").hidden,v=k=>open?(form[k]||"").trim():"";
+ const parts=["Здравствуйте! Хочу заказать и оплатить:",...lines,"Итого: "+fmt(total())];
+ const det=[v("f1")&&"Имя: "+v("f1"),v("f2")&&"Получатель: "+v("f2"),v("f3")&&"Адрес и время: "+v("f3"),v("f4")&&"Открытка: "+v("f4")].filter(Boolean);
+ if(det.length){parts.push("",...det)}
+ const url="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(parts.join("\n"));
+ const w=window.open(url,"_blank");if(!w)window.location.href=url;
+}
+$("#more").onclick=()=>{$("#fields").hidden=false;$("#more").hidden=true};$("#cartbtn").onclick=openOrder;$("#hopen").onclick=openOrder;$("#pay").onclick=sendWA;$("#hpay").onclick=sendWA;$("#ogo").onclick=sendWA;$("#oscrim").onclick=backLayer;$("#oclose").onclick=backLayer;
+/* list events */
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips();tiles()});
+$("#cols").addEventListener("click",e=>{const p=e.target.closest(".plus");const t=e.target.closest(".tile");if(!t)return;const id=+t.dataset.i;if(p){if(cart[id])delete cart[id];else{cart[id]=1;toast("Добавлено в корзину")}save();tiles();bar();e.stopPropagation();return}openDetail(id)});
+window.addEventListener("pageshow",e=>{if(e.persisted){stack=[];locks=0;document.documentElement.classList.remove("lock");document.body.style.top="";$("#detail").classList.remove("open");$("#order").classList.remove("open");render()}});
 render();
-document.querySelectorAll('h2').forEach(h=>io.observe(h));
-}
+const hh=location.hash;
+if(hh==="#o"){cart={0:1,1:1};render();openOrder()}else if(/^#d\d$/.test(hh)){cart={0:1,1:1};render();openDetail(+hh[2])}else if(hh==="#c"){cart={0:1};render()}
 </script>
-</body>
-</html>
+</body></html>
