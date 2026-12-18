@@ -175,10 +175,10 @@ const PHONE="77066816751";
 const WA="https://wa.me/"+PHONE+"?text="+encodeURIComponent("ДЕМО");
 const N=[
  {k:"flowers",t:"Цветы",name:"Gul Bahsha",from:"от 17 900 ₸",href:"../demo/flowers/"},
- {k:"cakes",t:"Торты",name:"Sweet Layer",from:"от 6 900 ₸",href:"../demo/cakes2/"},
- {k:"sushi",t:"Суши",name:"Sakura Roll",from:"от 1 900 ₸",href:"../demo/sushi2/"},
- {k:"perfume",t:"Духи",name:"Aroma Qala",from:"от 4 500 ₸",href:"../demo/perfume2/"},
- {k:"shawarma",t:"Шаурма",name:"Achyq Doner",from:"от 1 900 ₸",href:"../demo/shawarma2/"}
+ {k:"cakes",t:"Торты",name:"Sweet Layer",from:"от 6 900 ₸",href:"../demo/cakes/"},
+ {k:"sushi",t:"Суши",name:"Sakura Roll",from:"от 1 900 ₸",href:"../demo/sushi/"},
+ {k:"perfume",t:"Духи",name:"Aroma Qala",from:"от 4 500 ₸",href:"../demo/perfume/"},
+ {k:"shawarma",t:"Шаурма",name:"Achyq Doner",from:"от 1 900 ₸",href:"../demo/shawarma/"}
 ];
 const $=s=>document.querySelector(s);
 $("#chips").innerHTML=N.map((n,i)=>`<button class="chip" data-i="${i}">${n.t}</button>`).join("");
