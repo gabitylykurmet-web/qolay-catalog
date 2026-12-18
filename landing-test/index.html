@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru" data-n="flowers"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1232">
+<title>Qolay Catalog: каталог с заказом в WhatsApp</title>
+<meta name="description" content="Каталог товаров, из которого клиент заказывает в WhatsApp в два нажатия. Для цветов, тортов, суши, парфюмерии и шаурмы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;500;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#2a1232}
+@property --acc{syntax:'<color>';inherits:true;initial-value:#ff5c7a}
+@property --soft{syntax:'<color>';inherits:true;initial-value:#4a1a4f}
+:root{--bg:#2a1232;--acc:#ff5c7a;--soft:#4a1a4f;--ink:#2a0f1c;--txt:#fff;--mut:rgba(255,255,255,.66);--line:rgba(255,255,255,.16);--wa:#25d366;
+ transition:--bg .7s ease,--acc .7s ease,--soft .7s ease}
+[data-n=flowers]{--bg:#2a1232;--acc:#ff5c7a;--soft:#4a1a4f;--ink:#2a0f1c}
+[data-n=cakes]{--bg:#24130b;--acc:#ff9d3d;--soft:#4a2a1b;--ink:#2a1206}
+[data-n=sushi]{--bg:#14181b;--acc:#c6f04e;--soft:#2a3338;--ink:#111a05}
+[data-n=perfume]{--bg:#0e1020;--acc:#e8c46a;--soft:#262a4a;--ink:#1c1405}
+[data-n=shawarma]{--bg:#1b1411;--acc:#ff4a36;--soft:#44322a;--ink:#1c0804}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-behavior:smooth}
+body{min-height:100vh;color:var(--txt);font-family:"Fira Sans",system-ui,sans-serif;line-height:1.45;overflow-x:clip;
+ background:radial-gradient(700px 520px at 85% 8%,color-mix(in srgb,var(--acc) 22%,transparent) 0%,transparent 70%),radial-gradient(600px 500px at 0% 40%,var(--soft) 0%,transparent 70%),var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.cond{font-family:"Fira Sans Condensed",system-ui,sans-serif}
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+.brand i{width:34px;height:34px;border-radius:11px;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:18px}
+.pill{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);display:inline-flex;align-items:center;font-weight:500;font-size:14.5px;background:rgba(255,255,255,.06)}
+/* hero */
+.hero-g{display:flex;flex-direction:column;gap:6px;padding:24px 0 30px}
+.hero{display:contents}
+.eyebrow{order:1}h1{order:2}.lead{order:3}.chips{order:4}.stage{order:5}.meta{order:6}.cta{order:7}
+.eyebrow{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-family:"Fira Sans Condensed",sans-serif;font-weight:300;font-size:clamp(38px,11vw,76px);line-height:.98;letter-spacing:-1.6px;margin-top:10px}
+h1 b{font-weight:700;color:var(--acc)}
+.lead{margin-top:10px;color:var(--mut);font-size:16px;max-width:460px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-weight:500;font-size:16px;transition:background .3s,color .3s,border-color .3s,transform .2s}
+.chip:active{transform:scale(.96)}
+.chip.on{background:#fff;color:#1a1020;border-color:#fff;font-weight:600}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.meta .nm{font-size:15px;color:var(--mut)}.meta .nm b{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{height:54px;padding:0 24px;border-radius:16px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;transition:transform .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:var(--wa);color:#052613}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:600}
+.btn svg{width:22px;height:22px;flex:none}
+/* phone */
+.stage{position:relative;display:grid;place-items:center;padding:20px 0 4px;min-height:510px}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--acc);opacity:.22;filter:blur(70px);top:90px}
+.phone{position:relative;width:min(66vw,290px);aspect-ratio:9/19;border-radius:40px;border:9px solid #0b0b10;background:#0b0b10;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);transform:rotate(-4deg);animation:bob 6s ease-in-out infinite;overflow:hidden}
+.phone:before{content:"";position:absolute;top:8px;left:50%;width:76px;height:20px;margin-left:-38px;border-radius:12px;background:#0b0b10;z-index:3}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.05) translateY(10px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.shot.on{opacity:1;transform:none}
+@keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2.5deg) translateY(-12px)}}
+.bub{position:absolute;width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .45s,transform .7s cubic-bezier(.3,1.5,.5,1);z-index:4;pointer-events:none}
+.bub.on{opacity:1;transform:scale(1) rotate(0);animation:fl 5s ease-in-out infinite}
+.bub.b0{left:calc(50% - 190px);top:70px;width:92px;height:92px}.bub.b1{right:calc(50% - 196px);top:240px;width:78px;height:78px;animation-delay:-1.6s}.bub.b2{left:calc(50% - 176px);bottom:70px;width:84px;height:84px;animation-delay:-3.1s}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+/* sections */
+section{padding:56px 0}
+h2{font-family:"Fira Sans Condensed",sans-serif;font-weight:300;font-size:clamp(34px,8.6vw,54px);line-height:1;letter-spacing:-1px}
+h2 b{font-weight:700}
+.sub{margin-top:12px;color:var(--mut);max-width:520px;font-size:17px}
+.steps{display:grid;gap:12px;margin-top:28px}
+.card{border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:22px}
+.num{font-family:"Fira Sans Condensed",sans-serif;font-size:56px;font-weight:700;line-height:1;color:var(--acc)}
+.card h3{font-size:21px;margin-top:10px;font-weight:600}
+.card p{margin-top:6px;color:var(--mut);font-size:16px}
+.feat{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.feat span{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:500;font-size:16px}
+.demos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.demo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line);display:flex;align-items:flex-end}
+.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.demo:hover img{transform:scale(1.06)}
+.demo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
+.demo span{position:relative;z-index:1;padding:14px;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:space-between;width:100%}
+.demo span em{font-style:normal;font-size:13px;font-weight:600;padding:5px 10px;white-space:nowrap;border-radius:999px;background:var(--acc);color:var(--ink)}
+.demo span{gap:6px;flex-wrap:wrap;font-size:18px}
+.demo:last-child{grid-column:1/-1;aspect-ratio:16/9}
+.plans{display:grid;gap:12px;margin-top:28px}
+.plan{border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:24px}
+.plan.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.plan h3{font-size:22px;font-weight:600}
+.price{font-family:"Fira Sans Condensed",sans-serif;font-size:50px;font-weight:700;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.price small{font-size:18px;font-weight:500;color:var(--mut)}
+.plan ul{list-style:none;margin-top:14px;display:grid;gap:8px;color:var(--mut);font-size:16px}
+.plan li{padding-left:26px;position:relative}
+.plan li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.note{margin-top:14px;color:var(--mut);font-size:14.5px}
+.final{text-align:center;border-radius:32px;padding:40px 22px;border:1px solid var(--line);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.final h2{font-size:clamp(32px,8vw,48px)}
+.final .btn{margin-top:22px;justify-content:center}
+footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px;text-align:center}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}.hero>:nth-child(6){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (min-width:860px){
+ .hero-g{display:grid;grid-template-columns:1.05fr .95fr;column-gap:30px;row-gap:0;align-content:center;padding:40px 0 50px}
+ .eyebrow,h1,.lead,.chips,.meta,.cta{grid-column:1}
+ .stage{grid-column:2;grid-row:1/8}
+ .chips{margin-right:0;padding-right:0}
+ .stage{min-height:640px}.phone{width:310px}
+ .steps,.plans{grid-template-columns:repeat(3,1fr)}
+ .demos{grid-template-columns:repeat(5,1fr)}
+ .demo:last-child{grid-column:auto;aspect-ratio:3/4}
+ section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+ .rv{opacity:1;transform:none}
+}
+</style></head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand"><i>Q</i>Qolay Catalog</div><a class="pill" id="topwa" href="#">WhatsApp</a></div>
+ <div class="hero-g">
+  <div class="hero">
+   <div class="eyebrow">Каталог для малого бизнеса</div>
+   <h1>Покажите товары.<br><b>Получите заказ</b><br>в WhatsApp.</h1>
+   <p class="lead">Клиент выбирает и нажимает кнопку. Вам приходит готовый заказ.</p>
+   <div class="chips" id="chips"></div>
+   <div class="meta"><div class="nm" id="nm"></div></div>
+   <div class="cta">
+    <a class="btn wa" id="wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s1 2.600 1.100 2.800c.1.2 1.900 3 4.700 4.200 1.700.7 2.400.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.2-.2-.2-.5-.4z"/></svg>Написать в WhatsApp</a>
+    <a class="btn ghost" id="open" href="#">Открыть пример</a>
+   </div>
+  </div>
+  <div class="stage" id="stage"><div class="glow"></div><div class="phone" id="phone"></div></div>
+ </div>
+</div>
+
+<section><div class="wrap">
+ <div class="rv"><h2>Как это <b>работает</b></h2><p class="sub">Два нажатия от выбора до заказа. Без приложения, без регистрации, без анкеты.</p></div>
+ <div class="steps">
+  <div class="card rv"><div class="num">1</div><h3>Клиент открывает ссылку</h3><p>Ссылку вы кладёте в Instagram, статус WhatsApp или в переписку. Каталог открывается на любом телефоне.</p></div>
+  <div class="card rv"><div class="num">2</div><h3>Выбирает и добавляет</h3><p>Листает карточки, меняет количество и нажимает «Оплатить в WhatsApp».</p></div>
+  <div class="card rv"><div class="num">3</div><h3>Вам приходит заказ</h3><p>Готовое сообщение со списком товаров и суммой. Остаётся уточнить адрес и время.</p></div>
+ </div>
+ <div class="feat rv"><span>Фото и цены</span><span>Категории</span><span>Корзина</span><span>Заказ в WhatsApp</span><span>Ваши цвета и логотип</span><span>Работает без приложения</span></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="rv"><h2>Примеры для <b>разных ниш</b></h2><p class="sub">У каждой ниши свои цвета и шрифты, а работает всё одинаково. Откройте на телефоне.</p></div>
+ <div class="demos" id="demos"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="rv"><h2>Пакеты, <b>оплата один раз</b></h2></div>
+ <div class="plans">
+  <div class="plan rv"><h3>Старт</h3><div class="price">15 000 <small>₸</small></div><ul><li>До 10 товаров</li><li>Готовый дизайн</li><li>Заказ приходит в WhatsApp</li></ul></div>
+  <div class="plan hot rv"><h3>Бизнес</h3><div class="price">25 000 <small>₸</small></div><ul><li>До 30 товаров</li><li>Категории и корзина</li><li>Ваши цвета и логотип</li></ul></div>
+  <div class="plan rv"><h3>Премиум</h3><div class="price"><small>от</small> 40 000 <small>₸</small></div><ul><li>Индивидуальный дизайн</li><li>Без лимита товаров</li><li>Ролики для рекламы</li></ul></div>
+ </div>
+ <p class="note rv">Точную сумму для большого каталога назовём после короткого разговора.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="final rv"><h2>Покажем пример<br><b>для вашего бизнеса</b></h2><p class="sub" style="margin:12px auto 0">Напишите слово «ДЕМО», и мы пришлём каталог в стиле вашей ниши.</p><a class="btn wa" id="wa2" href="#">Написать «ДЕМО»</a></div>
+</div></section>
+<footer><div class="wrap">Qolay Catalog · Казахстан</div></footer>
+
+<script>
+const PHONE="77066816751";
+const WA="https://wa.me/"+PHONE+"?text="+encodeURIComponent("ДЕМО");
+const N=[
+ {k:"flowers",t:"Цветы",name:"Gul Bahsha",from:"от 17 900 ₸",href:"../demo/flowers/"},
+ {k:"cakes",t:"Торты",name:"Sweet Layer",from:"от 6 900 ₸",href:"../demo/cakes2/"},
+ {k:"sushi",t:"Суши",name:"Sakura Roll",from:"от 1 900 ₸",href:"../demo/sushi2/"},
+ {k:"perfume",t:"Духи",name:"Aroma Qala",from:"от 4 500 ₸",href:"../demo/perfume2/"},
+ {k:"shawarma",t:"Шаурма",name:"Achyq Doner",from:"от 1 900 ₸",href:"../demo/shawarma2/"}
+];
+const $=s=>document.querySelector(s);
+$("#chips").innerHTML=N.map((n,i)=>`<button class="chip" data-i="${i}">${n.t}</button>`).join("");
+$("#phone").innerHTML=N.map((n,i)=>`<img class="shot" data-k="${n.k}" src="img/${n.k}.jpg" alt="Каталог: ${n.t}" decoding="async">`).join("");
+$("#stage").insertAdjacentHTML("beforeend",N.map(n=>[0,1,2].map(j=>`<img class="bub b${j}" data-k="${n.k}" src="img/${n.k}_${j}.jpg" alt="" decoding="async">`).join("")).join(""));
+$("#demos").innerHTML=N.map(n=>`<a class="demo rv" href="${n.href}" data-n="${n.k}"><img src="img/${n.k}_0.jpg" alt="${n.t}" loading="lazy"><span>${n.t}<em>${n.name}</em></span></a>`).join("");
+["#wa","#wa2","#topwa"].forEach(s=>$(s).href=WA);
+let cur=-1,timer=0,paused=false;
+function pick(i,user){
+ if(i===cur)return;cur=i;const n=N[i];
+ document.documentElement.dataset.n=n.k;
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#2a1232";
+ document.querySelectorAll(".chip").forEach((c,k)=>c.classList.toggle("on",k===i));
+ document.querySelectorAll(".shot,.bub").forEach(e=>e.classList.toggle("on",e.dataset.k===n.k));
+ $("#nm").innerHTML=`Пример: <b>${n.name}</b> · ${n.from}`;
+ $("#open").href=n.href;
+ if(user){paused=true;clearInterval(timer)}
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){pick(+b.dataset.i,true);b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}});
+pick(0);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){timer=setInterval(()=>{if(!paused&&!document.hidden)pick((cur+1)%N.length)},3800)}
+/* появление секций при прокрутке */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body></html>
