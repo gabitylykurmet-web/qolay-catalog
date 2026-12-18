@@ -94,6 +94,10 @@ h2 b{font-weight:700}
 .times .row{display:flex;align-items:baseline;gap:12px;margin-top:6px}
 .times .big{font-family:"Fira Sans Condensed",sans-serif;font-size:40px;font-weight:700;line-height:1;color:var(--acc);white-space:nowrap}
 .times .lbl{color:var(--mut);font-size:15.5px}
+.rates{margin-top:12px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:6px 20px}
+.rates div{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.rates div:last-child{border-bottom:0}.rates b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .price{font-size:44px}
 .plans{display:grid;gap:12px;margin-top:28px}
 .plan{border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:24px}
 .plan.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
@@ -188,6 +192,23 @@ footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mut);
   <div class="card rv"><h3>Премиум</h3><div class="row"><span class="big">5-7 дней</span><span class="lbl">индивидуальный дизайн и ролики</span></div></div>
  </div>
  <p class="note rv">Правки по вашим замечаниям вносим в этот срок. Чем быстрее вы отвечаете, тем быстрее каталог готов.</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="rv"><h2>Правки <b>после запуска</b></h2><p class="sub">Бесплатный период считается со дня запуска каталога. Правка: одно изменение одной позиции (цена, название, фото, описание).</p></div>
+ <div class="plans">
+  <div class="plan rv"><h3>Старт</h3><div class="price">до 10 <small>правок</small></div><ul><li>1 месяц бесплатно</li><li>Правка в течение дня</li></ul></div>
+  <div class="plan hot rv"><h3>Бизнес</h3><div class="price">до 20 <small>правок</small></div><ul><li>2 месяца бесплатно</li><li>Все цены сразу: 1 раз в месяц бесплатно</li><li>Правка в течение дня</li></ul></div>
+  <div class="plan rv"><h3>Премиум</h3><div class="price">до 40 <small>правок</small></div><ul><li>3 месяца бесплатно</li><li>Все цены сразу: 1 раз в месяц бесплатно</li><li>Правка в тот же день</li></ul></div>
+ </div>
+ <p class="note rv" style="margin-top:22px">После бесплатного лимита, для всех пакетов:</p>
+ <div class="rates rv">
+  <div><span>Изменить цену</span><b>500 ₸</b></div>
+  <div><span>Изменить название</span><b>500 ₸</b></div>
+  <div><span>Добавить, удалить или заменить товар</span><b>1 000 ₸</b></div>
+  <div><span>Обновить все цены сразу</span><b>3 000 ₸</b></div>
+ </div>
+ <p class="note rv">Наши ошибки исправляем бесплатно, они в лимит не входят. Правки до запуска, в рамках срока изготовления, тоже не считаются.</p>
 </div></section>
 
 <section><div class="wrap">
