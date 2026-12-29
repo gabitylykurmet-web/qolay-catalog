@@ -21,19 +21,19 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 .plate.shake{animation:shake .35s}@keyframes shake{25%{transform:translate(-50%,-50%) translateX(-10%) translateY(5px)}60%{transform:translate(-50%,-50%) translateX(-10%) translateY(-2px)}}
 .pc{position:absolute;left:50%;top:50%;width:0;height:0}
 .pc .w{position:absolute;transform:translate(-50%,-50%);animation:land .6s cubic-bezier(.25,1.4,.45,1) both}
-.pc .w svg{display:block;filter:drop-shadow(0 5px 4px rgba(0,0,0,.28))}
+.pc .w img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 14px rgba(0,0,0,.35)}
 @keyframes land{0%{opacity:0;transform:translate(-50%,-420%) scale(1.5) rotate(-40deg)}60%{opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
 .q[hidden]{display:none!important}.q{position:absolute;right:-6px;top:-6px;min-width:24px;height:24px;border-radius:12px;background:var(--acc);color:#10140a;font:700 13px Rubik;display:grid;place-items:center;padding:0 6px;animation:qpop .4s cubic-bezier(.3,1.8,.5,1)}
 @keyframes qpop{from{transform:scale(0)}}
 .table{position:absolute;left:14px;right:90px;top:calc(44% + min(38vw,155px) + 14px);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:54px}
 .mini{position:relative;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.1);display:grid;place-items:center;animation:land2 .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes land2{from{opacity:0;transform:translateY(-60px) scale(.6)}}
-.mini svg{width:36px;height:36px}.mini .q{right:-8px;top:-8px}
+.mini .q{right:-8px;top:-8px}
 .empty{position:absolute;left:0;right:0;top:44%;z-index:5;text-align:center;color:#5d6055;font-weight:500;font-size:15px;transform:translateY(-50%) translateX(-10%);pointer-events:none;transition:opacity .3s}
 .empty.h{opacity:0}
 .wheel{position:absolute;right:0;top:0;bottom:0;width:96px;touch-action:none;user-select:none;-webkit-user-select:none}
 .opt{position:absolute;right:10px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e7e3d6);display:grid;place-items:center;box-shadow:0 10px 18px rgba(0,0,0,.4);will-change:transform;border:0;padding:0}
-.opt svg{width:46px;height:46px;pointer-events:none}
+.opt{overflow:visible}.opt img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;border:3px solid #fff}
 .opt.c{box-shadow:0 0 0 4px var(--acc),0 10px 22px rgba(0,0,0,.5)}
 .opt .q{pointer-events:none}
 .sel{position:absolute;left:18px;right:92px;bottom:calc(var(--bo) + 84px);display:flex;align-items:center;gap:12px}
@@ -42,10 +42,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 .rb{width:46px;height:46px;flex:none;border-radius:50%;border:0;font:600 28px Rubik;color:#10140a;background:var(--acc);display:grid;place-items:center;line-height:1}
 .rb.x{background:#ff5a4d;color:#fff;font-size:22px}.rb:active{transform:scale(.92)}
 .rb[hidden]{display:none}
-.bar{position:absolute;left:18px;right:18px;bottom:calc(var(--bo) + 14px);height:58px;border:0;border-radius:18px;background:var(--acc);color:#10140a;font:600 18px Rubik;display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 12px 28px rgba(184,242,58,.28)}
+.bar{position:absolute;left:18px;right:18px;bottom:calc(var(--bo) + 18px);height:58px;border:0;border-radius:18px;background:var(--acc);color:#10140a;font:600 18px Rubik;display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 12px 28px rgba(184,242,58,.28)}
 .bar:disabled{background:rgba(255,255,255,.1);color:var(--mut);box-shadow:none}.bar:active:not(:disabled){transform:scale(.98)}
 .sur{position:absolute;left:18px;top:6px;padding:8px 12px;border-radius:13px;background:rgba(255,255,255,.1);color:#fff;border:0;font:500 14px Rubik;display:flex;gap:6px;align-items:center}
-.toast{position:fixed;left:50%;top:90px;transform:translate(-50%,-20px);background:#fff;color:#10140a;padding:10px 16px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
+.cr{position:fixed;left:0;right:0;bottom:calc(var(--bo) + 0px);text-align:center;font-size:10px;color:rgba(255,255,255,.28);padding:2px 8px;z-index:2;pointer-events:none}.toast{position:fixed;left:50%;top:90px;transform:translate(-50%,-20px);background:#fff;color:#10140a;padding:10px 16px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-height:700px){.sel b{font-size:20px}.bar{height:52px}.sel{bottom:calc(var(--bo) + 76px)}}
 </style></head><body>
 <header><div class="brand">Sakura Roll<small>Соберите свой сет</small></div><button class="ib" id="clr" aria-label="Очистить"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></header>
@@ -56,37 +56,20 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
  <div class="wheel" id="wheel"></div>
  <div class="sel"><div class="t"><small id="sc"></small><b id="sn"></b><i id="sp"></i></div><button class="rb x" id="rm" hidden aria-label="Убрать">✕</button><button class="rb" id="ad" aria-label="Добавить">+</button></div>
  <button class="bar" id="bar" disabled><span id="bl">Выберите что-нибудь</span><b id="bt"></b></button></div>
-<div class="toast" id="toast"></div>
+<div class="cr">Фото: Wikimedia Commons (CC0, CC BY, CC BY-SA), авторы в img/sources.json</div><div class="toast" id="toast"></div>
 <script>
 const SHOP={phone:"77066816751"};
 const $=s=>document.querySelector(s),fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸";
 const D=(c,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 function dots(c,n,R,r,a0=0){let s="";for(let i=0;i<n;i++){const a=a0+i/n*6.283;s+=D(c,50+Math.cos(a)*R,50+Math.sin(a)*R,r)}return s}
-const ART={
- phil:()=>`<svg viewBox="0 0 100 100">${D("#f2845c",50,50,46)}${dots("#ffd9c4",12,41,2.6)}${D("#f6efe0",50,50,35)}${D("#fffaf0",50,50,22)}${D("#7fbf5a",50,50,8)}${D("#5a9a3a",50,50,3)}</svg>`,
- cal:()=>`<svg viewBox="0 0 100 100">${D("#ff7a2f",50,50,46)}${dots("#ffb067",22,41,2.3)}${dots("#d64f10",16,38,1.8,.2)}${D("#f6efe0",50,50,33)}${D("#f6c7b5",50,50,21)}${D("#8fcf5f",42,46,7)}${D("#ffffff",58,56,5)}</svg>`,
- unagi:()=>`<svg viewBox="0 0 100 100">${D("#1b1f1d",50,50,45)}${D("#f6efe0",50,50,35)}${D("#5a2f1a",50,50,22)}${D("#7a4526",44,44,9)}${D("#c8b6a0",60,58,5)}<path d="M18 36Q50 10 82 36" stroke="#7a3d1a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M26 34Q50 18 74 34" stroke="#b0652c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
- avo:()=>`<svg viewBox="0 0 100 100">${D("#7ab648",50,50,46)}${D("#a6d672",50,50,41)}${D("#f6efe0",50,50,33)}${D("#f08a5d",50,50,19)}${D("#fffaf0",50,50,7)}</svg>`,
- sal:()=>`<svg viewBox="0 0 100 100"><rect x="18" y="46" width="64" height="34" rx="16" fill="#f4f1e6"/><path d="M10 52Q50 18 90 52Q50 62 10 52Z" fill="#f2845c"/><path d="M26 47Q50 31 74 47M36 52Q52 40 66 52" stroke="#ffd9c4" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
- tun:()=>`<svg viewBox="0 0 100 100"><rect x="18" y="46" width="64" height="34" rx="16" fill="#f4f1e6"/><path d="M10 52Q50 18 90 52Q50 62 10 52Z" fill="#c92f4a"/><path d="M28 46Q50 33 72 46" stroke="#e8667b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
- shr:()=>`<svg viewBox="0 0 100 100"><rect x="18" y="46" width="64" height="34" rx="16" fill="#f4f1e6"/><path d="M12 56Q30 20 80 34Q92 50 70 60Q40 64 12 56Z" fill="#ffc9a8"/><path d="M30 40Q36 52 34 60M46 36Q52 50 50 61M62 36Q68 50 66 59" stroke="#f08a5d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
- eel:()=>`<svg viewBox="0 0 100 100"><rect x="18" y="46" width="64" height="34" rx="16" fill="#f4f1e6"/><path d="M10 54Q50 18 90 54Q50 64 10 54Z" fill="#6b3a1c"/><path d="M26 48Q50 32 74 48" stroke="#b0652c" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="46" y="30" width="8" height="52" rx="3" fill="#1b1f1d"/></svg>`,
- soy:()=>`<svg viewBox="0 0 100 100">${D("#e9e4d6",50,56,36)}${D("#2a1710",50,54,28)}${D("#5a3524",42,46,6)}</svg>`,
- spicy:()=>`<svg viewBox="0 0 100 100">${D("#e9e4d6",50,56,36)}${D("#ff6a2a",50,54,28)}${D("#ffd0a0",44,48,7)}${D("#c22e10",60,60,5)}</svg>`,
- unsauce:()=>`<svg viewBox="0 0 100 100">${D("#e9e4d6",50,56,36)}${D("#7a3d1a",50,54,28)}${D("#c07a3a",42,48,7)}</svg>`,
- mayo:()=>`<svg viewBox="0 0 100 100">${D("#e9e4d6",50,56,36)}${D("#fff3cf",50,54,28)}${D("#ffffff",42,46,7)}</svg>`,
- ginger:()=>`<svg viewBox="0 0 100 100"><path d="M18 62Q22 30 40 40Q50 20 66 38Q86 34 82 62Q50 80 18 62Z" fill="#f4a1b4"/><path d="M34 56Q44 44 54 54M52 50Q64 42 72 54" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></svg>`,
- wasabi:()=>`<svg viewBox="0 0 100 100"><path d="M20 64Q18 34 46 32Q78 24 82 56Q70 80 40 76Q24 74 20 64Z" fill="#7fc03c"/>${D("#a8dd6a",42,46,7)}${D("#5e9a28",62,60,5)}</svg>`,
- edam:()=>`<svg viewBox="0 0 100 100"><path d="M16 60Q30 28 56 36Q84 46 80 66Q50 76 16 60Z" fill="#6aa84a"/><path d="M28 56Q44 38 70 52" stroke="#4a8030" stroke-width="3" fill="none"/>${D("#c5e69a",38,52,5)}${D("#c5e69a",52,52,5)}${D("#c5e69a",66,56,5)}</svg>`,
- miso:()=>`<svg viewBox="0 0 100 100"><path d="M14 46H86Q84 78 50 82Q16 78 14 46Z" fill="#c9553a"/><ellipse cx="50" cy="46" rx="36" ry="10" fill="#e9b04a"/><rect x="36" y="40" width="9" height="9" rx="2" fill="#fff4d6"/><rect x="52" y="43" width="9" height="9" rx="2" fill="#fff4d6"/>${D("#4f9a3c",66,46,3)}${D("#4f9a3c",30,48,3)}</svg>`
-};
+const PH=k=>()=>`<img src="img/${k}.jpg" alt="" draggable="false">`;
+const ART={};["phila","classic","dragon","baked","nigiri","temaki","mix","boat","assorti"].forEach(k=>ART[k]=PH(k));
 const CATS=[
- {id:"rolls",n:"Роллы",main:1,sz:92,items:[["phil","Филадельфия",3900],["cal","Калифорния",3500],["unagi","Унаги",4200],["avo","Авокадо",2900]]},
- {id:"nigiri",n:"Нигири",main:1,sz:70,items:[["sal","Лосось",1500],["tun","Тунец",1700],["shr","Креветка",1400],["eel","Угорь",1800]]},
- {id:"sauce",n:"Соусы",items:[["soy","Соевый",300],["spicy","Спайси",400],["unsauce","Унаги",500],["mayo","Майонез",300]]},
- {id:"extra",n:"Допы",items:[["ginger","Имбирь",200],["wasabi","Васаби",200],["edam","Эдамаме",1200],["miso","Мисо-суп",1500]]}];
+ {id:"rolls",n:"Роллы",main:1,sz:92,items:[["phila","Филадельфия",3900],["classic","Классик ассорти",4900],["dragon","Дракон",4600],["baked","Запечённые",4200]]},
+ {id:"nigiri",n:"Нигири",main:1,sz:86,items:[["nigiri","Нигири микс",5200],["temaki","Темаки с икрой",2400],["mix","Гунканы и нигири",4400]]},
+ {id:"sets",n:"Сеты",main:1,sz:100,items:[["boat","Сет «Лодка»",18900],["assorti","Ассорти на двоих",11900]]}];
 const INFO={};CATS.forEach(c=>c.items.forEach(([k,n,p])=>INFO[k]={k,n,p,c}));
-const SLOTS=[[0,0],[-88,-62],[88,-62],[-92,58],[92,58],[0,-100],[0,98],[-112,-6],[112,-6]];
+const SLOTS=[[0,0],[-92,-76],[92,-76],[-94,76],[94,76],[0,-112],[0,112],[-124,0],[124,0]];
 let qty={},order=[],cat=0,pos=0,vel=0,target=0,drag=null,lastT=performance.now(),curKey=null;
 try{const s=JSON.parse(localStorage.getItem("sr3")||"{}");qty=s.q||{};order=s.o||[]}catch(e){}
 const save=()=>{try{localStorage.setItem("sr3",JSON.stringify({q:qty,o:order}))}catch(e){}};
@@ -119,7 +102,7 @@ function upd(){const [k,n,p]=cur();$("#sc").textContent=CATS[cat].n+" · "+(Math
 function render(fresh){const pc=$("#pc");const mains=order.filter(k=>INFO[k].c.main);
  const have=new Set(mains);pc.querySelectorAll(".w").forEach(e=>{if(!have.has(e.dataset.k))e.remove()});
  mains.forEach((k,i)=>{let e=pc.querySelector(`.w[data-k="${k}"]`);const sz=INFO[k].c.sz,[x,y]=SLOTS[i%SLOTS.length];
-  if(!e){e=document.createElement("div");e.className="w";e.dataset.k=k;e.style.left=x+"px";e.style.top=y+"px";e.style.width=sz+"px";e.style.height=sz+"px";e.style.zIndex=10+i;e.innerHTML=ART[k]()+'<span class="q" hidden></span>';pc.appendChild(e);e.firstChild.style.width="100%";e.firstChild.style.height="100%"}
+  if(!e){e=document.createElement("div");e.className="w";e.dataset.k=k;e.style.left=x+"px";e.style.top=y+"px";e.style.width=sz+"px";e.style.height=sz+"px";e.style.zIndex=10+i;e.innerHTML=ART[k]()+'<span class="q" hidden></span>';pc.appendChild(e)}
   else{e.style.left=x+"px";e.style.top=y+"px";e.style.zIndex=10+i}
   const q=e.querySelector(".q");q.hidden=qty[k]<2;if(qty[k]>=2){const old=q.textContent;q.textContent="×"+qty[k];if(old!=="×"+qty[k]){q.style.animation="none";q.offsetWidth;q.style.animation=""}}});
  const tb=$("#table"),ex=order.filter(k=>!INFO[k].c.main);const have2=new Set(ex);tb.querySelectorAll(".mini").forEach(e=>{if(!have2.has(e.dataset.k))e.remove()});
@@ -132,7 +115,7 @@ $("#ad").onclick=()=>add(1);
 $("#rm").onclick=()=>{const [k]=cur();if(!qty[k])return;qty[k]--;if(!qty[k]){delete qty[k];order=order.filter(x=>x!==k)}save();render()};
 $("#clr").onclick=()=>{qty={};order=[];save();document.querySelectorAll("#pc .w,#table .mini").forEach(e=>e.remove());render()};
 $("#sur").onclick=()=>{qty={};order=[];document.querySelectorAll("#pc .w,#table .mini").forEach(e=>e.remove());const pick=(c,n)=>{const it=CATS[c].items.slice().sort(()=>Math.random()-.5).slice(0,n);return it.map(x=>x[0])};
- const ks=[...pick(0,1),...pick(1,2),...pick(2,1),...pick(3,1)];ks.forEach((k,i)=>setTimeout(()=>{qty[k]=1;order.push(k);save();render()},i*320));toast("Собрали для вас")};
+ const ks=[...pick(0,2),...pick(1,1),...pick(2,1)];ks.forEach((k,i)=>setTimeout(()=>{qty[k]=1;order.push(k);save();render()},i*320));toast("Собрали для вас")};
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1700)}
 $("#bar").onclick=()=>{if(!cnt())return;const t="Здравствуйте! Хочу заказать сет:\n"+order.map(k=>`• ${INFO[k].n}${INFO[k].c.main?"":" ("+INFO[k].c.n.toLowerCase()+")"} ×${qty[k]} — ${fmt(INFO[k].p*qty[k])}`).join("\n")+`\nИтого: ${fmt(total())}`;location.href="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(t)};
 buildWheel();render();requestAnimationFrame(frame);
