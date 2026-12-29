@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Gul Bahsha · Цветы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#3a1238;--bg2:#1b0a24;--acc:#ff5c7a;--gold:#e8c98f;--ink:#fff;--mut:rgba(255,255,255,.66);--bo:0px}
+@media (hover:none){:root{--bo:64px}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Fira Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 70% at 50% -10%,#6a2158 0%,var(--bg1) 45%,var(--bg2) 100%);position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 6px}
+.brand{font-weight:700;font-size:22px;letter-spacing:.2px}.brand small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
+.bag{position:relative;width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;border-radius:16px}
+.bag svg{width:24px;height:24px}.bag b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);font-size:13px;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bag.has b{transform:scale(1)}.bag.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
+.hint{padding:2px 18px 0;color:var(--mut);font-size:14px;display:flex;justify-content:space-between}
+.rail{position:relative;flex:1;min-height:0;margin-top:6px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent);opacity:.8}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;padding:0 22px calc(var(--bo) + 12px);min-height:0}
+.hook{width:2px;height:30px;background:var(--gold);margin-top:12px;position:relative;flex:none;animation:sway 3.2s ease-in-out infinite;transform-origin:top}
+.hook::after{content:"";position:absolute;bottom:-6px;left:-6px;width:14px;height:14px;border:3px solid var(--gold);border-radius:50%}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.card{position:relative;width:100%;flex:1 1 auto;min-height:0;max-height:52dvh;border-radius:28px;overflow:hidden;background:#2b1230;box-shadow:0 22px 50px rgba(0,0,0,.45);transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.card img.out{opacity:0}
+.tag{position:absolute;left:14px;top:14px;padding:7px 12px;border-radius:12px;background:rgba(20,6,26,.62);backdrop-filter:blur(6px);font-size:13px;font-weight:500}
+.info{width:100%;padding-top:14px;flex:none}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.name{font-size:26px;font-weight:700;line-height:1.1}.price{font-size:24px;font-weight:700;color:var(--gold);white-space:nowrap}
+.desc{color:var(--mut);font-size:15px;margin-top:4px}
+.dots{display:flex;align-items:center;gap:12px;margin-top:12px}.dots span{font-size:14px;color:var(--mut)}
+.dot{width:32px;height:32px;border-radius:50%;border:3px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px rgba(255,255,255,.25);transition:.2s}
+.dot.on{box-shadow:0 0 0 3px #fff;transform:scale(1.08)}
+.go{margin-top:14px;width:100%;height:56px;border:0;border-radius:18px;background:linear-gradient(135deg,#ff5c7a,#e23a86);color:#fff;font:600 18px "Fira Sans";box-shadow:0 10px 26px rgba(255,92,122,.4)}
+.go:active{transform:scale(.98)}
+.pg{position:absolute;left:0;right:0;bottom:calc(var(--bo) - 52px);display:none}
+.count{font-size:14px;color:var(--mut)}
+.shade{position:fixed;inset:0;background:rgba(10,3,14,.6);opacity:0;pointer-events:none;transition:.3s;z-index:20}.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92dvh;background:#26102d;border-radius:30px 30px 0 0;z-index:30;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14)}
+.sheet.on{transform:none}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px}.sh h2{font-size:23px}.x{width:40px;height:40px;border-radius:14px;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.body{overflow-y:auto;padding:0 20px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.set{display:flex;gap:14px;align-items:center;padding:12px;border-radius:20px;background:rgba(255,255,255,.07)}
+.set img{width:84px;height:84px;border-radius:16px;object-fit:cover}.set b{font-size:18px;display:block}.set span{color:var(--mut);font-size:14px}
+.note{margin:16px 2px 8px;color:var(--gold);font-weight:600;font-size:15px}
+.add{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);margin-bottom:10px;border:1.5px solid transparent;transition:.2s;width:100%;text-align:left;color:#fff;font-family:inherit}
+.add.on{border-color:var(--acc);background:rgba(255,92,122,.14)}
+.ic{width:46px;height:46px;border-radius:14px;background:rgba(232,201,143,.16);display:grid;place-items:center;flex:none}.ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.add div{flex:1}.add b{font-size:17px;font-weight:500;display:block}.add small{color:var(--mut);font-size:13px}.add em{font-style:normal;color:var(--gold);font-weight:600;font-size:15px}
+.chk{width:26px;height:26px;border-radius:9px;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;flex:none}.add.on .chk{background:var(--acc);border-color:var(--acc)}.chk svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;opacity:0}.add.on .chk svg{opacity:1}
+.foot{padding:12px 20px calc(env(safe-area-inset-bottom) + var(--bo) + 14px);border-top:1px solid rgba(255,255,255,.1)}
+.tot{display:flex;justify-content:space-between;font-size:16px;color:var(--mut);margin-bottom:10px}.tot b{color:#fff;font-size:22px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}.line small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.line em{font-style:normal;white-space:nowrap;color:var(--gold)}
+.rm{background:none;border:0;color:var(--mut);font-size:13px;margin-top:4px;font-family:inherit;text-decoration:underline}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.wa{background:linear-gradient(135deg,#2bd46a,#12a150);box-shadow:0 10px 26px rgba(30,200,100,.35)}
+.toast{position:fixed;left:50%;bottom:calc(var(--bo) + 90px);transform:translate(-50%,30px);background:#fff;color:#26102d;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-height:700px){.name{font-size:22px}.go{height:50px;margin-top:10px}.dots{margin-top:8px}.desc{display:none}}
+</style></head><body>
+<header><div class="brand">Gul Bahsha<small>Букеты с доставкой</small></div>
+ <button class="bag" id="bag" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bn">0</b></button></header>
+<div class="hint"><span>Листайте вправо, выберите цвет</span><span class="count" id="cnt">1 / 3</span></div>
+<div class="rail"><div class="track" id="track"></div></div>
+<div class="shade" id="shade"></div>
+<section class="sheet" id="gift"><div class="sh"><h2>Готовый подарок</h2><button class="x" data-close aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="body"><div class="set" id="set"></div><div class="note">Мы подобрали к букету</div><div id="adds"></div></div>
+ <div class="foot"><div class="tot"><span>Подарок целиком</span><b id="gt"></b></div><button class="go" id="addset">Добавить подарок в корзину</button></div></section>
+<section class="sheet" id="cart"><div class="sh"><h2>Ваш заказ</h2><button class="x" data-close aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="body" id="lines"></div>
+ <div class="foot"><div class="tot"><span>Итого</span><b id="ct"></b></div><button class="go wa" id="send">Оформить в WhatsApp</button></div></section>
+<div class="toast" id="toast"></div>
+<script>
+const SHOP={name:"Gul Bahsha",phone:"77066816751"};
+const P=[
+ {id:"roses",name:"Розы",desc:"Розы в нежной обёртке, свежая поставка каждое утро.",v:[{n:"Красный",c:"#d8284a",img:"img/redrose.jpg",p:29900},{n:"Пудра",c:"#f2b8c6",img:"img/pinkwrap.jpg",p:21900},{n:"Сад",c:"#e58aa6",img:"img/garden.jpg",p:22900}]},
+ {id:"peony",name:"Пионы «Нежность»",desc:"Пионы с лентой. Для мамы, сестры, любимой.",v:[{n:"Розовый",c:"#f1a9c0",img:"img/peony.jpg",p:24900}]},
+ {id:"tulips",name:"Тюльпаны",desc:"Яркие тюльпаны, которые радуют с порога.",v:[{n:"Оранжевый",c:"#f28a2e",img:"img/tulip.jpg",p:18900},{n:"Закат",c:"#f6b04a",img:"img/orange.jpg",p:17900}]}];
+const IC={card:'<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',choc:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 12h16M12 6v12"/>',balloon:'<circle cx="12" cy="9" r="5"/><path d="M12 14v3l-2 3M12 17l2 3"/>',vase:'<path d="M9 4h6M10 4c0 4-4 5-4 10a6 6 0 0 0 12 0c0-5-4-6-4-10"/>'};
+const A=[{id:"card",n:"Открытка",s:"с вашим текстом",p:1500,on:1},{id:"choc",n:"Конфеты",s:"коробка ручной работы",p:4500,on:1},{id:"balloon",n:"Шары",s:"3 шара с гелием",p:3900},{id:"vase",n:"Ваза",s:"стеклянная, 25 см",p:5500}];
+const $=s=>document.querySelector(s),fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸";
+const sel=P.map(()=>0);let cur=0,cart=[],g=null;
+try{cart=JSON.parse(localStorage.getItem("gb3")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("gb3",JSON.stringify(cart))}catch(e){}};
+const tr=$("#track");
+tr.innerHTML=P.map((p,i)=>`<div class="slide" data-i="${i}"><div class="hook"></div><div class="card"><img src="${p.v[0].img}" alt=""></div>
+<div class="info"><div class="row"><div class="name">${p.name}</div><div class="price"></div></div><div class="desc">${p.desc}</div>
+<div class="dots"><span>Цвет</span>${p.v.map((v,j)=>`<button class="dot${j?"":" on"}" data-j="${j}" style="background:${v.c}" aria-label="${v.n}"></button>`).join("")}<span class="vn"></span></div>
+<button class="go" data-gift>Собрать подарок</button></div></div>`).join("");
+function paint(i){const s=tr.children[i],v=P[i].v[sel[i]];s.querySelector(".price").textContent=fmt(v.p);s.querySelector(".vn").textContent=v.n;
+ s.querySelectorAll(".dot").forEach((d,j)=>d.classList.toggle("on",j==sel[i]));const im=s.querySelector(".card img");
+ if(!im.src.endsWith(v.img)){im.classList.add("out");setTimeout(()=>{im.src=v.img;im.onload=()=>im.classList.remove("out")},180)}}
+P.forEach((_,i)=>paint(i));
+tr.addEventListener("click",e=>{const d=e.target.closest(".dot");if(d){const i=+d.closest(".slide").dataset.i;sel[i]=+d.dataset.j;paint(i);return}
+ if(e.target.closest("[data-gift]")){openGift(+e.target.closest(".slide").dataset.i)}});
+tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;$("#cnt").textContent=(i+1)+" / "+P.length}},{passive:true});
+/* layers + back gesture */
+let layer=null;
+function show(id){layer=id;$("#shade").classList.add("on");$("#"+id).classList.add("on");history.pushState({l:id},"")}
+function hide(fromPop){if(!layer)return;$("#"+layer).classList.remove("on");$("#shade").classList.remove("on");layer=null;if(!fromPop&&history.state&&history.state.l)history.back()}
+window.addEventListener("popstate",()=>hide(true));
+$("#shade").onclick=()=>hide();document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hide());
+/* gift */
+const gsum=()=>P[g.i].v[g.j].p+A.filter(a=>g.a[a.id]).reduce((s,a)=>s+a.p,0);
+function openGift(i){g={i,j:sel[i],a:Object.fromEntries(A.map(a=>[a.id,!!a.on]))};const v=P[i].v[g.j];
+ $("#set").innerHTML=`<img src="${v.img}" alt=""><div><b>${P[i].name}</b><span>${v.n} · ${fmt(v.p)}</span></div>`;
+ $("#adds").innerHTML=A.map(a=>`<button class="add${g.a[a.id]?" on":""}" data-a="${a.id}"><span class="ic"><svg viewBox="0 0 24 24">${IC[a.id]}</svg></span><div><b>${a.n}</b><small>${a.s}</small></div><em>+${fmt(a.p)}</em><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></button>`).join("");
+ $("#gt").textContent=fmt(gsum());show("gift")}
+$("#adds").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const k=b.dataset.a;g.a[k]=!g.a[k];b.classList.toggle("on",g.a[k]);$("#gt").textContent=fmt(gsum())});
+function badge(){const n=cart.length;$("#bn").textContent=n;$("#bag").classList.toggle("has",n>0);$("#bag").classList.add("bump");setTimeout(()=>$("#bag").classList.remove("bump"),400)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+$("#addset").onclick=()=>{const v=P[g.i].v[g.j];cart.push({n:P[g.i].name,v:v.n,p:v.p,a:A.filter(a=>g.a[a.id]).map(a=>({n:a.n,p:a.p}))});save();badge();hide();toast("Подарок в корзине")};
+/* cart */
+const lt=l=>l.p+l.a.reduce((s,a)=>s+a.p,0),ctot=()=>cart.reduce((s,l)=>s+lt(l),0);
+function drawCart(){$("#lines").innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><div>${l.n}, ${l.v}<small>${l.a.length?"+ "+l.a.map(a=>a.n).join(", "):"без дополнений"}</small><button class="rm" data-rm="${i}">Убрать</button></div><em>${fmt(lt(l))}</em></div>`).join(""):'<div class="empty">Пока пусто. Выберите букет.</div>';
+ $("#ct").textContent=fmt(ctot());$("#send").style.display=cart.length?"":"none"}
+$("#bag").onclick=()=>{drawCart();show("cart")};
+$("#lines").addEventListener("click",e=>{const r=e.target.closest("[data-rm]");if(r){cart.splice(+r.dataset.rm,1);save();drawCart();badge()}});
+$("#send").onclick=()=>{const t="Здравствуйте! Хочу заказать:\n"+cart.map((l,i)=>`${i+1}. ${l.n}, ${l.v}`+(l.a.length?` + ${l.a.map(a=>a.n).join(", ")}`:"")+` — ${fmt(lt(l))}`).join("\n")+`\nИтого: ${fmt(ctot())}`;
+ location.href="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(t)};
+$("#bn").textContent=cart.length;$("#bag").classList.toggle("has",cart.length>0);
+</script></body></html>
