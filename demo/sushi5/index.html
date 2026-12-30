@@ -7,8 +7,8 @@
 :root{--acc:#b8f23a;--mut:rgba(255,255,255,.6);--bo:0px;--r1:#e5483b;--r2:#eab33c;--r3:#8b6cff}
 @media (hover:none){:root{--bo:64px}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{font-family:Rubik,system-ui,sans-serif;color:#fff;position:fixed;inset:0;display:flex;flex-direction:column;touch-action:none;background:radial-gradient(120% 55% at 50% 0%,#3a1c1a 0%,#1b0f0e 50%,#0b0707 100%)}
+html{background:#0b0707}html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Rubik,system-ui,sans-serif;color:#fff;position:fixed;top:0;bottom:0;left:max(0px,calc((100% - 480px)/2));width:min(100%,480px);display:flex;flex-direction:column;touch-action:none;background:radial-gradient(120% 55% at 50% 0%,#3a1c1a 0%,#1b0f0e 50%,#0b0707 100%)}
 header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 8px}
 .brand{font-weight:700;font-size:21px;letter-spacing:.5px;text-transform:uppercase}.brand small{display:block;font-weight:400;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0;margin-top:2px}
 .hb{display:flex;gap:8px}
@@ -40,6 +40,14 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 .stk{position:absolute;left:96px;right:84px;bottom:12px;height:5px;transform:rotate(-1.5deg)}.stk i{position:absolute;left:0;right:0;height:4px;border-radius:3px;background:linear-gradient(#2c1a0e,#4d2f1a)}.stk i+i{top:9px;left:10px;right:-6px}
 .bar{position:absolute;left:18px;right:18px;bottom:calc(var(--bo) + 18px);height:58px;border:0;border-radius:18px;background:var(--acc);color:#10140a;font:600 18px Rubik;display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 12px 28px rgba(184,242,58,.28)}
 .bar:disabled{background:rgba(255,255,255,.1);color:var(--mut);box-shadow:none}.bar:active:not(:disabled){transform:scale(.98)}
+.sh{position:fixed;left:0;right:0;bottom:0;top:0;z-index:70;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;display:flex;align-items:flex-end;justify-content:center}.sh.on{opacity:1;pointer-events:auto}
+.sh .p{width:min(100%,480px);background:#1f1514;border-radius:26px 26px 0 0;padding:18px 18px calc(var(--bo) + 20px);transform:translateY(100%);transition:.3s cubic-bezier(.3,1,.4,1);border-top:1px solid rgba(255,255,255,.12);touch-action:auto}.sh.on .p{transform:none}
+.sh h3{font-size:20px;font-weight:600;margin-bottom:12px}.sh .row{display:flex;gap:8px;margin-bottom:12px}
+.chip{flex:1;padding:13px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:500 15px Rubik;text-align:center}.chip.on{background:var(--acc);color:#10140a;border-color:var(--acc);font-weight:600}
+.sh input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:400 16px Rubik;margin-bottom:12px;outline:0;user-select:text;-webkit-user-select:text}.sh input:focus{border-color:var(--acc)}
+.sh .st{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:15px}.sh .st div{display:flex;align-items:center;gap:14px}.sh .st button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:600 20px Rubik}.sh .st b{min-width:18px;text-align:center}
+.sh .sum{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:12px}.sh .sum b{color:#fff}
+.sh .go{position:static;width:100%}
 .fly{position:fixed;z-index:50;pointer-events:none;will-change:transform}
 .toast{position:fixed;left:50%;top:92px;transform:translate(-50%,-20px);background:#fff;color:#10140a;padding:10px 16px;border-radius:14px;font:500 14px Rubik;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
 .cr{position:fixed;left:0;right:0;bottom:calc(var(--bo) + 0px);text-align:center;font-size:10px;color:rgba(255,255,255,.3);padding:2px 8px;z-index:2;pointer-events:none}
@@ -47,9 +55,16 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 </style></head><body>
 <header><div class="brand">Sakura Roll<small>Суши-конвейер</small></div><div class="hb"><button class="ib" id="sur"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.4z"/></svg>Шеф</button><button class="ib" id="clr" aria-label="Очистить"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></header>
 <div class="belts"><div class="belt" id="b1"></div><div class="belt" id="b2"></div></div>
-<div class="tray" id="tray"><h6>Ваш поднос</h6><div class="hint" id="hint">Нажмите на тарелку на ленте,<br>и она поедет к вам</div><div class="grid" id="grid"></div>
+<div class="tray" id="tray"><h6>Ваш поднос</h6><div class="hint" id="hint">Нажмите на тарелку на ленте,<br>и она поедет к вам.<br><small style="opacity:.7">Ленту можно листать пальцем</small></div><div class="grid" id="grid"></div>
  <div class="decor"><i class="wsb"></i><i class="gin"></i><div class="stk"><i></i><i></i></div><i class="soy"></i></div></div>
 <button class="bar" id="bar" disabled><span id="bl">Выберите что-нибудь</span><b id="bt"></b></button>
+<div class="sh" id="sh"><div class="p"><h3>Оформление</h3>
+ <div class="row"><button class="chip on" data-m="pick">Самовывоз</button><button class="chip" data-m="del">Доставка</button></div>
+ <input id="adr" placeholder="Адрес доставки" autocomplete="street-address" hidden>
+ <input id="cm" placeholder="Комментарий (необязательно)">
+ <div class="st"><span>Палочки</span><div><button id="cm1">−</button><b id="cn">1</b><button id="cp1">+</button></div></div>
+ <div class="sum"><span id="si"></span><b id="st2"></b></div>
+ <button class="bar go" id="go">Отправить в WhatsApp</button></div></div>
 <div class="cr">Фото: Wikimedia Commons (CC BY, CC BY-SA), авторы в img/sources.json</div><div class="toast" id="toast"></div>
 <script>
 const SHOP={phone:"77066816751"};
@@ -80,7 +95,7 @@ let AC;function tink(f=880){try{AC=AC||new(window.AudioContext||window.webkitAud
 /* tray */
 const cnt=()=>Object.values(qty).reduce((a,b)=>a+b,0),total=()=>order.reduce((s,k)=>s+INFO[k].p*qty[k],0);
 function render(){const g=$("#grid"),have=new Set(order);g.querySelectorAll(".tp").forEach(e=>{if(!have.has(e.dataset.k))e.remove()});
- const d=order.length<=2?112:order.length<=4?96:order.length<=6?80:66;g.style.setProperty("--d",d+"px");
+ const gw=g.clientWidth,gh=g.clientHeight,nn=Math.max(1,order.length);let d=112;for(;d>44;d-=4){const per=Math.max(1,Math.floor(gw/(d+8))),rows=Math.ceil(nn/per);if(rows*(d+12)<=gh)break}g.style.setProperty("--d",d+"px");
  order.forEach(k=>{let e=g.querySelector(`.tp[data-k="${k}"]`);if(!e){e=document.createElement("div");e.className="tp in";e.dataset.k=k;e.style.setProperty("--rim",RIM[INFO[k].c]);e.innerHTML=`<img src="img/${k}.png" alt=""><span class="n" hidden></span><button class="x" aria-label="Убрать">✕</button>`;e.querySelector(".x").onclick=ev=>{ev.stopPropagation();remove(k)};g.appendChild(e)}
   const n=e.querySelector(".n");n.hidden=qty[k]<2;n.textContent="×"+qty[k]});
  $("#hint").classList.toggle("h",order.length>0);
@@ -102,6 +117,18 @@ $("#clr").onclick=()=>{qty={};order=[];save();$("#grid").innerHTML="";render()};
 $("#sur").onclick=()=>{qty={};order=[];$("#grid").innerHTML="";const pick=(arr,n)=>arr.slice().sort(()=>Math.random()-.5).slice(0,n);
  const ks=[...pick(["phila","cali","dragon","baked","classic"],2),...pick(["salmon","tuna","tamago","gunkan"],2)];
  ks.forEach((k,i)=>setTimeout(()=>{addQ(k);tink(600+i*120)},i*330));toast("Шеф собрал для вас")};
-$("#bar").onclick=()=>{if(!cnt())return;const t="Здравствуйте! Хочу заказать:\n"+order.map(k=>`• ${INFO[k].n} ×${qty[k]} — ${fmt(INFO[k].p*qty[k])}`).join("\n")+`\nИтого: ${fmt(total())}`;location.href="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(t)};
+let mode="pick",sticks=1;
+try{const o=JSON.parse(localStorage.getItem("sr5o")||"{}");mode=o.m||"pick";sticks=o.s||1;$("#adr").value=o.a||""}catch(e){}
+function sheetUI(){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.m===mode));$("#adr").hidden=mode!=="del";$("#cn").textContent=sticks;$("#si").textContent=cnt()+" поз. · "+(mode==="del"?"доставка":"самовывоз");$("#st2").textContent=fmt(total())}
+const saveO=()=>{try{localStorage.setItem("sr5o",JSON.stringify({m:mode,s:sticks,a:$("#adr").value}))}catch(e){}};
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{mode=c.dataset.m;saveO();sheetUI()});
+$("#cm1").onclick=()=>{sticks=Math.max(0,sticks-1);saveO();sheetUI()};$("#cp1").onclick=()=>{sticks=Math.min(9,sticks+1);saveO();sheetUI()};
+$("#bar").onclick=()=>{if(!cnt())return;sheetUI();$("#sh").classList.add("on");history.pushState({sh:1},"")};
+const closeSh=()=>$("#sh").classList.remove("on");
+$("#sh").addEventListener("click",e=>{if(e.target.id==="sh"){closeSh();if(history.state&&history.state.sh)history.back()}});
+addEventListener("popstate",closeSh);addEventListener("resize",render);
+$("#go").onclick=()=>{if(mode==="del"&&!$("#adr").value.trim()){$("#adr").focus();$("#adr").style.borderColor="#ff5a4d";return}saveO();
+ const NL=String.fromCharCode(10);const t=["Здравствуйте! Хочу заказать:",...order.map(k=>"• "+INFO[k].n+" ×"+qty[k]+" — "+fmt(INFO[k].p*qty[k])),"Итого: "+fmt(total()),mode==="del"?"Доставка: "+$("#adr").value.trim():"Самовывоз","Палочки: "+sticks,...($("#cm").value.trim()?["Комментарий: "+$("#cm").value.trim()]:[])].join(NL);
+ location.href="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(t)};
 render();requestAnimationFrame(frame);
 </script></body></html>
