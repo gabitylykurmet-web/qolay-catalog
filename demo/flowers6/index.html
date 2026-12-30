@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Gul Bahsha · Цветы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#201a1c;--mut:#8b8184;--acc:#c8102e;--bo:0px}
+@media (hover:none){:root{--bo:64px}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#2a2023}html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);position:fixed;top:0;bottom:0;left:max(0px,calc((100% - 480px)/2));width:min(100%,480px);touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;background:#fff}
+img{pointer-events:none;-webkit-user-drag:none}
+.bgl{position:absolute;inset:0;opacity:0;transition:opacity .7s}.bgl.on{opacity:1}
+.sun{position:absolute;left:50%;top:27%;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);transition:background .7s,transform .8s cubic-bezier(.3,1.4,.5,1);background:var(--acc);opacity:.2}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;z-index:6}
+.rb{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;box-shadow:0 3px 10px rgba(60,20,30,.12)}
+.rb svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rb b{position:absolute;right:-3px;top:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:600 11px Rubik;display:grid;place-items:center;padding:0 5px;transition:background .6s}.rb b[hidden]{display:none}
+.rb.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
+.hero{position:absolute;left:0;right:0;top:0;height:60%;touch-action:none;z-index:2}
+.bq{position:absolute;left:50%;bottom:-2%;transform-origin:50% 100%;will-change:transform,opacity;filter:drop-shadow(0 18px 18px rgba(60,20,30,.32))}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:44%;background:#fff;border-radius:44px 44px 0 0;z-index:4;box-shadow:0 -10px 30px rgba(60,20,30,.1);padding:34px 20px calc(var(--bo) + 16px);display:flex;flex-direction:column}
+.badge{position:absolute;left:50%;top:-13px;transform:translateX(-50%);padding:5px 14px;border-radius:14px;background:var(--acc);color:#fff;font:600 11px Rubik;letter-spacing:.5px;text-transform:uppercase;transition:background .6s}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hd h2{font-size:21px;font-weight:600;letter-spacing:-.3px;line-height:1.15}.hd p{color:var(--mut);font-size:13px;margin-top:3px}
+.hrt{width:38px;height:38px;border:0;background:none;display:grid;place-items:center}.hrt svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:2;transition:.3s}.hrt.on svg{fill:var(--acc);animation:pop .4s}@keyframes pop{40%{transform:scale(1.35)}}
+.sel{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 6px;margin:0 -20px;padding-left:20px;scrollbar-width:none;touch-action:pan-x}.sel::-webkit-scrollbar{display:none}
+.sv{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11px Rubik;color:var(--mut);border:0;background:none;width:62px}
+.sv .c{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;position:relative}.sv .c img{width:88%;height:88%;object-fit:contain}
+.sv.on{color:var(--ink)}.sv.on .c{transform:scale(1.14);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--acc),0 6px 14px rgba(60,20,30,.25)}
+.ex{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}.ec{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:20px;border:1px solid rgba(0,0,0,.14);background:#fff;font:500 13px Rubik;color:var(--ink);transition:.2s}.ec small{color:var(--mut);font-weight:400;font-size:12px}.ec.on{background:var(--acc);border-color:var(--acc);color:#fff}.ec.on small{color:rgba(255,255,255,.85)}
+.buy{display:flex;align-items:center;gap:12px;margin-top:auto}
+.qt{display:flex;align-items:center;gap:6px;flex:none}.qt button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:#fff;font:500 20px Rubik;color:var(--ink)}.qt button:active{transform:scale(.92)}.qt b{min-width:22px;text-align:center;font-size:17px;font-weight:600}
+.bb{flex:1;height:54px;border:0;border-radius:27px;background:#111;color:#fff;font:600 16px Rubik;display:flex;align-items:center;justify-content:center;gap:8px}.bb:active{transform:scale(.98)}.bb span{opacity:.75;font-weight:400}
+.petal{position:absolute;top:-30px;pointer-events:none;z-index:3;border-radius:80% 0 80% 0;opacity:.85}
+.fly{position:fixed;z-index:50;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 8px rgba(60,20,30,.3))}
+.shd{position:absolute;inset:0;z-index:40;background:rgba(30,15,20,.5);opacity:0;pointer-events:none;transition:.25s;display:flex;align-items:flex-end}.shd.on{opacity:1;pointer-events:auto}
+.shd .p{width:100%;max-height:86%;overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:18px 18px calc(var(--bo) + 20px);transform:translateY(100%);transition:.3s cubic-bezier(.3,1,.4,1);touch-action:pan-y}.shd.on .p{transform:none}
+.shd h3{font-size:20px;font-weight:600;margin-bottom:10px}
+.ci{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.07)}.ci img{width:60px;height:60px;object-fit:contain;flex:none}.ci .tx{flex:1;min-width:0;font-size:14px;line-height:1.3}.ci .tx b{display:block;font-weight:600}.ci .tx small{color:var(--mut);font-size:12px}.ci .pp{font-weight:600;font-size:14px;white-space:nowrap}.ci button{width:30px;height:30px;border-radius:50%;border:0;background:#f1e8ea;color:var(--ink);font:500 15px Rubik}
+.shd input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(0,0,0,.14);background:#fff;font:400 16px Rubik;margin:12px 0 0;outline:0;user-select:text;-webkit-user-select:text}.shd input:focus{border-color:var(--acc)}
+.sum{display:flex;justify-content:space-between;font-size:17px;font-weight:600;margin:14px 0}.empty{text-align:center;color:var(--mut);padding:24px 0}
+.go{width:100%;height:54px;border:0;border-radius:27px;background:#111;color:#fff;font:600 16px Rubik}
+.toast{position:absolute;left:50%;top:84px;transform:translate(-50%,-20px);background:#201a1c;color:#fff;padding:10px 16px;border-radius:14px;font:500 14px Rubik;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
+.cr{position:absolute;left:0;right:0;bottom:calc(var(--bo) + 0px);text-align:center;font-size:9.5px;color:rgba(60,30,40,.38);padding:2px 8px;z-index:5;pointer-events:none}
+@media (max-height:700px){.hd h2{font-size:18px}.sv .c{width:46px;height:46px}.sheet{padding-top:28px;height:50%}.hero{height:56%}.bb{height:48px}}
+</style></head><body>
+<div id="bgs"></div><div class="sun" id="sun"></div>
+<div class="top"><button class="rb" id="bk" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="rb" id="bg" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bn" hidden>0</b></button></div>
+<div class="hero" id="hero"></div>
+<div class="sheet" id="sheet"><div class="badge" id="bd"></div>
+ <div class="hd"><div><h2 id="nm"></h2><p id="ds"></p></div><button class="hrt" id="ht" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg></button></div>
+ <div class="sel" id="sel"></div>
+ <div class="ex" id="ex"></div>
+ <div class="buy"><div class="qt"><button id="mn">−</button><b id="qn">1</b><button id="pl">+</button></div><button class="bb" id="by"></button></div>
+</div>
+<div class="shd" id="cs"><div class="p" id="cp"></div></div>
+<div class="toast" id="toast"></div>
+<div class="cr">Фото: Openverse (CC0)</div>
+<script>
+const SHOP={phone:"77066816751"};
+const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸";
+const V=[
+ {k:"red",n:"Красные розы «Классика»",d:"15 роз · 50 см · хвоя",p:29900,b:"Хит",a:"#c8102e",g:["#fbdad6","#f2a8a4"]},
+ {k:"peony",n:"Пионы «Нежность»",d:"7 пионов · пудровая упаковка",p:24900,b:"Сезон",a:"#d2358a",g:["#fde4f0","#f3b4d2"]},
+ {k:"garden",n:"Садовые розы",d:"11 кустовых роз · 45 см",p:22900,b:"Новинка",a:"#8a4db0",g:["#f1e5f4","#dcc0e8"]},
+ {k:"pink",n:"Нежные розы в крафте",d:"9 роз · бумага и лента",p:21900,b:"Подарок",a:"#d95a84",g:["#fde6ec","#f6bccd"]},
+ {k:"mix",n:"Тёплый микс",d:"Розы и гвоздики · крафт",p:17900,b:"Выгодно",a:"#e5741f",g:["#fdebd8","#f8c99c"]}];
+let cart=[],fav={};try{cart=JSON.parse(localStorage.getItem("fl6")||"[]");fav=JSON.parse(localStorage.getItem("fl6f")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("fl6",JSON.stringify(cart));localStorage.setItem("fl6f",JSON.stringify(fav))}catch(e){}};
+let AC;function tink(f=800){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(f,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.5,AC.currentTime+.08);g.gain.setValueAtTime(.1,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.2);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.22)}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1500)}
+const bgs=$("#bgs"),hero=$("#hero"),sel=$("#sel");
+V.forEach((v,i)=>{const b=document.createElement("div");b.className="bgl";b.style.background=`linear-gradient(${v.g[0]},${v.g[1]})`;bgs.appendChild(b);v.bg=b;
+ const s=document.createElement("button");s.className="sv";s.innerHTML=`<span class="c" style="background:linear-gradient(${v.g[0]},${v.g[1]})"><img src="img/${v.k}.png" alt=""></span>${["Красные","Пионы","Садовые","Нежные","Микс"][i]}`;s.onclick=()=>go(i);sel.appendChild(s);v.sv=s});
+const EX=[["card","Открытка",1500],["balloon","Шарики",3900],["vase","Ваза",5500]];let ex={};
+let cur=-1,qty=1,busy=false;
+function bqSize(){return Math.min(innerWidth,480)*.92}
+function go(i,dir){if(i===cur||i<0||i>=V.length)return;const v=V[i],prev=cur>=0?V[cur]:null;dir=dir||(i>cur?1:-1);cur=i;qty=1;ex={};renderEx();
+ V.forEach((x,j)=>{x.bg.classList.toggle("on",j===i);x.sv.classList.toggle("on",j===i)});
+ document.documentElement.style.setProperty("--acc",v.a);
+ $("#sun").style.transform="translate(-50%,-50%) scale(.85)";requestAnimationFrame(()=>$("#sun").style.transform="translate(-50%,-50%) scale(1)");
+ const old=hero.querySelector(".bq");if(old){old.style.transition="transform .4s,opacity .35s";old.style.transform=`translate(calc(-50% + ${-dir*90}px),0) rotate(${-dir*8}deg) scale(.9)`;old.style.opacity=0;setTimeout(()=>old.remove(),420)}
+ const im=new Image();im.src="img/"+v.k+".png";im.className="bq";im.alt="";im.draggable=false;const w=bqSize()*({peony:.74,red:.92,garden:.95,pink:.98,mix:.82}[v.k]);im.style.width=w+"px";
+ im.style.transform=`translate(calc(-50% + ${dir*110}px),30px) rotate(${dir*10}deg) scale(.88)`;im.style.opacity=0;hero.appendChild(im);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition="transform .65s cubic-bezier(.3,1.35,.5,1),opacity .4s";im.style.transform="translate(-50%,0) rotate(0) scale(1)";im.style.opacity=1}));
+ $("#nm").textContent=v.n;$("#ds").textContent=v.d;$("#bd").textContent=v.b;$("#ht").classList.toggle("on",!!fav[v.k]);upBuy();
+ sel.scrollTo({left:v.sv.offsetLeft-sel.clientWidth/2+30,behavior:"smooth"});
+ if(prev){petals(v);tink(700+i*60)}}
+function petals(v){for(let i=0;i<9;i++){const p=document.createElement("div");p.className="petal";const s=10+Math.random()*12;p.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s*1.3}px;background:${v.a};`;document.body.appendChild(p);
+ p.animate([{transform:"translate(0,0) rotate(0)",opacity:.9},{transform:`translate(${(Math.random()-.5)*120}px,${innerHeight*.55}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:1800+Math.random()*1200,delay:Math.random()*300,easing:"ease-in"}).onfinish=()=>p.remove()}}
+const exSum=()=>EX.reduce((s,e)=>s+(ex[e[0]]?e[2]:0),0);
+function renderEx(){$("#ex").innerHTML=EX.map(e=>`<button class="ec${ex[e[0]]?" on":""}" data-e="${e[0]}">${ex[e[0]]?"✓ ":"+ "}${e[1]} <small>${fmt(e[2])}</small></button>`).join("");$("#ex").querySelectorAll(".ec").forEach(b=>b.onclick=()=>{ex[b.dataset.e]=!ex[b.dataset.e];renderEx();upBuy();tink(ex[b.dataset.e]?900:520)})}
+function upBuy(){const v=V[cur];$("#qn").textContent=qty;$("#by").innerHTML=`В корзину <span>·</span> ${fmt(v.p*qty+exSum())}`}
+$("#mn").onclick=()=>{if(qty>1){qty--;upBuy();tink(500)}};$("#pl").onclick=()=>{if(qty<20){qty++;upBuy();tink(900)}};
+$("#ht").onclick=()=>{const v=V[cur];fav[v.k]=!fav[v.k];save();$("#ht").classList.toggle("on",!!fav[v.k]);toast(fav[v.k]?"Добавлено в избранное":"Убрано из избранного")};
+function updBag(b){const n=cart.reduce((s,x)=>s+x.q,0);$("#bn").hidden=!n;$("#bn").textContent=n;if(b){const g=$("#bg");g.classList.remove("bump");g.offsetWidth;g.classList.add("bump")}}
+$("#by").onclick=()=>{const v=V[cur];const exn=EX.filter(e=>ex[e[0]]).map(e=>e[1]),exs=exSum(),key=v.k+"|"+exn.join(",");const hit=cart.find(x=>x.id===key);if(hit)hit.q+=qty;else cart.push({id:key,k:v.k,n:v.n,p:v.p,q:qty,ex:exn,exp:exs});save();
+ const bq=hero.querySelector(".bq:last-child"),r=bq.getBoundingClientRect(),t=$("#bg").getBoundingClientRect();const f=document.createElement("img");f.src="img/"+v.k+".png";f.className="fly";f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(f);
+ const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+ f.animate([{transform:"translate(0,0) scale(1) rotate(0)",opacity:1},{transform:`translate(${dx*.3}px,${dy*.25-60}px) scale(.55) rotate(-14deg)`,opacity:1,offset:.4},{transform:`translate(${dx}px,${dy}px) scale(.06) rotate(-40deg)`,opacity:.9}],{duration:760,easing:"cubic-bezier(.5,0,.3,1)"}).onfinish=()=>{f.remove();updBag(true);tink(980)};
+ tink(620);toast("Добавлено: "+v.n)};
+$("#bg").onclick=()=>{rc();$("#cs").classList.add("on");history.pushState({c:1},"")};
+$("#cs").addEventListener("click",e=>{if(e.target.id==="cs"){$("#cs").classList.remove("on");if(history.state&&history.state.c)history.back()}});
+addEventListener("popstate",()=>$("#cs").classList.remove("on"));
+$("#bk").onclick=()=>{if(history.length>1&&document.referrer)history.back();else toast("Это демо-каталог")};
+function rc(){const p=$("#cp");if(!cart.length){p.innerHTML='<h3>Корзина</h3><div class="empty">Пока пусто.<br>Выберите букет.</div>';return}
+ const tot=cart.reduce((s,x)=>s+x.p*x.q+x.exp,0);
+ p.innerHTML='<h3>Ваш заказ</h3>'+cart.map(x=>`<div class="ci"><img src="img/${x.k}.png" alt=""><div class="tx"><b>${x.n}</b><small>× ${x.q}${x.ex.length?" · "+x.ex.join(", "):""}</small></div><div class="pp">${fmt(x.p*x.q+x.exp)}</div><button data-k="${x.id}" aria-label="Убрать">✕</button></div>`).join("")+
+ `<input id="when" placeholder="Дата, время и адрес доставки"><input id="card" placeholder="Текст открытки (необязательно)"><div class="sum"><span>Итого</span><span>${fmt(tot)}</span></div><button class="go" id="gw">Заказать в WhatsApp</button>`;
+ p.querySelectorAll(".ci button").forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.k);save();updBag();rc()});
+ $("#gw").onclick=()=>{const NL=String.fromCharCode(10);const t=["Здравствуйте! Хочу заказать:",...cart.map(x=>"• "+x.n+" ×"+x.q+(x.ex.length?" + "+x.ex.join(", "):"")+" — "+fmt(x.p*x.q+x.exp)),"Итого: "+fmt(tot),"Когда и куда: "+($("#when").value.trim()||"уточним в чате"),...($("#card").value.trim()?["Открытка: "+$("#card").value.trim()]:[])].join(NL);location.href="https://wa.me/"+SHOP.phone+"?text="+encodeURIComponent(t)}}
+/* swipe on hero */
+let hd=null;hero.addEventListener("pointerdown",e=>{hd={x:e.clientX,y:e.clientY};hero.setPointerCapture(e.pointerId)});
+hero.addEventListener("pointerup",e=>{if(!hd)return;const dx=e.clientX-hd.x,dy=e.clientY-hd.y;hd=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(cur+(dx<0?1:-1),dx<0?1:-1)}});
+hero.addEventListener("pointercancel",()=>hd=null);
+updBag();go(0);
+</script></body></html>
