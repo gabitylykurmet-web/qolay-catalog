@@ -19,7 +19,7 @@ img{pointer-events:none;-webkit-user-drag:none}
 .rb.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25)}}
 .hero{position:absolute;left:0;right:0;top:0;height:60%;touch-action:none;z-index:2}
 .bq{position:absolute;left:50%;bottom:-2%;transform-origin:50% 100%;will-change:transform,opacity;filter:drop-shadow(0 18px 18px rgba(60,20,30,.32))}
-.sheet{position:absolute;left:0;right:0;bottom:0;height:44%;background:#fff;border-radius:44px 44px 0 0;z-index:4;box-shadow:0 -10px 30px rgba(60,20,30,.1);padding:34px 20px calc(var(--bo) + 16px);display:flex;flex-direction:column}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:44%;background:#fff;border-radius:44px 44px 0 0;z-index:4;box-shadow:0 -10px 30px rgba(60,20,30,.1);padding:34px 20px calc(var(--bo) + 26px);display:flex;flex-direction:column}
 .badge{position:absolute;left:50%;top:-13px;transform:translateX(-50%);padding:5px 14px;border-radius:14px;background:var(--acc);color:#fff;font:600 11px Rubik;letter-spacing:.5px;text-transform:uppercase;transition:background .6s}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hd h2{font-size:21px;font-weight:600;letter-spacing:-.3px;line-height:1.15}.hd p{color:var(--mut);font-size:13px;margin-top:3px}
@@ -42,7 +42,7 @@ img{pointer-events:none;-webkit-user-drag:none}
 .sum{display:flex;justify-content:space-between;font-size:17px;font-weight:600;margin:14px 0}.empty{text-align:center;color:var(--mut);padding:24px 0}
 .go{width:100%;height:54px;border:0;border-radius:27px;background:#111;color:#fff;font:600 16px Rubik}
 .toast{position:absolute;left:50%;top:84px;transform:translate(-50%,-20px);background:#201a1c;color:#fff;padding:10px 16px;border-radius:14px;font:500 14px Rubik;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
-.cr{position:absolute;left:0;right:0;bottom:calc(var(--bo) + 0px);text-align:center;font-size:9.5px;color:rgba(60,30,40,.38);padding:2px 8px;z-index:5;pointer-events:none}
+.cr{position:absolute;left:0;right:0;bottom:calc(var(--bo) + 0px);text-align:center;font-size:8.5px;color:rgba(60,30,40,.38);padding:2px 8px;z-index:5;pointer-events:none}
 @media (max-height:700px){.hd h2{font-size:18px}.sv .c{width:46px;height:46px}.sheet{padding-top:28px;height:50%}.hero{height:56%}.bb{height:48px}}
 </style></head><body>
 <div id="bgs"></div><div class="sun" id="sun"></div>
@@ -56,7 +56,7 @@ img{pointer-events:none;-webkit-user-drag:none}
 </div>
 <div class="shd" id="cs"><div class="p" id="cp"></div></div>
 <div class="toast" id="toast"></div>
-<div class="cr">Фото: Openverse (CC0)</div>
+<div class="cr">Фото: CC0 и общественное достояние · img/sources.json</div>
 <script>
 const SHOP={phone:"77066816751"};
 const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ₸";
@@ -81,7 +81,7 @@ function go(i,dir){if(i===cur||i<0||i>=V.length)return;const v=V[i],prev=cur>=0?
  document.documentElement.style.setProperty("--acc",v.a);
  $("#sun").style.transform="translate(-50%,-50%) scale(.85)";requestAnimationFrame(()=>$("#sun").style.transform="translate(-50%,-50%) scale(1)");
  const old=hero.querySelector(".bq");if(old){old.style.transition="transform .4s,opacity .35s";old.style.transform=`translate(calc(-50% + ${-dir*90}px),0) rotate(${-dir*8}deg) scale(.9)`;old.style.opacity=0;setTimeout(()=>old.remove(),420)}
- const im=new Image();im.src="img/"+v.k+".png";im.className="bq";im.alt="";im.draggable=false;const w=bqSize()*({peony:.74,red:.92,garden:.95,pink:.98,mix:.82}[v.k]);im.style.width=w+"px";
+ const im=new Image();im.src="img/"+v.k+".png";im.className="bq";im.alt="";im.draggable=false;const w=bqSize()*({peony:.74,red:.92,garden:.95,pink:.8,mix:.82}[v.k]);im.style.width=w+"px";
  im.style.transform=`translate(calc(-50% + ${dir*110}px),30px) rotate(${dir*10}deg) scale(.88)`;im.style.opacity=0;hero.appendChild(im);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition="transform .65s cubic-bezier(.3,1.35,.5,1),opacity .4s";im.style.transform="translate(-50%,0) rotate(0) scale(1)";im.style.opacity=1}));
  $("#nm").textContent=v.n;$("#ds").textContent=v.d;$("#bd").textContent=v.b;$("#ht").classList.toggle("on",!!fav[v.k]);upBuy();
